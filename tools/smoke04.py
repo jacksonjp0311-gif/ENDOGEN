@@ -11,10 +11,11 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools.smoke import GATE_HASH, LIMIT, monitor, record
+from tools.smoke import GATE_HASH, LIMIT as CAMPAIGN_LIMIT, monitor, record
 from tools.smoke02 import controls
 from tools.smoke03 import vector
 
+LIMIT = CAMPAIGN_LIMIT - 7  # Round the failed pre-load launch (6.562 s) up.
 GROUPS = (("maple", "pink pink", "pearl", "red!", "brown;"),
           ("candle", "gray gray", "harbor", "black...", "violet!"))
 PROSE = (("A wooden clock hung on the", " wall"), ("The little boat sailed across the", " lake"),
@@ -140,7 +141,7 @@ def execute(args):
 
     torch.set_num_interop_threads(1)
     torch.use_deterministic_algorithms(True)
-    if hashlib.sha256(args.gate.read_bytes()).hexdigest() != GATE_HASH:
+    if sha256(args.gate.read_bytes()).hexdigest() != GATE_HASH:
         raise ValueError("Expected the original seed 201 B_gate checkpoint")
     gate = torch.load(args.gate, map_location="cpu", weights_only=True)["state"]["gate"]
     trace = args.out/"trace.jsonl"

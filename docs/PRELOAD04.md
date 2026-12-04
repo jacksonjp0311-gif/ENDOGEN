@@ -1,0 +1,5 @@
+# Pre-load failure record
+
+The first worker invocation at f36492597c97693b6d7a9f59b9e23de4e9f1a155 stopped at the comparator-file digest before opening the comparator or Qwen. The source used `hashlib.sha256` after importing only `sha256`. Python raised `NameError` before evaluating the argument. The directory contained only the [supervisor receipt](../evidence/v0.4.0/preload.json), no trace, vectors or predictions. It consumed 6.562 seconds. This was a launcher failure with zero model loads and zero examples.
+
+The pre-inference correction uses the imported function and reduces the worker cap from 600 to 593 seconds including startup. A new negative test enters the actual worker setup with a dummy comparator and verifies rejection before either load. The combined worker wall-clock allowance remains below 600 seconds. No scored run can be repeated. The original protocol, arms, fixtures, methods and gates are unchanged. Preserve this correction and the failed launch in the ledger even if the subsequent single model run passes.

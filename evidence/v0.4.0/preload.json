@@ -1,0 +1,1 @@
+{"kind": "supervisor", "reason": "exit", "exit_code": 1, "wall_seconds": 6.562000000005355, "peak_tree_rss_bytes": 290385920, "limit_seconds": 600, "limit_bytes": 51539607552}
