@@ -1,22 +1,18 @@
-# Reproduction and review · local HOLD
+# Reproduction and review · v0.4.0
 
-Run these commands from the ENDOGEN repository root. The pinned evidence and [source inventory](PROVENANCE.md) are public. Only the optional native smoke needs local model assets.
+## 1. Verify all evidence without loading Qwen
 
-## 1. Replay without Qwen
-
-Use Python 3.11+ and NumPy in the full local `research/preservation-v0-3-hold` checkout. The following commands are read-only. The first rechecks archived v0.2 scalar measurements. The second reports the full post-run review, including the failed integration. The third verifies the [local manifest](../evidence/v0.3.0/sha256.json), earlier manifests and the [pre-run freeze](SMOKE03.md).
+Run from a full Git checkout with Python 3.11+ and NumPy. These commands read only repository files and Git objects.
 
 ```sh
-python -B tools/lab03.py --archive
 python -B tools/review03.py
-python -B tools/replay03.py --history
+python -B tools/precision04.py --archive
+python -B tools/replay04.py --history
 ```
 
-The frozen command `python -B tools/lab03.py` is expected to exit nonzero with `KL integral discrepancy`. This is the original functional blocker. The review tool first requires that rejection, then inspects all observations and checks numerical convergence. It exits successfully when the **HOLD is reproduced**. It cannot authorize release.
+The first command requires the historical 32-node rejection and explains it. The second checks all 40 archived distribution comparisons under the prospective 64/128 policy. The third independently checks the [new trace](../evidence/v0.4.0/trace.jsonl), [numerical receipt](../evidence/v0.4.0/summary.json), [file hashes](../evidence/v0.4.0/sha256.json), the three earlier manifests against their own commits, and the protocol and worker pins. Omit `--history` for a source archive. Run old manifest-specific programs in their own pinned checkout. To reproduce the original v0.3 rejection directly run `python -B tools/lab03.py` and expect a nonzero status and `KL integral discrepancy`. This is intentional.
 
-Add `--json` to either diagnostic call for per-context and second-position records. Omit `--history` on a downloaded source archive. To run the exact original replay programs, use their own tagged checkout because those older manifests include the README, package metadata and other versioned source. The v0.3 replay handles both older releases in this checkout.
-
-Each vector in [the local evidence directory](../evidence/v0.3.0/vectors) is a gzip stream of contiguous little-endian float32 bytes. Its filename stem hashes the uncompressed payload. File hashes in the local manifest cover the compressed bytes. There are 248,320 elements per output vector and 2,048 per displacement or recipient residual. The [trace](../evidence/v0.3.0/trace.jsonl) names them by digest. Identical vectors are stored once. No pickle, model import, local state or network connection is needed for replay. These records support exact output-distribution checks. They do not reproduce the backbone forward or independently measure elapsed time and RSS.
+Compressed vectors are contiguous little-endian fp32 synthetic values with 248,320 entries for logits or 2,048 for residuals and displacements. Each filename stem is the SHA-256 of the decompressed bytes. The release manifest hashes compressed files, including historical archives, and excludes itself. The trace names each vector by digest. The offline replay can verify distributions, declared operations and differences in captured images. It cannot regenerate unsaved backbone activations or measure past RSS. The native head test uses the six original recipient and donor pairs separately from the two new streams. No runtime query reads this archive.
 
 ## 2. Run the software tests
 
@@ -31,7 +27,13 @@ python -B -m unittest discover -s tests -v
 
 If psutil and PyTorch live in separate interpreters, run the command above with PyTorch and run `python -B -m unittest discover -s tests -p test_supervisor.py -v` separately with psutil. A skipped monitor fixture alone is insufficient. Tests use synthetic tensors and temporary files. The numerical checks compare the deployed dual to an independent primal recomputation and verify an explicit counterexample for signed stopping.
 
-The optional [original Bug2Eval guide](BUG2EVAL.md) and [two new preservation controls](BUG2EVAL03.md) give the pinned source and offline commands for all seven before/after pairs. The regular tests validate their archive contracts without executing Bug2Eval.
+The optional [original Bug2Eval guide](BUG2EVAL.md) and [two new preservation controls](BUG2EVAL03.md) give the pinned source and offline commands for all seven before/after pairs. The [two question controls](BUG2EVAL04.md) bring the total to nine. Regular tests validate the contracts without executing Bug2Eval. Run all pairs with the pinned checkout from those guides.
+
+```sh
+python -B tools/bug2eval_cases.py ../bug2eval
+python -B tools/bug2eval03.py ../bug2eval
+python -B tools/bug2eval04.py ../bug2eval
+```
 
 ## 3. Reconstruct historical references
 
@@ -47,21 +49,17 @@ python -B tools/source_parity.py ../iwt-archive
 
 The first two scripts need only the standard library. The third uses CPU PyTorch and NumPy. [Information audit](INFORMATION.md) describes the rare first-write labels and context pairing. [Lineage](LINEAGE.md) traces the later bank, geometry and stopping decisions.
 
-## 4. Optional v0.3.0 smoke on a compatible workstation
+## 4. Optional native reproduction
 
-Only run as a separately authorized local reproduction on an idle machine. Keep the release archive untouched. The test supervisor needs psutil and a PyTorch worker interpreter. Set the five variables below to the verified local assets, worker executable and a **new output directory** outside the checkout. The extra B_gate checkpoint is read only by the comparison harness. No token chooser or historical checkpoint enters the application reader. All inputs are visible in the [frozen script](https://github.com/jacksonjp0311-gif/ENDOGEN/blob/4685633ea50244e495684a01a1aeef7e6874dd70/tools/smoke03.py).
+The archived run is complete. For a separate authorized reproduction on an idle host, use the [protocol](PROTOCOL04.md), the pinned [worker](../tools/smoke04.py) and a new directory outside this checkout. Set the paths in the following example to trusted local assets. The seed-201 B_gate file is required only by the comparison harness. Its hash is checked before loading. The application needs only Qwen and the runtime library.
 
 ```powershell
-python -B tools/smoke03.py --python $WorkerPython --model $QwenGGUF --ggml-lib $GgmlLibrary --gate $HistoricalBGate201 --out $NewOutput
+python -B tools/smoke04.py --python $WorkerPython --model $QwenGGUF --ggml-lib $GgmlLibrary --gate $HistoricalBGate201 --out $NewOutput
 if ($LASTEXITCODE) { throw "Inspect partial receipts and stop" }
-python -B tools/lab03.py --source $NewOutput --json
-# Only to diagnose a repeat of the same integration failure
-python -B tools/review03.py --source $NewOutput --json
+python -B tools/replay04.py --source $NewOutput --json
 ```
 
-The worker makes genuine fresh forwards for both reset-probe histories. It reuses only identical generated prefixes in the comparator, and identical unassisted question outputs within a group. This reuse changes timing, so compare user-path latency separately. The application has no shared question cache.
-
-The corrected supervisor accounts for the process tree. The v0.1.0 summary intentionally leaves peak RSS unverified. The v0.2.0 supervisor records a sampled sum across the process tree. For a new execution inspect its own resource receipt independently. We retain all original observations. Software checks do not qualify behavior on other identities, loads, backbones or normal conversations.
+The worker allowance is 593 seconds and 48 GiB. The [startup record](PRELOAD04.md) explains the debit. The recount includes the original startup debit conservatively even for an external replay. It uses NumPy and no model. Verifying the original frozen software requires the full Git repository.
 
 ## Rollback and limits
 

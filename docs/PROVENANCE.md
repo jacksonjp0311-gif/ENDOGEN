@@ -1,5 +1,17 @@
 # Component provenance
 
+## v0.4.0 continuity
+
+The starting point is published [v0.2.0](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/6df8dbea995d83bb3fe3712811dc75082a767eea) and the retained v0.3 HOLD at `50765afd34b6f480680a424577b07b8e67a96fc3`. The [protocol](PROTOCOL04.md), independently transcribed [target IDs](../tools/panel04.py), integration policy and console were fixed at `f36492597c97693b6d7a9f59b9e23de4e9f1a155`. A [pre-load correction](PRELOAD04.md) at `a8c1d1ea5627415a0f42dbddd65c77331f460e1b` fixed one comparator-hash name and debited seven seconds before any model load.
+
+| Component | Origin and boundary |
+|---|---|
+| [Console translator](../endogen/ask.py) | New deterministic read forms. The [CLI](../endogen/cli.py) dispatches to the v0.2 engine. No reader, state, permissions or weight change. |
+| [Worker](../tools/smoke04.py) | Inherits the v0.3 process limits, vector encoding and v0.2 comparator code. Uses the same local assets and seed. The two new streams and targets are synthetic. Tokenizer preflight used only GGUF metadata. |
+| [Precision policy](../tools/precision04.py) | Independent NumPy direct and partition calculations and centered-variance integration. Uses prior logits only for historical checks. No new training or scoring rule in the runtime. |
+| [Independent replay](../tools/replay04.py) | Checks pinned commits, all three earlier manifests, unchanged evidence, donor/source correspondence, command order and matched outcomes. Older manifests bind source to the corresponding old revision. |
+| [Bug2Eval controls](BUG2EVAL04.md) | Two intentional parser faults tested with the same pinned MIT tool. The earlier seven captures and their hashes are retained. |
+
 ## v0.3.0 preservation lab
 
 [Release v0.2.0](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/6df8dbea995d83bb3fe3712811dc75082a767eea) is the rollback point. The [pre-run commit](https://github.com/jacksonjp0311-gif/ENDOGEN/commit/4685633ea50244e495684a01a1aeef7e6874dd70) freezes the protocol, instruments and regression controls. All prior inference modules and numerical formats are unchanged. Only the new offline diagnostic module was added under `endogen/`. The installed application still identifies as v0.2.0 because the candidate failed a functional gate.

@@ -1,6 +1,24 @@
-# ENDOGEN v0.3.0 · Mathematical continuity
+# ENDOGEN v0.4.0 · Mathematical continuity
 
 The equations below describe the pinned implementation. [Lineage](LINEAGE.md) links each research stage to the original sources. [Provenance](PROVENANCE.md) maps code files to those sources. Results from IWT and this local smoke have different scopes.
+
+## v0.4 prospective check and feasibility
+
+For $d=z'-z$ and $p=\mathrm{softmax}(z)$, the [new precision check](../tools/precision04.py) uses two distinct expressions for the same base-to-changed divergence. One sums $p_i(\log p_i-\log q_i)$ using separately normalized vectors. A second forms
+
+$$
+K=\log E_p[\exp(d-c)]-E_p[d-c],
+$$
+
+where $c$ is the shift at the largest base logit. It computes the partition difference independently by log-add-exp reduction. The choice of $c$ cancels exactly. Float64 avoids subtracting large fp32 scores in the probability calculations. Neither expression integrates a path or selects an answer. The two direct estimates and the signed loss identity must agree within $10^{-10}$ nats. Scores also face separate checks against the original PyTorch measurements.
+
+For $f(t)=\log\sum_i\exp(z_i+t d_i)$, $f'(t)=E_{p_t}d$ and $f''(t)=\mathrm{Var}_{p_t}(d)$. Integrating twice recovers $K=\int_0^1(1-t) f''(t)\,dt$ exactly. The lab evaluates the variance with centered deviations. It requires **both** 64- and 128-node estimates to agree with the direct KL and each other within the original $10^{-7}$ absolute tolerance. Quadrature remains an approximation. In particular two estimates can miss the same narrow transition, which is why a direct reference is required. The prospective rule does not reinterpret the v0.3 result below.
+
+### Does any measured setting meet both objectives?
+
+The demonstrated operating scope is an explicit authorized query plus a separate untouched fallback. Full recall and unchanged automatic prose logits can coexist on these fixtures. Under forced first-position exposure the two measured policies had identical donors and mean loss +2.346527 nats on the v0.3 panel. The observed second-position tradeoff is local to two represented groups for the three changed donors. Neither policy has demonstrated the original joint criterion. There is no search over gains and no inference about every possible displacement.
+
+A sufficient obstruction exists in a special two-class example. Suppose an identical residual, head and displacement must both move the winner away from a prose target with base mass $p_t$ and preserve that target. Strict victory for its rival implies $q_t<1/2$, hence $\Delta\mathrm{NLL}_t>\log(2p_t)$. With $p_t=0.8$ this exceeds 0.47 nats. A tie cannot establish a strict win. This is a pointwise counterexample, whereas the registered gate uses a paired uncertainty endpoint. Real donors and recipients need not start at the same residual. For example, adding $(0,2)$ to $(1,0)$ flips the recall winner while adding the same shift to $(8,0)$ barely changes the first token's loss. Both cases are [synthetic tests](../tests/test_panel04.py). Neither establishes feasibility or impossibility for all native Qwen queries.
 
 ## What the preservation audit measures
 

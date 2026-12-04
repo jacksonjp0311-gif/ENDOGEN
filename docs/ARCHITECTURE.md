@@ -1,6 +1,6 @@
 # Architecture and trust boundary
 
-ENDOGEN v0.3.0 is a local, single-owner Python console for **synthetic records**. There is no general-purpose agent loop, remote inference, retrieval service, tool calling or background training. The frozen Qwen decoder has no retained conversation.
+ENDOGEN is a local, single-owner Python console for **synthetic records**. There is no general-purpose agent loop, remote inference, retrieval service, tool calling or background training. The frozen Qwen decoder has no retained conversation.
 
 ```text
 Console → explicit command parser
@@ -28,6 +28,12 @@ Console → explicit command parser
 
 The sole change in v0.2.0 inference is the choice between two existing bounded displacement sizes on a hit. The [reader](../endogen/reader.py) checks full-vocabulary competition on the raw axis before accepting the shared size. The historical policy remains available as `RawReader` in the comparison harness. Neither B_gate nor Bug2Eval runs in the application.
 
+## Explicit question forms in v0.4
+
+The console accepts exactly two new question forms. `/ask What is the color of maple?` and `/ask Which color does maple have?` both generate the existing command `/query maple color`. The [translator](../endogen/ask.py) requires the case-sensitive complete pattern and alphabetic fields. Existing field tokenization and reserved-marker rules still apply. No write is authorized by a question. A malformed explicit request produces an error, and a missing binding abstains. Plain questions without the slash stay on ordinary Qwen even if they name a stored key. This is template translation, with no open-ended semantic parser.
+
+The [console](../endogen/cli.py) is the only caller that adds this syntax. Direct `Session.execute` clients keep using the original commands. The worker compares the actual dispatch path with a second full canonical execution, including generated token IDs, step traces and displacement hashes on the same unchanged numerical image. Both start with new Qwen computation. Historical v0.1 and B_gate controls may share an identical prefix. The unassisted comparison uses no memory.
+
 ## Read-only preservation lab
 
 ```text
@@ -44,7 +50,9 @@ Fixed synthetic commands ──► isolated temporary streams ──► ordinary
 
 The application never imports the [evaluation harness](../tools/smoke03.py). The [lab](../tools/lab03.py) reads only synthetic files, with no access to a live session, model object, network or user bank. Model runs are separate, explicit local commands. The harness uses disposable test streams and observes the same console dispatch path. Only the harness adds a donor to an unrelated residual. The resulting distribution is scored offline and cannot change the session. No score, target or diagnostic decision feeds back into generation.
 
-The [v0.3 protocol](SMOKE03.md) keeps the original nonzero first-position test separate from later-position stress and from the plain-text fallback. The diagnostic fails visibly on a missing, switched or inactive donor, a corrupt vector, a changed target or inconsistent metrics. The registered checker stops at the first excessive quadrature error. The separate [post-run review](../tools/review03.py) verifies that rejection and reports the remaining rows. Release and scientific decisions are both HOLD.
+The [v0.4 protocol](PROTOCOL04.md) adds an independent precision check, a complete canonical-control forward, two ordinary-chat steps per stream and a replay of the original six recipient residuals and first-position displacements through the frozen head. Saved synthetic outputs are test receipts only. These files never become an application store or inference input. The [recount](../tools/replay04.py) needs NumPy and no model.
+
+The [v0.3 protocol](SMOKE03.md) keeps the original nonzero first-position test separate from later-position stress and from the plain-text fallback. The diagnostic fails visibly on a missing, switched or inactive donor, a corrupt vector, a changed target or inconsistent metrics. The registered checker stops at the first excessive quadrature error. The separate [post-run review](../tools/review03.py) verifies that rejection and reports the remaining rows. The v0.3 release and scientific decisions remain HOLD.
 
 ## Interface
 

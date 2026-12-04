@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 · 2026-12-04
+
+- Added two explicit question forms through the canonical v0.2 reader. Preserved command authorization, state format, numerical writes, rollback, structural stopping and plain-text fallback.
+- Verified all 40 archived and 16 fresh distributions with an independent KL calculation and 64/128-node quadrature. The v0.3 32-node rejection remains a historical HOLD.
+- One Qwen execution produced 8/8 exact responses on two fresh streams with full canonical parity. The preceding launcher failed before model load. The corrected run and the failed launch consumed 424.968 seconds combined.
+- Retained the 0.25-nat ceiling. First and later forced exposures averaged +2.537 and +0.844 nats. Scientific qualification HOLD. Added two offline Bug2Eval controls and preserved all prior evidence.
+
 ## 0.3.0 candidate · unreleased · HOLD
 
 - Added an offline scalar audit, full synthetic logits and displacement replay, a fixed second-position stress test and two deterministic Bug2Eval negative controls.

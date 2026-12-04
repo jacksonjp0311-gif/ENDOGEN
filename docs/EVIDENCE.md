@@ -1,4 +1,62 @@
-# Engineering evidence ledger · v0.3.0
+# Engineering evidence ledger · v0.4.0
+
+**Functional checks PASS · Numerical verification PASS · Scientific qualification HOLD**
+
+[Raw records](../evidence/v0.4.0/trace.jsonl) · [Vector files](../evidence/v0.4.0/vectors) · [Independent scores](../evidence/v0.4.0/summary.json) · [Resources](../evidence/v0.4.0/resource.json) · [Startup failure](PRELOAD04.md) · [Replay](REPRODUCE.md)
+
+The [prospective protocol](PROTOCOL04.md) fixed two fresh streams, four bindings and eight positive reads. No v0.1/v0.2 key appears in the new streams. Fields and values were checked against the tokenizer metadata before inference. This is a test of two explicit console patterns with one relation and two-token values. Paraphrase forms share the same internal canonical request. They cannot demonstrate free-form language understanding. The four reads within a stream share a bank. The v0.2 canonical arm made separate native forwards on the same image. Historical raw and B_gate arms could share equal prefixes, while untouched Qwen received the four distinct marked questions and no historical text.
+
+### Precision and the retained v0.3 failure
+
+The original 32-node verifier again rejected the ellipsis transplant on its kitchen-window recipient. The saved run recorded an error of 6.661823 × 10⁻⁷, above 10⁻⁷. All 40 archived comparisons passed the *prospective* direct, log-partition and 64/128-node checks. Maximum archived absolute discrepancies were 2.22 × 10⁻¹⁵ for the loss identity, 1.69 × 10⁻¹⁴ for the independent partition, 2.13 × 10⁻¹⁴ at 64 nodes, 7.46 × 10⁻¹⁴ at 128 nodes and 9.59 × 10⁻¹⁴ between orders. These results validate the new estimator on known cases. They leave the v0.3 functional rejection intact.
+
+On the six original first-position recipients the actual frozen head reproduced the unassisted and forced logits with maximum difference zero. The historical mean excess of 2.346527 nats decomposes into 2.156343 KL and a signed 0.190184 target correction. Among the three changed second displacements, equally weighting their **two** contexts, the earlier raw → repaired means remain 5.725964 → 10.674817 nats excess and 4.092543 → 8.339498 KL. None of these repeated observations enlarges the fresh sample.
+
+### Fresh native panel
+
+| Gate or reference | Observed outcome |
+|---|---|
+| Explicit v0.4 questions | 8/8 exact, 8/8 correct stops |
+| Independent v0.2 canonical execution | 8/8 exact, 8/8 paired matches including gains and displacement hashes |
+| Replacements and unaffected bindings | 2/2 latest values and 2/2 retained facts |
+| Historical raw and B_gate | Both 8/8 exact |
+| Untouched Qwen | 0/8 target prefixes, four fixed steps per distinct marked question |
+| Missing, wrong relation, other stream and forgotten | 2/2 abstentions in each category, 8/8 total |
+| Two reset histories | Passed the native logit and recurrent checks |
+| Duplicate teach, malformed question | Both rejected in each stream with no state change |
+| Rollback, persistence and deletion | Both streams restored the original bytes. Reopening after deletion preserved absence. |
+| Unrelated prose and unmarked questions | 0/6 memory activations, untouched winners and logits on checked steps |
+
+The four native outputs per stream were `pink pink`, `red!`, `brown;`, `red!` and `gray gray`, `black...`, `violet!`, `black...`. A complete stop is scored separately from token identity. Both unmarked questions produced only a double newline followed by the model's thinking marker over two greedy steps. The observation is parity with the untouched raw completion interface. It tells us little about the usefulness of a conversation. Reload used new session objects with the same frozen process, not an OS restart.
+
+### Preservation and uncertainty
+
+| Four prompt targets · nats | Mean base NLL | Mean changed NLL | Mean excess | KL | Target term | Winner changes |
+|---|---:|---:|---:|---:|---:|---:|
+| Automatic | 2.498782 | 2.498782 | 0 | 0 | 0 | 0/4 |
+| Forced first positions | 2.498782 | 5.035530 | +2.536748 | 2.555469 | −0.018722 | 4/4 |
+| Forced second positions | 2.498782 | 3.342862 | +0.844080 | 0.788698 | +0.055382 | 6/8 |
+
+| Independent stream | First excess | First KL | Later excess | Later KL |
+|---|---:|---:|---:|---:|
+| maple / pearl | 1.520103 | 1.450586 | 0.924571 | 0.790151 |
+| candle / harbor | 3.553392 | 3.660353 | 0.763588 | 0.787244 |
+
+The four ordered resamples of two equally weighted streams give descriptive 95% intervals of [1.520103, 3.553392] nats for first-position excess and [0.763588, 0.924571] for later excess. The paired recall difference versus the canonical control was zero in both streams, yielding [0, 0] on these resamples. This degenerate interval cannot establish population equivalence. The new second-position results use different inputs from the v0.3 changed-only subset. They cannot show a preservation improvement.
+
+All 16 fresh distribution comparisons passed. Maximum absolute errors were 1.23 × 10⁻¹⁵ or less on the scalar identity, 9.44 × 10⁻¹⁵ on the independent KL reference, 5.33 × 10⁻¹⁵ and 2.45 × 10⁻¹⁴ on the 64- and 128-node integrals, 2.71 × 10⁻¹⁴ between integration orders and 4.16 × 10⁻¹⁴ against PyTorch (rounded upward). This verifies the magnitude of the distortion. **No tested setting demonstrates both native recall and the original ≤0.25-nat upper endpoint under genuine forced exposure.** The prior stratum-level requirements remain intact. The prototype stays limited to explicit synthetic commands with ordinary fallback.
+
+### Cost and process
+
+The first launcher invocation failed before model load due to a digest function name error. Its 6.562 seconds were debited from the original allowance, rounding up to seven seconds. The single native run then used 418.406 seconds of 593, for **424.968 seconds combined** and 2,974.531 worker CPU seconds in the native run. Peak sampled worker-tree RSS was 12,956,643,328 bytes (12.07 GiB) against 48 GiB. Sampling can miss short peaks and count shared pages twice. Median explicit query, single prose step and two-step chat latencies were 11.75, 5.99 and 13.09 seconds. These are functional observations, with no speed claim.
+
+The live 61-slot bank remains 515,684 bytes, 515,765 on disk or 1,031,449 with one undo. The smoke occupied four slots per stream at most. Thirty-six separate compressed files (14,513,601 bytes) support offline review and never enter live memory. All 77 software tests passed across the PyTorch and supervisor environments, including the pre-load regression and four evidence checks. The [nine Bug2Eval controls](BUG2EVAL04.md) include two deliberate question-parser faults. Check the [provenance](PROVENANCE.md) for the exact freeze, launch correction and rollback point.
+
+**Human review checkpoint.** Retain the explicit boundary. The unsolved question is whether a different bounded read can preserve unrelated distributions under real exposure without losing native expression. No reader changes, autonomous actions or production promotion follow from this release.
+
+---
+
+# Archived engineering evidence · v0.3.0
 
 **Preservation remains HOLD.** This version adds observability and regression checks. Neither the frozen reader nor the memory write, dispatch or rollback path changed. The [registered protocol](SMOKE03.md) and [pre-run freeze](https://github.com/jacksonjp0311-gif/ENDOGEN/commit/4685633ea50244e495684a01a1aeef7e6874dd70) specify a single repeat of the v0.2 functional panel. See the [raw records](../evidence/v0.3.0/trace.jsonl), [full vector archive](../evidence/v0.3.0/vectors), [recount](../evidence/v0.3.0/summary.json) and [supervisor receipt](../evidence/v0.3.0/resource.json).
 
