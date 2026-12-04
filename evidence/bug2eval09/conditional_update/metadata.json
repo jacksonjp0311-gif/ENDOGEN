@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 3592,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "7a616f5d8f0350b6c7caa5fe4c33f098585f6ec69c56771595dfc61e22a51061"
+    },
+    "before": {
+      "bytes": 2059,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "07d37b667415bf8db2679e6d22bc12d7e2df4ea395f49d2d33bade54f59da100"
+    },
+    "prompt": {
+      "bytes": 60,
+      "path": "prompt.md",
+      "sha256": "9828a2e70610bcb88db6ad70a0a1df115ab5bfe8959d67f21ba2080e5df3b726"
+    }
+  },
+  "case_id": "conditional_update",
+  "created_at": "2026-12-04T20:29:05Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/context09.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN conditional_update \u00b7 historical translator failure",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 3586,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "5c347eef9a8657d6203e864e63186e0bf6bbdc455cb4e6d926868aa31d517052"
+    },
+    "before": {
+      "bytes": 2052,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "ed3848671301b640148ea31c53f1afabc0254366564849fddd63f78ee8ab49bf"
+    },
+    "prompt": {
+      "bytes": 57,
+      "path": "prompt.md",
+      "sha256": "637c0578fbfee3063238bac89832a82bb39823aedec48d4c941bc06c62f4aaba"
+    }
+  },
+  "case_id": "uncertain_teach",
+  "created_at": "2026-12-04T20:29:05Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/context09.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN uncertain_teach \u00b7 historical translator failure",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

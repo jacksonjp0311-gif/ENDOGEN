@@ -4,14 +4,14 @@ import json
 from pathlib import Path
 import sys
 
-from . import cli, scope08
+from . import cli, scope08, context09
 from .backbone import FrozenQwen
 from .engine import Session
 from .line import validate
 from .stages import STAGES, unsupported
 from .text import Text
 
-HELP = scope08.HELP + "\n\nExplicit commands (available in both modes)\n" + cli.HELP
+HELP = context09.HELP + "\n\n" + scope08.HELP + "\n\nExplicit commands (available in both modes)\n" + cli.HELP
 
 
 def _enabled(session):
@@ -33,7 +33,7 @@ def dispatch(session, line, observe=None):
             marks = dict.fromkeys(STAGES, "skipped")
             marks["parse"] = "scope"
             return dict(status="scope", enabled=_enabled(session), diagnostics=marks)
-        request = scope08.translate(line, _enabled(session))
+        request, lead = context09.route(line, _enabled(session))
     except scope08.Clarify as exc:
         result = unsupported(str(exc))
         result["diagnostics"]["parse"] = "ambiguous"
@@ -43,6 +43,10 @@ def dispatch(session, line, observe=None):
 
     # Keep legacy authorization, model, structural stop and observer logic identical.
     result = cli.dispatch(session, request, observe)
+    if result["status"] in ("answer", "abstain"):
+        result["intent"] = "contextual" if lead else "direct"
+        if lead:
+            result["use"] = lead
     if result["status"] == "answer":
         result["source"] = "remembered_assertion"
     elif result["status"] == "completion":
@@ -60,6 +64,9 @@ def _message(result):
         return "Conversational memory is off. Explicit slash commands remain available."
     if result["status"] == "answer":
         value = json.dumps(result["text"], ensure_ascii=True)
+        if result.get("use"):
+            return (f"{result['use']} from your saved assertion (unverified)  "
+                    f"{value}  ({result['seconds']:.2f} s)")
         return f"Saved in this stream (unverified)  {value}  ({result['seconds']:.2f} s)"
     if result["status"] == "help":
         return HELP
@@ -100,7 +107,7 @@ def main():
     p.add_argument("--state-dir", type=Path, required=True)
     p.add_argument("--stream", required=True)
     p.add_argument("--threads", type=int, default=8)
-    p.add_argument("--tokens", type=int, default=4, help="Prose and chat generation limit (1–16)")
+    p.add_argument("--tokens", type=int, default=4, help="Prose and chat generation limit (1â€“16)")
     p.add_argument("--json", action="store_true", help="Emit one result object per line")
     p.add_argument("--explain", action="store_true", help="Show stage diagnostics in the human console")
     a = p.parse_args()

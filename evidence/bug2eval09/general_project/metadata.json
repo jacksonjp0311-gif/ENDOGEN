@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 3583,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "81dc7bbf0d12b5cb4494f46172e63c071bd4e49ac25651b419658ae3af059087"
+    },
+    "before": {
+      "bytes": 2049,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "1c1c7490d3f2887244e8e66d49bb5c8c38ac65613c122c16b2fc574629790449"
+    },
+    "prompt": {
+      "bytes": 57,
+      "path": "prompt.md",
+      "sha256": "14a084885da9fc2b0567208bd669d5ef837668a9edc5f6aca9a791402990930c"
+    }
+  },
+  "case_id": "general_project",
+  "created_at": "2026-12-04T20:29:06Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/context09.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN general_project \u00b7 historical translator failure",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

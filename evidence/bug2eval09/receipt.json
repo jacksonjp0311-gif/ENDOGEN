@@ -1,0 +1,87 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "verify.py"
+  ],
+  "bug2eval_commit": "8b794dec92a41a3c974f378517b229cbe6c816d1",
+  "candidate_sha256": "381efcec2fa78426b1ccf1b26da4c4b93c598ee2808bbf260bd5324f33106b8c",
+  "cases": {
+    "conditional_update": {
+      "after": {
+        "archive_sha256": "7a616f5d8f0350b6c7caa5fe4c33f098585f6ec69c56771595dfc61e22a51061",
+        "module": "endogen/context09.py",
+        "module_sha256": "381efcec2fa78426b1ccf1b26da4c4b93c598ee2808bbf260bd5324f33106b8c"
+      },
+      "before": {
+        "archive_sha256": "07d37b667415bf8db2679e6d22bc12d7e2df4ea395f49d2d33bade54f59da100",
+        "module": "endogen/scope08.py",
+        "module_sha256": "d6bc821d013c1e3f1ea3a33cc6c0c6212893a9a92da3a78414761559952a10f3"
+      },
+      "expected": "clarify",
+      "kind": "historical translator failure",
+      "observed": "/replace favorite snack cake if available",
+      "request": "Update my favorite snack to cake if available.",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "conditional_update regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "f4adaa6a4c3af7a0e148c683595f39d804563c068fe51b8045dfb478a7770c1d"
+    },
+    "general_project": {
+      "after": {
+        "archive_sha256": "81dc7bbf0d12b5cb4494f46172e63c071bd4e49ac25651b419658ae3af059087",
+        "module": "endogen/context09.py",
+        "module_sha256": "381efcec2fa78426b1ccf1b26da4c4b93c598ee2808bbf260bd5324f33106b8c"
+      },
+      "before": {
+        "archive_sha256": "1c1c7490d3f2887244e8e66d49bb5c8c38ac65613c122c16b2fc574629790449",
+        "module": "endogen/scope08.py",
+        "module_sha256": "d6bc821d013c1e3f1ea3a33cc6c0c6212893a9a92da3a78414761559952a10f3"
+      },
+      "expected": "/chat What is a project plan?",
+      "kind": "historical translator failure",
+      "observed": "clarify",
+      "request": "What is a project plan?",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "general_project regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "ac8281fec54a48ab3b4e2da923a399778d27294a17e0fd288c1f166a10325e88"
+    },
+    "uncertain_teach": {
+      "after": {
+        "archive_sha256": "5c347eef9a8657d6203e864e63186e0bf6bbdc455cb4e6d926868aa31d517052",
+        "module": "endogen/context09.py",
+        "module_sha256": "381efcec2fa78426b1ccf1b26da4c4b93c598ee2808bbf260bd5324f33106b8c"
+      },
+      "before": {
+        "archive_sha256": "ed3848671301b640148ea31c53f1afabc0254366564849fddd63f78ee8ab49bf",
+        "module": "endogen/scope08.py",
+        "module_sha256": "d6bc821d013c1e3f1ea3a33cc6c0c6212893a9a92da3a78414761559952a10f3"
+      },
+      "expected": "clarify",
+      "kind": "historical translator failure",
+      "observed": "/teach favorite snack maybe cake",
+      "request": "Remember that my favorite snack is maybe cake.",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "uncertain_teach regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "eb4ad5e1a86c1807fb4e56e3b64183e1f7a0becb21c86786db3f892400be97fe"
+    }
+  },
+  "license": "MIT",
+  "parent": "eebf45229a1bc2a6fb429007d1b1d90556cd330a",
+  "reference_sha256": "d6bc821d013c1e3f1ea3a33cc6c0c6212893a9a92da3a78414761559952a10f3",
+  "version": "0.1.3"
+}
