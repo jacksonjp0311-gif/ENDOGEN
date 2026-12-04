@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 732,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "b7ad0246f6aa5b51d5139d3af6ba37e42a116250f570701c5773e4db92d0ee5c"
+    },
+    "before": {
+      "bytes": 731,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "fa4807bb053a5453383dfcaefb008267faf0c50ff5c1018410ee5ae54501abe7"
+    },
+    "prompt": {
+      "bytes": 52,
+      "path": "prompt.md",
+      "sha256": "3bd2d3b11c5c86e99b807efcee577f9960783ca8e44953e0d9b03a90a017830b"
+    }
+  },
+  "case_id": "ask_boundary",
+  "created_at": "2026-12-04T18:05:52Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/ask.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN ask_boundary \u00b7 injected functional control",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

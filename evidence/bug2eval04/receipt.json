@@ -1,0 +1,52 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "verify.py"
+  ],
+  "bug2eval_commit": "8b794dec92a41a3c974f378517b229cbe6c816d1",
+  "cases": {
+    "ask_binding": {
+      "after": {
+        "archive_sha256": "5cdceb54601f27a4a1a84a0467541d0a63fb51a869ecdaa45a7af2861d0371bf",
+        "module_sha256": "9a7434ac12ff82df1c5cf49790f88acbe44e78cd39b23e8f859e521c49815e4f"
+      },
+      "before": {
+        "archive_sha256": "d74f3aa6319ba6067e50665d8432655fcbf6f6f814bd831610ac80f7aa329d5f",
+        "module_sha256": "4d55f52b7a08f665f4482cee8d60dba42aff284bb5574555a81568920140a6a3"
+      },
+      "kind": "controlled mutation",
+      "module": "endogen/ask.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "ask_binding regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "3d9cc29f3da57a6bb377e53d103c88c55026940dbbeac6dbe36c296d605abb6a"
+    },
+    "ask_boundary": {
+      "after": {
+        "archive_sha256": "b7ad0246f6aa5b51d5139d3af6ba37e42a116250f570701c5773e4db92d0ee5c",
+        "module_sha256": "9a7434ac12ff82df1c5cf49790f88acbe44e78cd39b23e8f859e521c49815e4f"
+      },
+      "before": {
+        "archive_sha256": "fa4807bb053a5453383dfcaefb008267faf0c50ff5c1018410ee5ae54501abe7",
+        "module_sha256": "f2e749d8ad23d889e528c944fe80d68d27d27f2e9ff7efecb0c99aa79b56e839"
+      },
+      "kind": "controlled mutation",
+      "module": "endogen/ask.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "ask_boundary regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "08d62343832e7e33d3acc21d59e121433038d56c3d6fb71e01de6018ef349805"
+    }
+  },
+  "license": "MIT",
+  "version": "0.1.3"
+}

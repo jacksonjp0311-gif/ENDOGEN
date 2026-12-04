@@ -3,14 +3,20 @@ import argparse
 import json
 from pathlib import Path
 import sys
+from .ask import USAGE, canonicalize
 from .backbone import FrozenQwen
-from .engine import HELP, Session
+from .engine import HELP as SESSION_HELP, Session
 from .text import Text
+
+HELP = SESSION_HELP + "\nExplicit alternatives to /query\n" + USAGE
 
 
 def dispatch(session, line, observe=None):
     try:
-        return session.execute(line, observe=observe)
+        result = session.execute(canonicalize(line), observe=observe)
+        if result["status"] == "help":
+            result["text"] = HELP
+        return result
     except (ValueError, RuntimeError, OSError) as exc:
         return {"status":"error", "reason":str(exc)}
 

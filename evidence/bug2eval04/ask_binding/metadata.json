@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 717,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "5cdceb54601f27a4a1a84a0467541d0a63fb51a869ecdaa45a7af2861d0371bf"
+    },
+    "before": {
+      "bytes": 717,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "d74f3aa6319ba6067e50665d8432655fcbf6f6f814bd831610ac80f7aa329d5f"
+    },
+    "prompt": {
+      "bytes": 51,
+      "path": "prompt.md",
+      "sha256": "590fadf88abf453785effe5068ca2cd53063f5b2e48c54e2097329fe6d85ce20"
+    }
+  },
+  "case_id": "ask_binding",
+  "created_at": "2026-12-04T18:05:52Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/ask.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN ask_binding \u00b7 injected functional control",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

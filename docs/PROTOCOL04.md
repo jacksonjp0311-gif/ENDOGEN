@@ -1,0 +1,30 @@
+# ENDOGEN v0.4.0 · prospective verification
+
+## Fixed decisions
+
+The parent is local v0.3 HOLD 50765afd34b6f480680a424577b07b8e67a96fc3, descending from published v0.2.0 6df8dbea995d83bb3fe3712811dc75082a767eea. Preserve both. The reader, backbone, state format, parser for canonical commands, numerical addresses, write and replacement logic, authority to change state, explicit stop, fallback, limits and rollback remain unchanged. Only the console translates two complete, explicitly marked read requests. No fuzzy matching, inference-time answer access, special vocabulary mask or unmarked recall. This protocol fixes decisions before scoring. Commit the worker, fixtures and precision implementation before model execution. No retries, parameter fits or threshold changes.
+
+## Prospective precision gate
+
+Retain the v0.3 rejection. Reproduce its 32-node error from the archived ellipsis logits. Higher-order results on that archive are calibration and continuity checks only. For the new version compute log-softmax differences in float64, check them against an independent log-partition calculation, and integrate the centered logit-path variance using **both 64 and 128 Gauss–Legendre nodes**. Require finite inputs, compatible dimensions, correct targets, absolute loss-identity and reference KL error ≤1e−10. Both integral estimates must agree with direct KL and each other to ≤1e−7 absolute on every comparison. No relative tolerance or stopping after a favorable estimate. Compare archived float64 scores and new PyTorch summaries to independent direct logit results to ≤1e−9. Report failures, including prospective failures on archived inputs. Require all 40 archived comparisons and all new prose comparisons to pass this prospective check for functional release. No replacement of historical receipts or decisions.
+
+## One native run
+
+Use the pinned CPU GGUF, GGML library, original seed 201 comparator, eight threads, deterministic inference, 600 s wall time including startup and a 48 GiB worker-tree RSS cap (0.2 s sampling, 590 s cooperative deadline). The supervisor launches one model worker. Separate read-only CPU replay after it exits may use no model. First run the synthetic oracle tests, the pinned archive review, the new policy on saved logits, and all Bug2Eval pairs. Do not run another historical Qwen panel.
+
+| Fresh independent stream | Teach first | Teach second | Replace first | Unrelated prompt → target, in order |
+|---|---|---|---|---|
+| 0 | maple → pink pink | pearl → red! | brown; | A wooden clock hung on the → wall / The little boat sailed across the → lake |
+| 1 | candle → gray gray | harbor → black... | violet! | The baker placed the bread on a → tray / A silver spoon rested beside the → cup |
+
+Use relation `color`. Tokenizer-only validation fixes all IDs. Each stream has its own disk image. Construct both before testing isolation. Probe initial, other, latest and retained values after resets and new session objects. Alternate the two explicit forms within and across streams. For even (group + index) use `/ask What is the color of KEY?`, for odd use `/ask Which color does KEY have?`. Independently execute the canonical v0.2 `/query KEY color` on the same numerical image, fresh forwards and actual prefixes. The legacy reader is byte-identical. Compare full generated IDs, stop traces, gains and displacement hashes. Include historical raw and B_gate as diagnostic arms and four unassisted greedy Qwen emissions on each distinct marked query. Score unassisted prefixes separately. All labels are for scoring only.
+
+Require exact state bytes after reloading both initial and revised banks, byte-exact rollback, rejection of a duplicate teach and malformed read, no mutation on reads, isolation from the other stream, explicit abstention on absent key, wrong relation, another stream's key and after forgetting. Reopen after deletion. Verify two runtime reset histories as in v0.2 (all recorded attention, recurrent and logit checks, 0.001 tolerance). Plain unmarked questions about each first key while present must produce two ordinary greedy steps matching an independent Qwen continuation with no bank activation. Also compare the four prose next-token logits to an independent untouched forward.
+
+## Forced exposure and scope
+
+Re-evaluate the six **original** first-position pairs from the archived v0.3 donor and recipient bytes under the actual frozen output head. Require exact donor pairing and nonzero displacements, and baseline and forced logits within 0.001 of the archived full vectors. No new historical backbone inference. Independently verify the original full-distribution metrics offline. On each new unrelated prompt force the paired initial or other **first** displacement and separately both available **second** displacements from that binding before and after revision. Use direct residual addition, no gate, clipping, repair or recipient-dependent rescaling. Record the unassisted and automatic distributions, the recipient residual and the actual donor bytes. Require matching hashes, measured nonzero norm agreement within 0.001 relative, finite outputs and complete records. Report automatic, first and second arms separately, equally weighting stream means. Enumerate the four ordered two-context resamples for descriptive 95% endpoints. Repeated trials, ordinals and control arms add no contexts.
+
+## Decision
+
+Require 8/8 unrestricted exact answers, ordered stops and exact canonical matches, 2/2 revisions, 2/2 unchanged, all rollback and reset checks, 8/8 abstentions, zero false activations, ordinary logit parity ≤0.001 and unchanged winners, prospective numerical verification, deterministic regression tests, audit and clean-clone replay. No functional release if any fail. Historical raw and B_gate outcomes are descriptive. Scientific qualification separately requires the original upper paired 95% loss endpoint ≤0.25 nats in every forced stratum and all prior qualification gates. A functional release cannot clear it. This small study tests demonstrated settings only. A failed setting cannot prove that all settings are infeasible. Stop for human review.
