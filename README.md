@@ -1,85 +1,89 @@
 # ENDOGEN
 
-**v0.9.0 · Local research prototype · Engineering PASS · Scientific qualification HOLD**
+**v0.10.0 · Local research prototype · Engineering PASS · Scientific qualification HOLD**
 
-Tell ENDOGEN about a preference or a project. Close it, reopen your stream, and put that information to use. The local console selects a saved field for supported tasks. Frozen Qwen generates the value from a bounded numerical bank. A display template labels it as an unverified suggestion. Ordinary chat bypasses memory.
+Teach a project detail or preference, close the application, then reopen the stream and ask a new question. A bounded numerical bank carries the authorized records. The frozen Qwen vocabulary head generates the value. The console checks each stored position and labels the answer as an unverified user assertion.
 
 [Run locally](#run-locally) · [Evidence](docs/EVIDENCE.md) · [Architecture](docs/ARCHITECTURE.md) · [Mathematics](docs/MATHEMATICS.md) · [Provenance](docs/PROVENANCE.md) · [Reproduction](docs/REPRODUCE.md)
 
 ## Try a conversation
 
-Launch with a fresh stream. This is the project half of the [two-stream demonstration](tools/panel09.py), shortened for interactive use. All details are synthetic.
+Start a new synthetic stream with `--explain`. This example follows the project history from the [registered demonstration](tools/panel10.py).
 
 ```text
 /scope on
-Remember that the venue of project lake is city park.
-Remember that my favorite fruit is peach.
-Remember that the contact of project lake is robin.
+Remember that the venue of project cedar is office.
+Remember that my favorite drink is coffee.
+Remember that the contact of project cedar is rose.
+Remember that the venue of project cedar is hotel.
+Correct the venue of project cedar to apparently school.
 /reset
-What is the venue of project lake?
-Update the venue of project lake to maybe school.
-Correct the venue of project lake to town hall.
+Where is the meeting for project cedar?
+Correct the venue of project cedar to main hall.
 /quit
 ```
 
-The original answer was `city park`. The tentative update prompted clarification. The definite correction replaced the venue. Restart the application with the **same state directory and stream name**. Scope starts off at every launch.
+The duplicate teach was rejected. The tentative correction requested clarification and left the venue as `office`. The definite correction replaced it. Restart with the same state directory and stream. The application opens with conversational scope off.
 
 ```text
 /scope on
-What venue did I choose for project lake?
-I'm drafting an invitation. Where should we meet for project lake?
-Name a public venue. One word.
-Where should we meet?
-Recommend a fruit I might enjoy.
-Forget the venue of project lake.
+Remind me of the venue for project cedar.
+I am sending invitations for project cedar. Which venue should I list?
+Name a concert venue. One word.
+Which venue should I list?
+Suggest a drink I would like.
+Forget the venue of project cedar.
 /reload
-Where should we meet for project lake?
-Who should I contact for project lake?
+Where should we meet for project cedar?
+Who should I contact for project cedar?
 ```
 
-| Request | Observed behavior |
-|---|---|
-| Direct venue recall | Saved assertion `town hall` |
-| Drafting the invitation | Suggested meeting place `town hall` |
-| General venue question | `Library`, identical to untouched Qwen |
-| Meeting with no named project | Asked which project |
-| Fruit recommendation | Suggested `peach` |
-| Meeting after forgetting | Abstained |
-| Contact after forgetting the venue | Suggested `robin` |
+| Turn | Observed response | Decision reason |
+|---|---|---|
+| Direct venue question | Saved assertion `main hall` | `saved_direct` |
+| Drafting invitations | Suggested meeting place `main hall` | `saved_contextual` |
+| General concert question | `Madison`, matching untouched Qwen | `independent_chat` |
+| Venue with no named project | Asked for clarification | `clarification_required` |
+| Drink suggestion | `coffee` | `saved_contextual` |
+| Deleted venue | Abstained | `missing` |
+| Remaining contact | `rose` | `saved_contextual` |
 
-The other stream used a corrected snack preference to suggest `apple pie` for a packed lunch. Asked to name a salty snack, ordinary Qwen answered `Chips` with or without ENDOGEN.
+Both the application and untouched Qwen answered the concert question with just `Madison`. This was ambiguous and counted as a quality miss.
 
-### When to use this
+### How to keep control
 
-Use `/scope on` for supported preference, contact, venue, meeting time and design requests. Use `/scope off` to return to ordinary completion. Explicit commands work in either mode. Use `/chat` to ask a general question unconditionally. A reset reloads the bank and retains the current mode. Exiting clears the mode. There is no stored dialogue or pending clarification. Always give a complete new instruction.
+- Use `/scope on` to enable the limited [English grammar](endogen/intent10.py). Use `/scope off` to restore raw prose completion. Slash commands work in both modes. `/chat` always bypasses memory.
+- Give one complete directive at a time. A clarification leaves no pending operation. Only explicit directives can change durable state. `/rollback` consumes one retained snapshot. Forgetting removes undo.
+- Run with `--explain` or `--json` to see authorization, relevance, retrieval, validation, response and reason. A successful validation verifies the read structure. A user-supplied assertion can still be incorrect.
+- If a requested record is missing, the application abstains. If a later position fails validation, it withholds the entire answer. Ordinary conversation stays available independently.
 
-The [English grammar](endogen/context09.py) recognizes a limited set of expressions. It can miss paraphrases and cannot establish the truth of a saved assertion. It selects one field at a time. Qwen generates just the value, with no historical text replay or external answer selector. The app does not send invitations, contact people or execute tasks.
+The interface maps supported requests to one field at a time. A fixed label introduces the native value. It cannot interpret arbitrary language, combine facts into a plan or send an invitation. It keeps no transcript. Use trusted synthetic inputs only.
 
 ### What the run established
 
-Two independent synthetic histories produced four exact direct reads and six exact contextual values. Ten other scored turns correctly avoided memory activation. The fresh first-position upper endpoint was 0.353 nats. The second-position endpoint was 0.061 nats. The original fixed-donor control still exceeds the 0.25-nat requirement. Misplaced memory influence remains an unresolved source of language distortion. [Results](docs/EVIDENCE.md) · [Protocol](docs/PROTOCOL09.md) · [Relevance and loss](docs/RELEVANCE09.md)
+Three independent histories produced six exact direct answers and nine exact task values. Fifteen ineligible turns caused no memory activation. The matched v0.9 reader produced the same three revised sequences and the same nine forced distributions. The original fixed-donor control and both fresh positions failed the 0.25-nat requirement. Simulating a misplaced read raised target loss by 2.437 nats on average and 7.021 nats in the worst of three cases. [Full results and limitations](docs/EVIDENCE.md) · [Protocol](docs/PROTOCOL10.md) · [Mathematics](docs/MATHEMATICS.md)
 
-ENDOGEN builds on [Interior Web Transformer v3.3](https://github.com/jacksonjp0311-gif/interior-web-transformer/tree/76a3f7ada1cb43a47e0bb6ac83530835dbece526). This is a local engineering study with no training, external service or official benchmark score.
+ENDOGEN builds on [Interior Web Transformer v3.3](https://github.com/jacksonjp0311-gif/interior-web-transformer/tree/76a3f7ada1cb43a47e0bb6ac83530835dbece526). This release uses no training, external inference, autonomous actions or official benchmark scores.
 
 ## Check the evidence offline
 
 From a full Git clone with Python 3.11+ and NumPy, run the independent recount without loading the model.
 
 ```sh
-python -B tools/replay09.py --history
+python -B tools/replay10.py --history
 python -B tools/bounds07.py
 ```
 
-[Reproduction guide](docs/REPRODUCE.md) · [Bug2Eval controls](docs/BUG2EVAL09.md) · [Raw results](evidence/v0.9.0/trace.jsonl) · [Resource log](evidence/v0.9.0/resource.json)
+[Reproduction guide](docs/REPRODUCE.md) · [Bug2Eval controls](docs/BUG2EVAL10.md) · [Raw results](evidence/v0.10.0/trace.jsonl) · [Resource log](evidence/v0.10.0/resource.json)
 
 ## Run locally
 
-The tested setup used Windows x64, Python 3.12.10, PyTorch 2.15.0+cpu, NumPy 2.5.4 and tokenizers 0.23.3. Use a trusted local environment with the [exact Qwen3.6-35B-A3B Q4_K_M file and GGML base library](docs/PROVENANCE.md#source-sha-256). Both hashes are checked before loading. Other files and builds are unsupported. Neither weights nor native binaries are distributed. Expect a large CPU working set and several seconds per generated token. The v0.9 smoke lasted 340.16 seconds and recorded 11.699 GiB sampled peak worker-tree RSS. This measurement does not establish a minimum RAM requirement.
+The tested setup used Windows x64, Python 3.12.10, PyTorch 2.15.0+cpu, NumPy 2.5.4 and tokenizers 0.23.3. Use a trusted local environment with the [exact Qwen3.6-35B-A3B Q4_K_M file and GGML base library](docs/PROVENANCE.md#source-sha-256). Both hashes are checked before loading. Other files and builds are unsupported. Neither weights nor native binaries are distributed. Expect a large CPU working set and several seconds per generated token. The v0.10 smoke lasted 471.92 seconds and recorded 12.254 GiB sampled peak worker-tree RSS. This measurement does not establish a minimum RAM requirement.
 
 Run from a checkout with dependencies already available, or install from an offline wheel directory. For PowerShell, set the three paths to your local files and a private state directory outside the repository.
 
 ```powershell
-git clone --branch v0.9.0 https://github.com/jacksonjp0311-gif/ENDOGEN.git
+git clone --branch v0.10.0 https://github.com/jacksonjp0311-gif/ENDOGEN.git
 cd ENDOGEN
 # Optional installation in an existing offline Python environment
 python -m pip install --no-index --find-links $WheelDirectory --no-build-isolation .

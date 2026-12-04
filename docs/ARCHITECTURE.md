@@ -1,5 +1,23 @@
 # Architecture and trust boundary
 
+## v0.10 · Contain faults before releasing an answer
+
+| Boundary | Decision | Failure behavior |
+|---|---|---|
+| Consent | Validate a complete printable line. Only explicit commands or opt-in definite directives can request a change. | Ask for a complete instruction. No pending edit. |
+| Relevance | Choose a supported task, direct query, explicit change or ordinary conversation using the current line. | Clarify a recognized unresolved reference before looking up any key. |
+| Retrieval | Reopen the checked numerical snapshot for this stream. Validate the binding witness, ordinal structure, address and confidence. | Missing or quarantined records abstain. Corrupt files raise a visible error. |
+| Validation | Solve every enrolled ordinal, require finite nonzero directions, and buffer the native response through the structural stop. | Withhold a partial answer on a failed later solve or a nonfinite generation. |
+| Delivery | Release the complete native value with a fixed unverified attribution, or use untouched Qwen for ordinary questions. | Missing facts never fall through to a plausible guess. |
+
+The public console uses [intent assessment](../endogen/intent10.py) and a [checked session](../endogen/lifecycle10.py) around the unchanged [v0.9 session](../endogen/engine.py). Python callers wanting the checked path should construct `endogen.lifecycle10.Session` and use `endogen.console.dispatch`. The original `engine.Session` remains available for controlled comparisons. The CLI and JSON output expose a six-field lifecycle receipt alongside the original stage trace. The validation label `verified` means internal numerical and structural checks succeeded. It cannot authenticate the user's assertion or establish that a generated value is correct.
+
+In the old lookahead, an unsuccessful next read could resemble a legitimate end. The new session checks the enrolled ordinals against the numerical witnesses before generation. Its temporary binding contains at most four validated solve results and disappears after the turn. The inherited head and reader still use only the current ordinal and actual generated prefix. No extra identifier, text or metadata is written to the envelope. Temporary tensors and buffered full logits add transient RAM during retrieval. The declared state size refers only to serialized numerical memory.
+
+The [fault tests](../tests/test_lifecycle10.py) simulate confidence loss on the second position, nonfinite retrieval and a late nonfinite displacement. These injected failures are separate from the [observed parser defects](BUG2EVAL10.md). Transactions use the existing atomic file envelope. A rejected duplicate, uncertain directive or incomplete read cannot publish a partial value. A numerical rejection that quarantines a binding can still update the quarantine mask under the inherited policy. An existing undo snapshot allows one rollback. Successful forget removes the undo payload and cannot be reversed from the console. Filesystem copies are outside this contract.
+
+Use `--explain` to inspect decisions such as `saved_contextual`, `independent_chat`, `clarification_required`, `exists` and `missing`. Explicit commands remain literal. The finite natural-language grammar can miss ambiguous wording. Only use trusted, synthetic inputs. The following sections describe the inherited design and version-specific behavior.
+
 ## v0.9 · One user-controlled scope, four conversational decisions
 
 ```text

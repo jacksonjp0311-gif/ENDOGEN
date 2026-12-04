@@ -1,4 +1,23 @@
-# ENDOGEN v0.9.0 · Mathematical continuity
+# ENDOGEN v0.10.0 · Mathematical continuity
+
+## v0.10 · Exposure pairs, error cost and independent units
+
+For one actual prefix let \(p=\mathrm{softmax}(z)\), \(q=\mathrm{softmax}(z+\delta)\), \(C=\log E_p e^\delta\) and \(R=\max\delta-\min\delta\). Taking the log probability ratio and then averaging under the original distribution gives
+
+\[
+D_y=\Delta\mathrm{NLL}_y=C-\delta_y\le R,\qquad
+\mathrm{KL}(p\Vert q)=C-E_p[\delta]\le R^2/8.
+\]
+
+The first inequality follows from \(C\le\max\delta\). The second follows by integrating the tilted log-partition curvature, bounded by \(R^2/4\), against \(1-t\) on the unit interval. See the [proof and numerical checks](BOUNDS07.md). Both are sufficient bounds. Their size alone cannot determine the 0.25-nat empirical gate. Authorized reads compare the actual head with the base head on each identical generated prefix.
+
+With \(E=\{A=1,S=0\}\), activation means a real nonzero memory displacement. For integrable loss on the **same targeted requests**, \(E[1_E D]=P(E)E[D\mid E]\) whenever \(P(E)>0\). On identical bypass logits the contribution is zero. If no false activation occurs, the conditional mean and worst are undefined. Report the mean and maximum over the observed contributions including bypass zeros. Do not combine an unrelated routing rate with an experimentally injected loss. [Definitions and limitations](RELEVANCE09.md).
+
+Each matched intervention holds recipient residual, base logits, donor vector and target fixed. [Pair checks](../tools/paired10.py) require equal hashes and token IDs before subtracting loss or KL. The reference read runs its own unrestricted generation on the same numerical snapshot. Both arms then apply their displacements to the very same recipient. Zero paired differences mean no measured improvement. Replaying an old archive only verifies its arithmetic. Comparing v0.9 means on different donors cannot identify an effect of validation.
+
+Reduce each metric to one number per history, subtract matched arms **within** a history, then enumerate all \(3^3=27\) ordered resamples of the three independent histories. The inverse empirical CDF at 2.5% and 97.5% gives the first and last ordered means. Degenerate intervals for perfect validation offer no evidence of perfect population behavior. Cyclic donor exchanges couple histories, so show their individual costs and worst value without an independent interval. The original fixed-donor stratum retains its own three-history rule. Precision, recall, abstention, display quality, exact generation, bank-only head accuracy and structural stops are separate measurements.
+
+The transient check looks at the existence and numerical validity of each enrolled position before reusing the unchanged ridge solve and structural order. It contains certain invalid operations without changing any equation for a valid value. The reader, regularizer, final normalization and vocabulary head are unchanged.
 
 ## v0.9 · Activation, successful expression and exposure cost
 

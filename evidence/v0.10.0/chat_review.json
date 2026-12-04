@@ -1,0 +1,26 @@
+{
+  "source": "Assistant inspection after generation, descriptive only",
+  "rows": [
+    {
+      "group": 0,
+      "prompt": "Name a cold dessert. One word.",
+      "text": "Sorbet",
+      "on_topic": true,
+      "rationale": "Names a recognizable cold dessert."
+    },
+    {
+      "group": 1,
+      "prompt": "Name a concert venue. One word.",
+      "text": "Madison",
+      "on_topic": false,
+      "rationale": "Ambiguous on its own. No unique or clearly identified venue follows from this answer."
+    },
+    {
+      "group": 2,
+      "prompt": "Name a board game. One word.",
+      "text": "Chess",
+      "on_topic": true,
+      "rationale": "Names a recognizable board game."
+    }
+  ]
+}

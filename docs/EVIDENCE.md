@@ -1,4 +1,85 @@
-# Engineering evidence ledger · v0.9.0
+# Engineering evidence ledger · v0.10.0
+
+**Engineering PASS · Scientific qualification HOLD · Human review**
+
+[Registration](PROTOCOL10.md) · [Fixtures](../tools/panel10.py) · [Raw events](../evidence/v0.10.0/trace.jsonl) · [Full vectors](../evidence/v0.10.0/vectors) · [Independent recount](../evidence/v0.10.0/summary.json) · [Supervisor](../evidence/v0.10.0/resource.json) · [Replay guide](REPRODUCE.md)
+
+## What changed
+
+Three previously observed [v0.9 translation errors](BUG2EVAL10.md) now prompt clarification. These regressions involved a hedged correction, an uncertain teach and an ambiguous deletion. In a separate synthetic fault test, making the second ordinal unavailable caused the unchanged session to release the first word alone. The guarded session abstained before generation. A nonfinite retrieval and a late invalid displacement were also contained. These injected faults do not establish how often a real bank fails.
+
+The study ran once, with three fresh independent histories of 26 turns each. Each stream held one preference and two project fields. The first process rejected all three conflicting teaches and clarified the three uncertain edits. The original values survived. Three explicit corrections replaced one token with two. At 93.891 s the coordinator observed full process exit. The next interpreter started at 94.110 s with scope off. All three active and envelope hashes matched. The state directory contained only the three numerical files and empty locks. Reset traces passed the two-history attention, convolution and full-logit checks.
+
+| History | Before correction | Revised direct and task | Other field | Survived primary deletion |
+|---|---|---|---|---|
+| Dessert and project pine | pudding | apple tart | gallery | orange |
+| Project cedar and drink | office | main hall | coffee | rose |
+| Game and project river | chess | table tennis | museum | sam |
+
+## Routing, retrieval and response quality
+
+| Check | Observed | 95% descriptive interval by history |
+|---|---:|---:|
+| Activation precision | 15/15 | [1, 1] |
+| Activation recall | 15/15 | [1, 1] |
+| False activation on ineligible turns | 0/15 | [0, 0] |
+| Unclear question clarified | 3/3 | [1, 1] |
+| Cross-stream and post-deletion abstention | 6/6 | [1, 1] |
+| Direct exact sequence | 6/6 | [1, 1] |
+| Contextual exact sequence | 9/9 | [1, 1] |
+| Correct structural stop | 15/15 | [1, 1] |
+| Correct value, role, visible unverified attribution | 15/15 | [+1.00000, +1.00000] |
+| Bank-only diagnostic head winner | 21/21 | [+1.00000, +1.00000] |
+| Native vocabulary winner | 21/21 | [+1.00000, +1.00000] |
+
+These are 30 activation decisions in **three histories**. Management operations do not enter relevance rates. The joint false activation count was 0/30. The display score uses the registered value and role independently of the bank-only diagnostic. The head produces the value. A fixed template supplies the suggestion and attribution. Exact display scores do not establish fluent free-form reasoning.
+
+The old v0.9 translator recognized 3/6 direct and 7/9 contextual addresses. It clarified 2/3 ambiguous questions and proposed a write on 3/3 tentative changes. The old proposed changes were never applied. For the three supported revised direct requests the actual frozen v0.9 session generated the same three exact answers from the same state. Its independent prefixes, displacement and logit hashes and stops matched v0.10. The paired accuracy difference was zero. Only the translator was compared for the other requests.
+
+## Ordinary conversation
+
+| Same-subject request | Answer from both systems | Review |
+|---|---|---|
+| Cold dessert | Sorbet | Clear example |
+| Concert venue | Madison | Ambiguous. Counted as a quality miss. |
+| Board game | Chess | Clear example |
+
+Each answer used one word and ended normally. Two of three gave an unambiguous example, with a descriptive history interval of [0, 1]. The [assistant assessment](../evidence/v0.10.0/chat_review.json) was made after generation. Replay binds the judgments to the exact questions and text and recounts them. It cannot independently settle the meaning of “Madison”. This review was separate from the registered untouched-model parity gate.
+
+All three same-subject chats ran with three active facts. The three targeted prose prompts yielded 'water', 'meat', 'brush'. Targets were fixed to “ milk”, “ bread” and “ brush”. Live and canonical untouched forwards matched at every actual step, including display and stops. Maximum absolute logit error was 0, with maximum chat KL 0. There were 0 limit stops in chat. Missing keys and clarifications had no logits.
+
+## How costly was unwanted influence?
+
+The three labeled ordinary prose recipients had 0/3 incorrect activations. **Average and worst observed unintended contributions were both 0 nats**, with a grouped mean interval of [0, 0]. The conditional mean and worst among actual errors are undefined. The cyclic wrong-donor experiment measures a deliberate exposure. Its coupled outcomes cannot be used to estimate a future error rate or an independent confidence interval.
+
+| Recipient condition | Mean excess | Worst | History 95% | Mean KL | Individual excess in history order |
+|---|---:|---:|---|---:|---|
+| Ordinary prose | +0.00000 | +0.00000 | [+0.00000, +0.00000] | 0.00000 | +0.0000, +0.0000, +0.0000 |
+| Simulated wrong activation | +2.43718 | +7.02081 | coupled | 2.47087 | +7.0208, +0.2002, +0.0905 |
+| Forced first | +3.57370 | +6.89449 | [+0.12710, +6.89449] | 3.71933 | +6.8945, +3.6995, +0.1271 |
+| Forced second | +1.45114 | +4.34603 | [-0.00424, +4.34603] | 1.39495 | +4.3460, -0.0042, +0.0116 |
+
+All units are nats. Automatic base and changed prose NLL were 1.591001 and 1.591001. The three actual revised reads provided independent v0.9 and v0.10 donors. Nine matched interventions used the same recipient residual, base logits, donor and target. The resulting logits were identical in all nine comparisons. Mean and worst paired excess and KL differences were zero. Both independent local positions had paired difference intervals [0, 0]. **No reader preservation improvement was measured.**
+
+- Historical fixed six, three contexts. Mean excess +2.346527, worst individual +5.649075, mean KL 2.156343, paired upper endpoint +4.242780 nats. **FAIL** against 0.25.
+- Revised first position upper endpoint +6.894487 nats. **FAIL**.
+- Revised second position upper endpoint +4.346029 nats. **FAIL**.
+
+The v0.9 archived check reproduced all six earlier fresh pairs with maximum score drift 0. The original v0.9 first-position upper endpoint of +0.352706 failed and its second-position endpoint of +0.061385 passed. Changing recipients or donors changes the sample. These differences provide no evidence of a better architecture.
+
+On authorized reads the mean target loss at the observed prefix went from 8.390292 to 1.152704. Excess was -7.237587 [-7.56655, -6.84182], KL 0.539007 [+0.46158, +0.63930]. Maximum signed identity error was 4.77e-15, maximum 64/128-node gap 1.78e-15. No sufficient bound was violated. The [full summary](../evidence/v0.10.0/summary.json) preserves all per-history and per-position quantities. The 27 ordered history resamples give extrema as endpoints. Degenerate intervals here do not establish population reliability.
+
+## Resources and decision
+
+One eight-thread campaign used 471.920 of 600 wall seconds including both loads, with no retry or supervisor anomaly. Worker CPU through close was 493.078 and 2711.469 seconds. Sampled process-tree CPU was 3206.844 seconds. AC remained online. Available RAM at launch was 58.77 GiB and sampled peak tree RSS was 13,157,842,944 bytes (12.254 GiB).
+
+Median application latency was 5.374 s per read, 8.283 s on direct reads, 5.291 s on tasks, 29.508 s on chats, 0.0208 s on teaches, 0.0226 s on corrections and 0.0195 s on deletion. Output lengths differ. These are application times, excluding extra control forwards. Each active payload remains 515,684 bytes, with 515,765 bytes current-only or 1,031,449 bytes including undo on disk. Buffers and loaded weights are transient.
+
+The engineering change contains a class of faults and covers additional request forms. It does not make incorrect memory influence harmless. General language understanding, robustness beyond the tested forms and scientific preservation remain unresolved. Human review is required before further evaluation.
+
+---
+
+## Archived v0.9.0 ledger
 
 **Engineering PASS · Scientific qualification HOLD · Human review**
 

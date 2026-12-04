@@ -1,5 +1,11 @@
 # Component provenance
 
+## v0.10.0 continuity
+
+[6b5b276](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/6b5b276b3ce0f69178b6957e540f62fc0633d3aa) supplies the unchanged numerical engine, persistence, reader, chat template, command dispatcher and reference translator. [75713f5](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/75713f51dae07b657be1f45422e6308a80e14885) froze the [protocol](PROTOCOL10.md), [case schedule](../tools/panel10.py), [worker](../tools/smoke10.py), [guarded session](../endogen/lifecycle10.py), [intent rules](../endogen/intent10.py), [paired audit](../tools/paired10.py) and [historical regressions](BUG2EVAL10.md). The [offline replay](../tools/replay10.py) uses independent expected keys from the GGUF header, inherited reset and numerical validators and recorded full logits. The v0.9 native comparator uses its frozen translator, original dispatcher, session and reader. Presentation is scored separately.
+
+[Chang and Chen](https://arxiv.org/abs/2609.03467) motivate comparing a direct question with an ordinary-language task requiring the same fact and assessing the delivered response separately from retrieval. [Wu et al.](https://arxiv.org/abs/2410.10813) motivate checking updates, retention across sessions and abstention. All three histories are new hand-authored fixtures. No official datasets, scores, learned parameters or benchmark evaluation code are included. No claim of long-history reasoning follows from these short interactions.
+
 ## v0.9.0 continuity
 
 [Parent eebf452](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/eebf45229a1bc2a6fb429007d1b1d90556cd330a) supplies the unchanged `scope08` translation reference, CLI, model, bank, reader, stopping, persistence and diagnostic code. The runtime additions are [context09](../endogen/context09.py) and the [console integration](../endogen/console.py). [9c4634a](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/9c4634a63979c381c73808a7d56c6bf9869d6c30) fixed the [registration](PROTOCOL09.md), [inputs](../tools/panel09.py), [worker](../tools/smoke09.py), and [three reproduced v0.8 defects](BUG2EVAL09.md). No historical branch, trained component or dataset is imported into this release.

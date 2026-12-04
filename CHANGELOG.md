@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0 · 2026-12-04 · Research prototype
+
+- Added a checked session over the frozen v0.9 engine. Validate every ordinal, withhold inconsistent responses and expose lifecycle decisions. Added preference and meeting requests and three reproduced intent regressions.
+- One 471.920-second campaign covered three histories, an actual process restart, 15 exact native answers, six correct abstentions and 15 inactive negative decisions. The matched original session produced identical revised answers and forced logits.
+- Preserved the historical fixed-donor failure, the v0.9 first-position failure and second-position pass. [Evidence and limitations](docs/EVIDENCE.md). Scientific HOLD.
+
 ## 0.9.0 · 2026-12-04 · Research prototype
 
 - Added opt-in single-field contextual suggestions, preference and project paraphrases, definite correction syntax and attribution. Three historical v0.8 translation defects now have deterministic Bug2Eval pairs.
