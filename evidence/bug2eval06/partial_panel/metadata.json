@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 824,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "1e632db1cfb99646873735da3af1eaae3790466cd91de6c0c86ed3c57d26f8e4"
+    },
+    "before": {
+      "bytes": 826,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "301b461039762b32b66b07a5a7bc2186b3d308b4db025e7932565d1f376b1e38"
+    },
+    "prompt": {
+      "bytes": 53,
+      "path": "prompt.md",
+      "sha256": "840ce2f2a80e31ca474e29d1e9a65e1b543cdcfc32f2adced29ef67a3fa60d47"
+    }
+  },
+  "case_id": "partial_panel",
+  "created_at": "2026-12-04T19:14:49Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/ledger06.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN partial_panel \u00b7 injected functional control",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

@@ -6,6 +6,7 @@ import re
 import sys
 from .ask import USAGE, canonicalize
 from .backbone import FrozenQwen
+from .chat import complete as single_turn
 from .dialog import AmbiguousQuestion, USAGE as MORE_QUESTIONS, translate
 from .engine import HELP as SESSION_HELP, Session
 from .line import validate
@@ -15,6 +16,7 @@ from .text import Text
 QUESTIONS = USAGE + "\n" + MORE_QUESTIONS
 HELP = (SESSION_HELP + "\n/correct KEY RELATION VALUE  replace an existing fact only"
         "\n/reload                      reopen this stream, as with /reset"
+        "\n/chat TEXT                   one Qwen turn, up to 52 tokens, no memory"
         "\n\nExplicit alternatives to /query\n" + QUESTIONS +
         "\n\nOrdinary text stays outside memory. Start with /teach bird color blue"
         "\nand try /ask What color is bird?  Use --explain for stage details.")
@@ -39,6 +41,9 @@ def dispatch(session, line, observe=None):
         if isinstance(exc, AmbiguousQuestion):
             result["diagnostics"]["parse"] = "ambiguous"
         return result
+    command, _, message = request.strip().partition(" ")
+    if command == "/chat":
+        return single_turn(session, message, observe)
     result = execute(session, request, observe=observe)
     if result["status"] == "help":
         result["text"] = HELP

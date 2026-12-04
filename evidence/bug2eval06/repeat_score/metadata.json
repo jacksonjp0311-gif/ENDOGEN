@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 791,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "4c5556f41d3eff82c1380e979d1bc505d1bf4604daa0feedd8a3f8ee53bea789"
+    },
+    "before": {
+      "bytes": 790,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "5a09667b4c667cdbca282382912c87886ea9ec3246ca46e6232cfd5fa6c129a9"
+    },
+    "prompt": {
+      "bytes": 52,
+      "path": "prompt.md",
+      "sha256": "19f8fce4621195d8a826f3de9773c1b30a670ff288fb82000f6dc08b68b03019"
+    }
+  },
+  "case_id": "repeat_score",
+  "created_at": "2026-12-04T19:14:49Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/ledger06.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN repeat_score \u00b7 injected functional control",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

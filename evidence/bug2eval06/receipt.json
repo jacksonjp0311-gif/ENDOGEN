@@ -1,0 +1,72 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "verify.py"
+  ],
+  "bug2eval_commit": "8b794dec92a41a3c974f378517b229cbe6c816d1",
+  "cases": {
+    "chat_turn": {
+      "after": {
+        "archive_sha256": "53f756ec4f947051b4123d22edf47881ccc592c8b7eb7ff9fd91a7add3d773a9",
+        "module_sha256": "bf9cfea4468c633a3349f44d349e245fd01a62d99841fe98cc1910f95d238f04"
+      },
+      "before": {
+        "archive_sha256": "d76a3adfed5088b4c58a27abb14ce78140ffc5d7bdfdbec9d095702027eb22fa",
+        "module_sha256": "6845490e6159f499dd74ca899edf8f36d7dca8319911e0eb64379f85575fd0ae"
+      },
+      "kind": "controlled mutation",
+      "module": "endogen/chat.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "chat_turn regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "3f67b7917ec4817be1f61ac6547122a217eead47408192bb02facca7938d4532"
+    },
+    "partial_panel": {
+      "after": {
+        "archive_sha256": "1e632db1cfb99646873735da3af1eaae3790466cd91de6c0c86ed3c57d26f8e4",
+        "module_sha256": "a12812807a59b5071271d7817a34092e4fd48447602d8e8ca81d5c338cc65fef"
+      },
+      "before": {
+        "archive_sha256": "301b461039762b32b66b07a5a7bc2186b3d308b4db025e7932565d1f376b1e38",
+        "module_sha256": "416072e702c9056b6a340528522c4b21e8723eb5f4b541b74b387a3e6ba12a37"
+      },
+      "kind": "controlled mutation",
+      "module": "endogen/ledger06.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "partial_panel regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "da2cae7dd7960b0d7233e8b3b3249d68bbef99e783255d7a61276c2d4db40eb7"
+    },
+    "repeat_score": {
+      "after": {
+        "archive_sha256": "4c5556f41d3eff82c1380e979d1bc505d1bf4604daa0feedd8a3f8ee53bea789",
+        "module_sha256": "a12812807a59b5071271d7817a34092e4fd48447602d8e8ca81d5c338cc65fef"
+      },
+      "before": {
+        "archive_sha256": "5a09667b4c667cdbca282382912c87886ea9ec3246ca46e6232cfd5fa6c129a9",
+        "module_sha256": "c318210c196bf0cf2ffeccb06f758250e9d52a7d4961f073b6ff27b0a2ebdef9"
+      },
+      "kind": "controlled mutation",
+      "module": "endogen/ledger06.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "repeat_score regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "fd9e354f991c7e614e8904e0851c5f98e802ebb509ae730bde5518fc1356cf4f"
+    }
+  },
+  "license": "MIT",
+  "version": "0.1.3"
+}
