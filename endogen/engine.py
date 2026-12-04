@@ -59,10 +59,12 @@ class Session:
         return self._decode(payload)
 
     @torch.no_grad()
-    def _recall(self, memory, q, observe):
+    def _recall(self, memory, q, observe, trace=None):
         output, steps = [], []
         for p in range(4):
             raw, end, conf, member, reason = memory.read(q, p)
+            if trace is not None:
+                trace.lookup(member, reason, conf, raw)
             if not member or conf <= 0:
                 if p:
                     raise RuntimeError("Lost a previously verified next ordinal")
@@ -73,6 +75,8 @@ class Session:
             logits = self.rt.head(h + delta)[0]
             token = int(logits.argmax())
             stop = stop_signal(memory, q, p, True, end) > 0
+            if trace is not None:
+                trace.emitted(p, raw, self.rt, token, stop, conf)
             if observe is not None:
                 observe(p, h.clone(), delta.clone(), logits.clone())
             steps.append(dict(raw_end=end, stop=stop, confidence=conf, gain=float(gain[0]),
@@ -97,7 +101,7 @@ class Session:
                 break
         return dict(status="completion", active=False, tokens=output, text=self.text.decode(output))
 
-    def _run(self, cmd, observe):
+    def _run(self, cmd, observe, trace=None):
         action = cmd.action
         if action == "complete":
             return self._complete(cmd.ids, observe)
@@ -105,7 +109,7 @@ class Session:
             return dict(status=action, text=HELP if action == "help" else "")
         memory = self.open_bank()
         if action == "query":
-            return self._recall(memory, cmd.query, observe)
+            return self._recall(memory, cmd.query, observe, trace)
         if action == "status":
             return dict(status="ok", facts=memory.bank.facts, slots=memory.bank.n, capacity=CAPACITY,
                         quarantined=len(memory._blocked()), state_bytes=STATE_BYTES,
@@ -119,6 +123,8 @@ class Session:
             return dict(status="rolled_back", facts=restored.bank.facts, slots=restored.bank.n)
         # Reject accidental overwrites and never upsert a missing replacement.
         _, _, _, present, reason = memory.read(cmd.query, 0)
+        if trace is not None:
+            trace.address(present, reason)
         if action == "teach" and reason != "missing":
             return dict(status="rejected", reason="exists" if present else reason)
         if action in ("replace", "forget") and not present and reason != "quarantined":
@@ -132,7 +138,10 @@ class Session:
         return dict(status={"teach":"taught","replace":"replaced","forget":"forgotten"}[action],
                     facts=memory.bank.facts, slots=memory.bank.n, disk_bytes=self.disk.footprint())
 
-    def execute(self, line, *, observe=None):
+    def execute(self, line, *, observe=None, trace=None):
         start = time.perf_counter()
-        result = self._run(parse(line, self.text), observe)
+        cmd = parse(line, self.text)
+        if trace is not None:
+            trace.parsed(cmd.action)
+        result = self._run(cmd, observe, trace)
         return dict(result, seconds=time.perf_counter()-start)

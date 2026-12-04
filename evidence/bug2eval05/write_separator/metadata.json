@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 2463,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "899623215b5bf3ae9c7e217985fa667fd158a86dff95e53867c8db9bb046ec13"
+    },
+    "before": {
+      "bytes": 2298,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "661b5eb74cdc280f326b9d5f2a98f53249d9cae17e6f0c7fd6e8322c39349354"
+    },
+    "prompt": {
+      "bytes": 59,
+      "path": "prompt.md",
+      "sha256": "78889dbf14db83749eb3faaf5dc164a4083fb3c76cc3f218938e7b1c202ce95b"
+    }
+  },
+  "case_id": "write_separator",
+  "created_at": "2026-12-04T18:48:37Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/excerpt.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN write_separator \u00b7 historical reduced reproduction",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

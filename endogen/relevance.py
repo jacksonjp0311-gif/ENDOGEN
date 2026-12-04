@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 from .state import locate
+from .line import validate
 
 MARKERS = json.loads(Path(__file__).with_name("markers.json").read_bytes())
 
@@ -16,7 +17,7 @@ class Command:
 
 
 def parse(line, text):
-    line = line.strip()
+    line = validate(line).strip()
     if not line:
         raise ValueError("Empty input")
     if not line.startswith("/"):

@@ -1,0 +1,112 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "verify.py"
+  ],
+  "bug2eval_commit": "8b794dec92a41a3c974f378517b229cbe6c816d1",
+  "cases": {
+    "ambiguous_read": {
+      "after": {
+        "archive_sha256": "57a36a7140adc09dd55ed2778008f90acf2e94bca8a33d8eec642d40f4b8adda",
+        "module_sha256": "c6456168c842354368615b5b2bc4c1b82659bd35cb3962ecf162b79edc9ec169"
+      },
+      "before": {
+        "archive_sha256": "01d6ff2f84484af72acb211e029ee660b6e4229bca41ced01fe78cdeab92ba0b",
+        "module_sha256": "1c6497e5a85cd2ca174bb5644873a0b68a5aacb3bedb92c7ba52862ec04fb74b"
+      },
+      "kind": "controlled mutation",
+      "module": "endogen/dialog.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "ambiguous_read regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "d125a1050684c982b91fa1f40fb9af36380cae38ffdc08d431b31dcbd7a932fe"
+    },
+    "correct_authority": {
+      "after": {
+        "archive_sha256": "3eacca7be447c817fc86dafc9ec85fbaf58bc18dccfd720b695d200ee3745e86",
+        "module_sha256": "c6456168c842354368615b5b2bc4c1b82659bd35cb3962ecf162b79edc9ec169"
+      },
+      "before": {
+        "archive_sha256": "d6b3c512deaa6e294ee9adebd3fc2390f38e96d15fbbcbb2bd4623ba067fc7e4",
+        "module_sha256": "8c3f98788346a34f4b2b5943556245548ab80a4b8de93bf916a109ef78863c86"
+      },
+      "kind": "controlled mutation",
+      "module": "endogen/dialog.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "correct_authority regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "ead562f202b69e1f1fb3f8526e7558997c0ca5d1e1acd0a79b7875e58cf7c19f"
+    },
+    "preload_digest": {
+      "after": {
+        "archive_sha256": "ac2194af8f6e8223995d43321f48bd87be2d96561e33480b92076c24baed71b3",
+        "module_sha256": "d6e31315069d01503113732a7ddafe2f743480d857e63d24c797656d99505934"
+      },
+      "before": {
+        "archive_sha256": "37d1c5c3066b2e63e051127ad2cbdc5cba7ebbea62408439344ca946fd5b00e4",
+        "module_sha256": "7cb321fec0f5833a275dbc4efcea218056d316601706014c8cf27b125e8ed5be"
+      },
+      "kind": "historical reduced reproduction",
+      "module": "endogen/excerpt.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "preload_digest regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "84368b294265f1d930fe610c633a60a3a72a5f988cfd9b0f319858ec4349aef6"
+    },
+    "unmarked_input": {
+      "after": {
+        "archive_sha256": "85ed3035c1b8247a4c5ab76f738ce60dbba1b6884e4d33bc713a176fee69cf71",
+        "module_sha256": "c6456168c842354368615b5b2bc4c1b82659bd35cb3962ecf162b79edc9ec169"
+      },
+      "before": {
+        "archive_sha256": "5cc14667b3aa60b79d4f9a0ef91e2adcd29191d1a5a892f3aa3d8bda416a6e49",
+        "module_sha256": "ffd5046f4a22583010f97d963064e198ada51d88f9cbbc0e54513bcb72be81f3"
+      },
+      "kind": "controlled mutation",
+      "module": "endogen/dialog.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "unmarked_input regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "f3bd1c34770fe90f8047a635c5ac1276049998deeffb2805a8aa0f0651f4e4bd"
+    },
+    "write_separator": {
+      "after": {
+        "archive_sha256": "899623215b5bf3ae9c7e217985fa667fd158a86dff95e53867c8db9bb046ec13",
+        "module_sha256": "3dd3692c0f7c5cc36f7a8821f27329eb6f405b13cbe07f57c82305720732118a"
+      },
+      "before": {
+        "archive_sha256": "661b5eb74cdc280f326b9d5f2a98f53249d9cae17e6f0c7fd6e8322c39349354",
+        "module_sha256": "19e2096e311633ada3c6d781bc1bf8ba3a817c51fd17d482fa05d326d76b34db"
+      },
+      "kind": "historical reduced reproduction",
+      "module": "endogen/excerpt.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "write_separator regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "d216ed30fbea50013385246a6d661586d5b39f7a6a50ed841e31bd8ae706212e"
+    }
+  },
+  "license": "MIT",
+  "version": "0.1.3"
+}

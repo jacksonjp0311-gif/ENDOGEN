@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 495,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "ac2194af8f6e8223995d43321f48bd87be2d96561e33480b92076c24baed71b3"
+    },
+    "before": {
+      "bytes": 500,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "37d1c5c3066b2e63e051127ad2cbdc5cba7ebbea62408439344ca946fd5b00e4"
+    },
+    "prompt": {
+      "bytes": 58,
+      "path": "prompt.md",
+      "sha256": "cb318d66dcefba910c49836f00000ff77363144249df83b96edbe93326237c54"
+    }
+  },
+  "case_id": "preload_digest",
+  "created_at": "2026-12-04T18:48:37Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/excerpt.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN preload_digest \u00b7 historical reduced reproduction",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}
