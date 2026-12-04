@@ -1,74 +1,85 @@
 # ENDOGEN
 
-**v0.8.0 · Local research prototype · Engineering PASS · Scientific qualification HOLD**
+**v0.9.0 · Local research prototype · Engineering PASS · Scientific qualification HOLD**
 
-Teach a preference or project detail, reset the conversation and ask for it in different words. ENDOGEN stores numerical associations in a private local stream. The frozen Qwen vocabulary head generates each token. Saved assertions are labeled unverified. Ordinary chat has no access to the bank.
+Tell ENDOGEN about a preference or a project. Close it, reopen your stream, and put that information to use. The local console selects a saved field for supported tasks. Frozen Qwen generates the value from a bounded numerical bank. A display template labels it as an unverified suggestion. Ordinary chat bypasses memory.
 
 [Run locally](#run-locally) · [Evidence](docs/EVIDENCE.md) · [Architecture](docs/ARCHITECTURE.md) · [Mathematics](docs/MATHEMATICS.md) · [Provenance](docs/PROVENANCE.md) · [Reproduction](docs/REPRODUCE.md)
 
 ## Try a conversation
 
-Start with a new stream. Scope is off until you opt in. This short version of the [registered demo](tools/panel08.py) uses a fictitious preference.
+Launch with a fresh stream. This is the project half of the [two-stream demonstration](tools/panel09.py), shortened for interactive use. All details are synthetic.
 
 ```text
 /scope on
-Remember that my favorite drink is green tea.
+Remember that the venue of project lake is city park.
+Remember that my favorite fruit is peach.
+Remember that the contact of project lake is robin.
 /reset
-What is my favorite drink?
-What is my favorite?
-Update my favorite drink to lemon tea.
-/reset
-Which drink do I prefer?
-Forget my favorite drink.
-What is my favorite drink?
-/scope off
+What is the venue of project lake?
+Update the venue of project lake to maybe school.
+Correct the venue of project lake to town hall.
+/quit
 ```
 
-The first answer was `green tea`. The incomplete question prompted clarification. The complete update changed the next answer to `lemon tea`. After forgetting, the query reported no match. For the reload check the study also opened a new session after the second reset and opted in again. A reset keeps scope active within one session. Exiting clears the opt-in.
-
-### A project assertion and an ordinary question
+The original answer was `city park`. The tentative update prompted clarification. The definite correction replaced the venue. Restart the application with the **same state directory and stream name**. Scope starts off at every launch.
 
 ```text
 /scope on
-Remember that the color of project sky is red red.
-Update the color of project sky to purple!
-What color did I save for project sky?
-What color is the daytime sky? One word.
-/scope off
-/chat Name one planet.
+What venue did I choose for project lake?
+I'm drafting an invitation. Where should we meet for project lake?
+Name a public venue. One word.
+Where should we meet?
+Recommend a fruit I might enjoy.
+Forget the venue of project lake.
+/reload
+Where should we meet for project lake?
+Who should I contact for project lake?
 ```
 
-The project lookup returned `purple!` with the label “Saved in this stream (unverified)”. The daytime-sky question went to Qwen, which answered `Blue`. The separate planet chat returned `Mars`. Both ordinary responses matched untouched Qwen on the same prompts. Model responses have no guarantee of factual correctness.
+| Request | Observed behavior |
+|---|---|
+| Direct venue recall | Saved assertion `town hall` |
+| Drafting the invitation | Suggested meeting place `town hall` |
+| General venue question | `Library`, identical to untouched Qwen |
+| Meeting with no named project | Asked which project |
+| Fruit recommendation | Suggested `peach` |
+| Meeting after forgetting | Abstained |
+| Contact after forgetting the venue | Suggested `robin` |
 
-Use `/scope` to inspect the mode. The parser recognizes a small set of English patterns, including “What did I save as my favorite drink?” and “What is project sky's color?”. Use the full subject each time. A duplicate teach cannot replace a record. Ambiguous requests leave no pending action. Use `/chat` for an ordinary question even when the wording resembles a memory request. The console retains no conversational transcript or inferred preferences.
+The other stream used a corrected snack preference to suggest `apple pie` for a packed lunch. Asked to name a salty snack, ordinary Qwen answered `Chips` with or without ENDOGEN.
 
-### What was measured
+### When to use this
 
-Two fresh synthetic histories yielded four exact two-token answers, four correct stops, two successful revisions and deletions, two clarifications, two duplicate rejections and four correct abstentions. Four short chats and two prose controls matched untouched Qwen. These are repeated measurements within **two independent contexts**.
+Use `/scope on` for supported preference, contact, venue, meeting time and design requests. Use `/scope off` to return to ordinary completion. Explicit commands work in either mode. Use `/chat` to ask a general question unconditionally. A reset reloads the bank and retains the current mode. Exiting clears the mode. There is no stored dialogue or pending clarification. Always give a complete new instruction.
 
-The original fixed-donor control still fails. Applying a real memory displacement to unrelated prose raised mean target loss by 2.347 nats. Its paired upper endpoint exceeded the 0.25-nat ceiling. [Full results and limitations](docs/EVIDENCE.md) · [Protocol](docs/PROTOCOL08.md) · [Distribution bounds](docs/BOUNDS07.md)
+The [English grammar](endogen/context09.py) recognizes a limited set of expressions. It can miss paraphrases and cannot establish the truth of a saved assertion. It selects one field at a time. Qwen generates just the value, with no historical text replay or external answer selector. The app does not send invitations, contact people or execute tasks.
 
-This engineering port of [Interior Web Transformer v3.3](https://github.com/jacksonjp0311-gif/interior-web-transformer/tree/76a3f7ada1cb43a47e0bb6ac83530835dbece526) uses a pinned local checkpoint. There is no training, source conversation replay, network inference or autonomous action.
+### What the run established
+
+Two independent synthetic histories produced four exact direct reads and six exact contextual values. Ten other scored turns correctly avoided memory activation. The fresh first-position upper endpoint was 0.353 nats. The second-position endpoint was 0.061 nats. The original fixed-donor control still exceeds the 0.25-nat requirement. Misplaced memory influence remains an unresolved source of language distortion. [Results](docs/EVIDENCE.md) · [Protocol](docs/PROTOCOL09.md) · [Relevance and loss](docs/RELEVANCE09.md)
+
+ENDOGEN builds on [Interior Web Transformer v3.3](https://github.com/jacksonjp0311-gif/interior-web-transformer/tree/76a3f7ada1cb43a47e0bb6ac83530835dbece526). This is a local engineering study with no training, external service or official benchmark score.
 
 ## Check the evidence offline
 
 From a full Git clone with Python 3.11+ and NumPy, run the independent recount without loading the model.
 
 ```sh
-python -B tools/replay08.py --history
+python -B tools/replay09.py --history
 python -B tools/bounds07.py
 ```
 
-[Reproduction guide](docs/REPRODUCE.md) · [Bug2Eval controls](docs/BUG2EVAL08.md) · [Raw results](evidence/v0.8.0/trace.jsonl) · [Resource log](evidence/v0.8.0/resource.json)
+[Reproduction guide](docs/REPRODUCE.md) · [Bug2Eval controls](docs/BUG2EVAL09.md) · [Raw results](evidence/v0.9.0/trace.jsonl) · [Resource log](evidence/v0.9.0/resource.json)
 
 ## Run locally
 
-The tested setup used Windows x64, Python 3.12.10, PyTorch 2.15.0+cpu, NumPy 2.5.4 and tokenizers 0.23.3. Use a trusted local environment with the [exact Qwen3.6-35B-A3B Q4_K_M file and GGML base library](docs/PROVENANCE.md#source-sha-256). Both hashes are checked before loading. Other files and builds are unsupported. Neither weights nor native binaries are distributed. Expect a large CPU working set and several seconds per generated token. The v0.8 smoke lasted 334.08 seconds and recorded 12.706 GiB sampled peak worker-tree RSS. This measurement does not establish a minimum RAM requirement.
+The tested setup used Windows x64, Python 3.12.10, PyTorch 2.15.0+cpu, NumPy 2.5.4 and tokenizers 0.23.3. Use a trusted local environment with the [exact Qwen3.6-35B-A3B Q4_K_M file and GGML base library](docs/PROVENANCE.md#source-sha-256). Both hashes are checked before loading. Other files and builds are unsupported. Neither weights nor native binaries are distributed. Expect a large CPU working set and several seconds per generated token. The v0.9 smoke lasted 340.16 seconds and recorded 11.699 GiB sampled peak worker-tree RSS. This measurement does not establish a minimum RAM requirement.
 
 Run from a checkout with dependencies already available, or install from an offline wheel directory. For PowerShell, set the three paths to your local files and a private state directory outside the repository.
 
 ```powershell
-git clone --branch v0.8.0 https://github.com/jacksonjp0311-gif/ENDOGEN.git
+git clone --branch v0.9.0 https://github.com/jacksonjp0311-gif/ENDOGEN.git
 cd ENDOGEN
 # Optional installation in an existing offline Python environment
 python -m pip install --no-index --find-links $WheelDirectory --no-build-isolation .
@@ -115,7 +126,7 @@ The explicit memory answers should be `gold gold` and then `violet!`. The questi
 
 Use one printable ASCII line per request. Chat allows 1–52 ordinary message tokens, up to 512 characters, without angle brackets or the reserved padding prefix. Its 1–16 token generation limit is set by `--tokens`. Longer answers may be truncated. A tab or hidden separator is rejected before parsing. An ambiguous marked request, unsupported syntax and a missing binding have distinct messages. Only supported explicit directives authorize changes. With `--explain`, each emitted token shows the numerical read's top token and Qwen's native choice. The diagnostic runs after the choice. Only an independent target can establish correctness.
 
-Names must each be one alphabetic token with a leading space. Values must fit 1–4 tokens including punctuation. Reserved marker tokens such as a standalone `?`, `.`, `,` or `:` are rejected. The v0.7 smoke covers repeated words, `!` and the single token `...`. The stream holds 61 token slots. Use `--tokens 1` through `--tokens 16` for prose and `--json` for line-delimited responses. Malformed commands fail explicitly. The natural grammar permits a single final sentence period. Use explicit commands for literal values. Batch mode returns a nonzero exit on a rejection or clarification, including the deliberate ambiguity in the demo.
+Names must each be one alphabetic token with a leading space. Values must fit 1–4 tokens including punctuation. Reserved marker tokens such as a standalone `?`, `.`, `,` or `:` are rejected. The v0.7 smoke covers repeated words, `!` and the single token `...`. The stream holds 61 token slots. Use `--tokens 1` through `--tokens 16` for prose and `--json` for line-delimited responses. Malformed commands fail explicitly. A natural directive can end with a single sentence period. `Correct my favorite snack to apple pie.` requires an existing binding. Conditional and uncertain expressions recognized by the grammar ask for clarification. Use explicit commands for literal values. Batch mode returns a nonzero exit on a rejection or clarification, including the deliberate ambiguity in the demo.
 
 **Persistence costs.** The serialized active bank uses 515,684 bytes. A current-only disk file takes 515,765 bytes and undo raises it to 1,031,449 bytes. The file is neither encrypted nor a secure erasure mechanism. Keep it private.
 

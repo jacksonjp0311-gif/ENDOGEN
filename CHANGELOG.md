@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 · 2026-12-04 · Research prototype
+
+- Added opt-in single-field contextual suggestions, preference and project paraphrases, definite correction syntax and attribution. Three historical v0.8 translation defects now have deterministic Bug2Eval pairs.
+- Verified two fresh synthetic histories across actual process exit and restart. Four direct reads and six contextual requests generated exact values. Ten ineligible decisions had no activation. Both ordinary chats and two prose steps matched untouched Qwen.
+- Recorded 340.156 seconds under one shared budget. The historical forced-exposure requirement remains failed. [Evidence](docs/EVIDENCE.md) and [measurement boundaries](docs/RELEVANCE09.md). Scientific HOLD.
+
 ## 0.8.0 · 2026-12-04 · Research prototype
 
 - Added session-only conversational scope, opt-in preference and project requests, labeled recall, explicit correction and deletion, and pre-lookup clarification. Retained slash commands and ordinary single-turn chat.

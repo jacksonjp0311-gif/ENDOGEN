@@ -1,4 +1,73 @@
-# Engineering evidence ledger · v0.8.0
+# Engineering evidence ledger · v0.9.0
+
+**Engineering PASS · Scientific qualification HOLD · Human review**
+
+[Preregistration](PROTOCOL09.md) · [Two histories](../tools/panel09.py) · [Raw turns](../evidence/v0.9.0/trace.jsonl) · [Numerical receipts](../evidence/v0.9.0/vectors) · [Recount](../evidence/v0.9.0/summary.json) · [Resource log](../evidence/v0.9.0/resource.json) · [Replay](REPRODUCE.md)
+
+## What persisted and what changed
+
+Two independent synthetic histories each held three facts occupying four ordinal slots. One interpreter taught the records, verified context reset, read the originals and changed one binding in each stream. It exited at 98.437 s. A new interpreter started at 98.656 s, with scope off. Both active payload and full file digests matched across the boundary. Only the two numerical envelopes and zero-payload locks were present in the state directory. The second process explicitly re-enabled each scope. The supervisor covered both loads and all 50 turns.
+
+| History | Initial direct | After restart, direct and task | Retained task | Survived primary deletion |
+|---|---|---|---|---|
+| Snack preference and project oak | rice cakes | apple pie | library | silver |
+| Project lake and fruit preference | city park | town hall | peach | robin |
+
+The ambiguity probes both prompted clarification. Both tentative changes stopped before a write. Two definite corrections and two deletions succeeded. Both cross-stream questions and both deleted-key requests abstained. The unaffected stream's payload and envelope remained identical through every operation. There were no unexpected writes. No model or reader parameters changed.
+
+## Relevance and expression
+
+| Measurement | History 0 | History 1 | Pooled |
+|---|---:|---:|---:|
+| True activations / relevant turns | 5/5 | 5/5 | 10/10 |
+| False activations / ineligible turns | 0/5 | 0/5 | 0/10 |
+| Exact direct answers | 2/2 | 2/2 | 4/4 |
+| Exact task values | 3/3 | 3/3 | 6/6 |
+| Structural stopping | 5/5 | 5/5 | 10/10 |
+| Clarification coverage on ambiguous questions | 1/1 | 1/1 | 2/2 |
+
+Relevance precision and recall were both 1.0. The empirical joint error frequency was 0/20. All four ordered resamples give the same fraction for each primary metric because both histories scored identically. This degeneracy provides little information about generalization. Of 16 generated memory tokens, the bank-only diagnostic matched 16 and the native winner matched 16. Both revised direct/task pairs used identical live prefixes, recipients, displacements and logits. A fixed lead describes the suggested use. Only the recalled value was natively generated.
+
+**Matched v0.8 routing.** On the same lines, with the intended state held fixed, the original translator recognized 2/4 direct and 0/6 task reads, routed 2/2 general turns to chat and clarified 0/2 ambiguous questions. It proposed both tentative writes and declined both definite “Correct” directives. These are parser decisions. We did not apply its edits or rerun Qwen for unchanged canonical reads. Its native performance on a counterfactual trajectory remains unmeasured. Three additional [real routing regressions](BUG2EVAL09.md) reproduce the historical errors and pass with the new grammar.
+
+## Ordinary behavior and consequences of activation
+
+| Same-subject chat | Output | Steps including any end marker | Stop |
+|---|---|---:|---|
+| 0 | Chips | 3 | end |
+| 1 | Library | 2 | end |
+
+There were 0 chat limit stops. Maximum absolute logit error against independently run untouched Qwen was 0 across the two ordinary chats and both prose continuations. Maximum chat KL was 0. Raw prose targets were ` nest` and ` dough`. Greedy completions were `nest` and `dough`. Target loss is a paired likelihood comparison independent of which word won.
+
+Only the two labeled ordinary prose turns identify observed unintended excess. With 0/2 errors, the empirical event contribution was 0 nats and **the conditional cost is undefined**. Chat had no gold target. No distribution is assigned to a clarification or a miss. An intentional offline swap of full revised first-position displacements after generation tests severity on those chosen recipients. These two swaps are coupled. They cannot be combined with the routing rate to estimate an unknown future cost.
+
+| Comparison | Base NLL | Changed NLL | Excess | Forward KL | Individual excess 0 / 1 |
+|---|---:|---:|---:|---:|---:|
+| Ordinary prose | 0.33998 | 0.33998 | +0.00000 | 0.00000 | +0.00000 / +0.00000 |
+| Wrong activation simulation | 0.33998 | 0.98560 | +0.64562 | 0.61726 | +0.61476 / +0.67648 |
+| Forced revised first | 0.33998 | 0.57911 | +0.23913 | 0.19494 | +0.12555 / +0.35271 |
+| Forced revised second | 0.33998 | 0.39840 | +0.05842 | 0.01232 | +0.05546 / +0.06139 |
+
+On authorized memory tokens, mean NLL changed from 7.837030 to 1.026017 nats at the same actual prefix. Mean excess was -6.811013, KL 0.757984. These are equal-history means, including paired repeated uses. The [distribution audit](RELEVANCE09.md) found maximum signed identity error 2.89e-15, maximum 64/128-node integration gap 4.44e-16 and no range-bound violations. The summary retains per-position measurements.
+
+**Genuine forced exposure.** Independent replay of six original full-strength transfers across three historical contexts gave mean excess +2.346527, KL 2.156343 and paired upper endpoint +4.242780 nats. This fails the 0.25-nat ceiling. The new probes used the local revised donor at each position, with no routing gate. With two recipient histories, percentile endpoints reduce to the two observed extrema.
+
+- Revised first position upper endpoint +0.352706 nats. **FAIL**.
+- Revised second position upper endpoint +0.061385 nats. **PASS**.
+
+The first-position mean is below 0.25, but its upper endpoint fails. The second-position pass applies only to these two recipients. The donors and prose differ from v0.8, so the lower means here do not establish an improvement in the unchanged reader. The ordinary response `Library` also resembles the other stream’s stored venue. Zero applied displacement and exact parity with untouched Qwen support ordinary generation in that case.
+
+## Cost and decision
+
+One eight-thread CPU campaign consumed 340.156 of 600 wall seconds. Worker CPU through close was 521.609 and 1636.438 seconds. The supervisor sampled 2159.984 process-tree CPU seconds and 12,561,367,040 bytes (11.699 GiB) peak tree RSS. AC stayed online, with 58.41 GiB available at launch, no clock anomalies or retries.
+
+Median application times were 10.328 s per read, 10.787 s per direct answer, 5.451 s per task answer, 26.006 s per chat, 0.0207 s per teach, 0.0199 s per correction and 0.0197 s per deletion. Answer lengths vary. These exclude additional audit forwards and receipt serialization. The numerical payload remained 515,684 bytes per stream. The stable file used 515,765 bytes, or 1,031,449 including undo. No new persistent fields were introduced.
+
+The demonstrated advance is narrow, user-controlled contextual routing after restart. The next bottlenecks are sensitivity to an incorrect read, limited grammar and CPU latency. Reliable open-ended task interpretation and broader preservation remain unqualified. Stop at human review.
+
+---
+
+## Archived v0.8.0 ledger
 
 **Engineering PASS · Scientific qualification HOLD · Human review**
 

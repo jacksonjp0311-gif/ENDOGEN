@@ -1,4 +1,10 @@
-# ENDOGEN v0.8.0 · Mathematical continuity
+# ENDOGEN v0.9.0 · Mathematical continuity
+
+## v0.9 · Activation, successful expression and exposure cost
+
+The [relevance analysis](RELEVANCE09.md) defines the indicator identity, sample units, zero-event case and limits of a same-prefix comparison. The routing rule changes the request sent to the existing reader. For a matched direct and contextual request, verify equality of the actual prefix, recipient, displacement and full vocabulary logits at every generated token. A matching vector digest verifies equality for that observed pair only. The presentation label is separate from the native value.
+
+The [recount](../tools/replay09.py) checks the logit range and both distribution identities on the observed intervention at each prefix. Clarifications and abstentions have no token loss. Untargeted chat admits distribution comparisons only. Targeted prose permits signed excess loss. Exchange of donors between the two synthetic histories is an offline sensitivity check and cannot estimate the prevalence of a real error. All numerical bank equations, the conditioning checks and structural stopping documented below remain in force.
 
 ## v0.8 · What changes at a conversational turn
 

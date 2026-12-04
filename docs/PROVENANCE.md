@@ -1,5 +1,11 @@
 # Component provenance
 
+## v0.9.0 continuity
+
+[Parent eebf452](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/eebf45229a1bc2a6fb429007d1b1d90556cd330a) supplies the unchanged `scope08` translation reference, CLI, model, bank, reader, stopping, persistence and diagnostic code. The runtime additions are [context09](../endogen/context09.py) and the [console integration](../endogen/console.py). [9c4634a](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/9c4634a63979c381c73808a7d56c6bf9869d6c30) fixed the [registration](PROTOCOL09.md), [inputs](../tools/panel09.py), [worker](../tools/smoke09.py), and [three reproduced v0.8 defects](BUG2EVAL09.md). No historical branch, trained component or dataset is imported into this release.
+
+[Research translation](RELEVANCE09.md) links LOCOMO-CONV and LongMemEval. Their evaluations motivated independently written scenarios. No benchmark content, score or implementation is reused. The v0.9 [replay](../tools/replay09.py) reuses the pinned v0.6 resource and reset checks, v0.7 partition and fixed-donor routines, and v0.8 ordinary-forward verification. All comparison targets are offline. Both fresh model processes used the same local assets identified below.
+
 ## v0.8.0 continuity
 
 The [parent](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/a341783c9cd7861392b99d2a415a4d1c4279d2c7) provides the complete unchanged bank, admission and state format, reader, reset, head, stopping, chat template, command dispatcher and diagnostic bounds. The new [entry point](../endogen/console.py) and [input grammar](../endogen/scope08.py) wrap those paths. Commit [5719674](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/57196747d8792899746b2f628a3bfd7574063efc) froze the [protocol](PROTOCOL08.md), [synthetic panel](../tools/panel08.py), [worker](../tools/smoke08.py) and [mutation fixtures](BUG2EVAL08.md). All examples are hand-authored and fictitious. None are taken from private conversations.

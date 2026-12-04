@@ -1,5 +1,28 @@
 # Architecture and trust boundary
 
+## v0.9 · One user-controlled scope, four conversational decisions
+
+```text
+Validated line
+  ├─ /scope                    → inspect or change a session-only opt-in
+  ├─ other slash command       → inherited explicit dispatcher
+  ├─ scope off                 → ordinary raw continuation
+  └─ scope on
+       ├─ definite instruction → checked teach, replace or forget transaction
+       ├─ named lookup         → direct read
+       ├─ supported task       → one mapped read and a suggestion label
+       ├─ unresolved request   → clarification with no pending action
+       └─ ordinary question    → independent single-turn chat
+```
+
+The [router](../endogen/context09.py) chooses a pair of fields using only the current line. “Where should we meet for project lake?” uses the field `lake venue`. “Name a public venue” has a similar subject but no personalized task. “Where should we meet?” lacks the project and prompts clarification. A missing supported key abstains, even when Qwen could make a plausible guess.
+
+A direct read and a contextual read share the same address, bank, residual displacement and full vocabulary head. The human display uses a fixed lead such as “Suggested meeting place from your saved assertion (unverified)”. Only the value is natively generated. JSON preserves `source`, distinguishes `intent` values `direct` and `contextual`, and provides a `use` label on supported task requests. The lead never enters the model. There is no second generated explanation, automatic planning, action execution, multi-fact synthesis or transcript search.
+
+The preference grammar covers suggestions for common items such as snacks, books and drinks. Named projects support a meeting venue, contact, time, color and a short list of design fields. Different fields can coexist. The grammar has finite coverage. Some unknown paraphrases can still reach general chat or require clarification. A lexical guard rejects recognized hedges on natural teaches and corrections. This cannot certify arbitrary English intent. Use explicit slash commands for literal values, and use `/chat` to exclude memory. Never use untrusted or sensitive inputs.
+
+A process restart drops scope and all decoder state. The [test coordinator](../tools/smoke09.py) waits for the first model process to exit, checks the two bank files and empty locks, then starts the new model process under the same resource supervisor. No prior answer, donor or prompt is passed as a read argument. Both workers write synthetic diagnostics outside the state directory. Only the second process computes fresh forced probes, from its own live reads after generation. The launcher's audit records and read-only checkpoint are shared infrastructure. The shared Python test module includes the scripted teaching lines, which the second phase does not dispatch. This checks the application path with trusted code, without claiming isolation from malicious code on the host.
+
 ## v0.8 conversational scope
 
 The [console](../endogen/console.py) validates a whole line before checking the session's opt-in flag. A new session starts off, even on an existing stream. Switching the mode changes no saved records. Slash commands use the [v0.7 dispatcher](../endogen/cli.py) in both modes. The only extra mode control is `/scope [on|off]`. A reset clears model context and reopens the state file while retaining the user's setting for this session.
