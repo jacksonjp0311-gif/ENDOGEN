@@ -1,5 +1,6 @@
 """Bounded native readout from IWT v3.2 and v3.3."""
 from hashlib import sha256
+from math import log
 import torch
 from torch.nn.functional import normalize
 
@@ -68,6 +69,11 @@ class RawReader:
     def __init__(self,rt):
         self.factor=metric(rt)
 
+    @staticmethod
+    def choose(a, b, w, raw, white):
+        """Exact v0.1.0 matched-control policy."""
+        return torch.minimum(raw, white)
+
     @torch.no_grad()
     def apply(self,rt,h,r,on):
         delta,amount=torch.zeros_like(h),h.new_zeros(len(h))
@@ -84,12 +90,26 @@ class RawReader:
         scale=(x.square().mean(1,keepdim=True)+rt.base.config.eps).rsqrt()
         def radius(axis):
             b=torch.nn.functional.linear((axis*norm)*scale*rt.base.output_norm,rt.head_weight)
-            return strength(a,b,w)
-        # All directions see the identical budget on identical prefixes. Neither
-        # the fit nor its shuffling can change the radius on a given input.
-        t=torch.minimum(radius(z[:,:,1]),radius(z[:,:,2]))
+            return strength(a,b,w), b
+        raw, b = radius(z[:,:,1])
+        white, _ = radius(z[:,:,2])
+        t = self.choose(a, b, w, raw, white)
         delta[on]=t[:,None]*(d*norm)
         amount[on]=t
         if not torch.isfinite(delta).all():
             raise ArithmeticError("Nonfinite intervention")
         return delta,amount
+
+
+class Reader(RawReader):
+    """Use the deployed direction's own proposal when the shared gain is ambiguous."""
+
+    @staticmethod
+    def choose(a, b, w, raw, white):
+        shared = torch.minimum(raw, white)
+        # At least two logits at or above their read-weighted mean imply
+        # logsumexp(2 * centered) >= log(2). This is a one-sided test.
+        scores = a + shared[:, None] * b
+        centered = scores - (scores * w).sum(1, keepdim=True)
+        ambiguous = (2 * centered).logsumexp(1) >= log(2.)
+        return torch.where(ambiguous, raw, shared)

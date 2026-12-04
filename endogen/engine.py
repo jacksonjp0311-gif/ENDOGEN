@@ -8,7 +8,7 @@ import torch
 from .bank import CAPACITY
 from .address import Core
 from .persistence import DiskStore
-from .reader import RawReader, stop_signal
+from .reader import Reader, stop_signal
 from .relevance import parse, MARKERS
 from .state import Memory, STATE_BYTES
 
@@ -38,7 +38,7 @@ class Session:
         if not 1 <= tokens <= 16:
             raise ValueError("Prose continuation limit is 1–16 tokens")
         self.rt, self.text, self.tokens = rt, text, tokens
-        self.reader = reader if reader is not None else RawReader(rt)
+        self.reader = reader if reader is not None else Reader(rt)
         self.profile = Profile()
         self.core = Core(self.profile, "shared")
         profile = f"endogen/1/shared/201/raw/{rt.model_sha256}/{rt.library_sha256}"
