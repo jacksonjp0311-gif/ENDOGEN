@@ -1,0 +1,60 @@
+# Architecture and trust boundary
+
+ENDOGEN v0.1.0 is a local, single-owner Python console for **synthetic records**. There is no general-purpose agent loop, remote inference, retrieval service, tool calling or background training. The frozen Qwen decoder has no retained conversation.
+
+```text
+Console → explicit command parser
+             │
+             ├─ ordinary text → fresh Qwen forward → ordinary vocabulary head
+             │
+             ├─ teach / replace / forget
+             │       ↓
+             │  checked fields → embedding addresses + observed output rows
+             │       ↓
+             │  candidate active set → validation → atomic stream file
+             │
+             └─ query → current fields + numerical stream
+                           ↓
+                      fingerprint, address and confidence checks
+                           ├─ miss → explicit abstention
+                           └─ hit → ridge read → bounded raw displacement
+                                      + fresh current-prefix residual
+                                             ↓
+                                final RMS and unrestricted Qwen head
+                                             ↓
+                           next ordinal exists? → advance with actual winner
+                                      otherwise → finish
+```
+
+## Interface
+
+- A field is a single alphabetic name encoded as one token with leading space. Values take one through four tokens, including punctuation. Marker tokens are reserved. Values cannot be silently truncated. Inputs are case sensitive, printable ASCII, at most 512 characters and 64 BPE tokens per encoded segment.
+- The GGUF byte vocabulary and merges stay local. The tokenizer handles the supported subset. There is no chat template, special-token registration or language-wide tokenizer equivalence claim. Query layout uses the five-token marked structure from IWT, not a natural-language understanding module.
+- Plain text and `/complete` bypass the state engine and run ordinary greedy continuation. They have an independent 1–16 token output budget. This conservative route does not answer implicit memory questions. Malformed slash commands reject. Missing explicit keys abstain.
+- `/teach` refuses an existing binding. `/replace` requires an existing or quarantined binding. Authorized writes rebuild a compact active set. On bank rejection the inherited logic can quarantine a binding to suppress stale data. Syntax errors caught before authorization do not mutate anything. The console never evicts a fact automatically.
+- Each query builds the current prefix from the question and its actual generated tokens. No previous turn enters Qwen. `/reset` reopens and validates the stream. Attention, Gated DeltaNet and convolution frames are local to a single forward. The independent reset trace checks layer inputs and all final logits after two different histories. Reopening a stream within a process and a cold application restart have different costs.
+
+## Persistence
+
+| Numerical payload | Bytes |
+|---|---:|
+| 61 × (62 + 2,049) fp32 values | 515,084 |
+| 61 signed 64-bit fingerprints, 61 ordinal bytes, count and padding | 552 |
+| Seed, magic, quarantine bitmap and checksum | 48 |
+| **Active serialized stream** | **515,684** |
+| Schema, size, copy count, profile binding and disk checksum | 81 |
+| Current-only file | 515,765 |
+| Optional single undo payload | 515,684 |
+| **Maximum stable file with undo** | **1,031,449** |
+
+A cursor ranges over four positions, logically one byte, transiently a Python loop index. Python objects, activation memory, static model weights, temporary reads and filesystem allocation are outside serialized payload counts. The v3.3 active-stream bound holds for the numerical state. Storage with undo exceeds that bound. A same-directory staging file can temporarily add another 1,031,449 bytes during atomic replacement. The cooperative lock file has zero payload. Per-stream accounting does not limit the number of streams a user creates. The static fp32 Cholesky factor uses 16,777,216 bytes and the shared fp32 head uses 2,034,237,440 bytes.
+
+The app persists a hash of the stream ID and model profile in the envelope. A file lock and byte comparison protect cooperating writers from concurrent stale saves. This is a content check, without a monotonic version counter. Each command obtains a snapshot. A concurrent edit after a query starts can leave that in-flight answer based on the older snapshot. Use one owner per stream.
+
+`/rollback` restores and consumes one snapshot. Successful `/forget` discards the snapshot as well, so rollback cannot reintroduce the deleted binding. Logical deletion cannot erase external copies or filesystem history. Rejected changes that left the file alone do not consume undo. Interrupted writes leave either the previous or new committed file. A leftover staging file is discarded at the next operation. No general guarantee of recovery after disk or power failure is implied.
+
+**Use a trusted local directory.** Checksums detect accidental corruption and profile mix-ups. They provide no authentication or encryption. Numerical vectors can expose the values they represent. Do not teach personal information, credentials or sensitive material. Keep state files and any backups outside source control.
+
+## Boundaries of the evidence
+
+[Mathematics](MATHEMATICS.md) covers the equations, [provenance](PROVENANCE.md) identifies all imported components and [smoke protocol](SMOKE.md) fixes the comparison. Only the offline diagnostics consume targets, hold current-query forward outputs for paired controls, or deliberately transplant donor vectors. The application has no diagnostic checkpoint dependency.

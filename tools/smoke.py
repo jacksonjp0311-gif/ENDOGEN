@@ -174,32 +174,58 @@ def execute(args):
         record(trace,kind="closed",cpu_seconds=time.process_time(),wall_seconds=time.monotonic()-start)
 
 
-def supervise(args):
-    args.out.mkdir(parents=True,exist_ok=False)
-    start = time.monotonic()
+def tree_rss(handle):
+    """Include a Windows venv redirector and its real worker in the sample."""
     import psutil
-    proc = subprocess.Popen([str(args.python),"-B",str(Path(__file__).resolve()),*sys.argv[1:],"--worker"],
-                            env=dict(os.environ,OMP_NUM_THREADS="8",MKL_NUM_THREADS="8"))
-    reason,peak = "exit",0
+    total = 0
+    for member in [handle, *handle.children(recursive=True)]:
+        try:
+            total += member.memory_info().rss
+        except psutil.NoSuchProcess:
+            continue
+    return total
+
+
+def monitor(proc, start, seconds, memory):
+    import psutil
+    peak, reason = 0, "exit"
     try:
         handle = psutil.Process(proc.pid)
         while proc.poll() is None:
-            try:
-                peak = max(peak,handle.memory_info().rss)
-            except psutil.NoSuchProcess:
-                break
-            if time.monotonic()-start >= LIMIT or peak > 48*1024**3:
+            peak = max(peak,tree_rss(handle))
+            if time.monotonic()-start >= seconds or peak > memory:
                 reason = "resource_limit"
-                proc.kill()
                 break
             time.sleep(.2)
+    except psutil.NoSuchProcess:
+        pass
     finally:
         if proc.poll() is None:
+            # Terminate only this supervisor's own child tree on limit or interruption.
+            try:
+                descendants = psutil.Process(proc.pid).children(recursive=True)
+            except psutil.NoSuchProcess:
+                descendants = []
+            for child in reversed(descendants):
+                try:
+                    child.kill()
+                except psutil.NoSuchProcess:
+                    pass
             proc.kill()
-        code=proc.wait()
-        record(args.out/"resource.json",kind="supervisor",reason=reason,exit_code=code,
-               wall_seconds=time.monotonic()-start,peak_rss_bytes=peak,limit_seconds=LIMIT)
-    return int(code!=0 or reason!="exit")
+        code = proc.wait()
+    return dict(reason=reason,exit_code=code,wall_seconds=time.monotonic()-start,
+                peak_tree_rss_bytes=peak,limit_seconds=seconds,limit_bytes=memory)
+
+
+def supervise(args):
+    import psutil
+    args.out.mkdir(parents=True,exist_ok=False)
+    start = time.monotonic()
+    proc = subprocess.Popen([str(args.python),"-B",str(Path(__file__).resolve()),*sys.argv[1:],"--worker"],
+                            env=dict(os.environ,OMP_NUM_THREADS="8",MKL_NUM_THREADS="8"))
+    receipt = monitor(proc,start,LIMIT,48*1024**3)
+    record(args.out/"resource.json",kind="supervisor",**receipt)
+    return int(receipt["exit_code"]!=0 or receipt["reason"]!="exit")
 
 
 if __name__=="__main__":

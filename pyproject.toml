@@ -9,6 +9,9 @@ description = "Local numerical memory experiments for a pinned frozen Qwen GGUF"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26", "torch>=2.5", "tokenizers>=0.21"]
 
+[project.optional-dependencies]
+smoke = ["psutil>=5.9"]
+
 [project.scripts]
 endogen = "endogen.cli:main"
 

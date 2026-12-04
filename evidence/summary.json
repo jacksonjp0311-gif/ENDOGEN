@@ -1,0 +1,201 @@
+{
+  "qualification": "HOLD",
+  "peak_worker_rss": null,
+  "memory_limit_verified": false,
+  "groups": 2,
+  "queries": 8,
+  "arms": {
+    "raw": {
+      "exact": 6,
+      "by_case": {
+        "initial": 2,
+        "other": 1,
+        "latest": 2,
+        "retained": 1
+      },
+      "length": 8,
+      "prefix": 6,
+      "raw_minus_arm": {
+        "context_means": [
+          0,
+          0
+        ],
+        "mean": 0.0,
+        "percentile95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "B_gate": {
+      "exact": 8,
+      "by_case": {
+        "initial": 2,
+        "other": 2,
+        "latest": 2,
+        "retained": 2
+      },
+      "length": 8,
+      "prefix": 8,
+      "raw_minus_arm": {
+        "context_means": [
+          -0.5,
+          0
+        ],
+        "mean": -0.25,
+        "percentile95": [
+          -0.5,
+          0.0
+        ]
+      }
+    },
+    "B_gate_structural": {
+      "exact": 8,
+      "by_case": {
+        "initial": 2,
+        "other": 2,
+        "latest": 2,
+        "retained": 2
+      },
+      "length": 8,
+      "prefix": 8,
+      "raw_minus_arm": {
+        "context_means": [
+          -0.5,
+          0
+        ],
+        "mean": -0.25,
+        "percentile95": [
+          -0.5,
+          0.0
+        ]
+      }
+    },
+    "untouched": {
+      "exact": 0,
+      "by_case": {
+        "initial": 0,
+        "other": 0,
+        "latest": 0,
+        "retained": 0
+      },
+      "length": 0,
+      "prefix": 0,
+      "raw_minus_arm": {
+        "context_means": [
+          0.5,
+          1
+        ],
+        "mean": 0.75,
+        "percentile95": [
+          0.5,
+          1.0
+        ]
+      }
+    }
+  },
+  "abstentions": 8,
+  "false_prose_routes": 0,
+  "max_automatic_logit_error": 0.0,
+  "max_integral_error": 1.1408891609221428e-09,
+  "distortion": {
+    "automatic": {
+      "before_nll": {
+        "context_means": [
+          4.797102826052419,
+          2.463513567499443
+        ],
+        "mean": 3.630308196775931,
+        "percentile95": [
+          2.463513567499443,
+          4.797102826052419
+        ]
+      },
+      "after_nll": {
+        "context_means": [
+          4.797102826052419,
+          2.463513567499443
+        ],
+        "mean": 3.630308196775931,
+        "percentile95": [
+          2.463513567499443,
+          4.797102826052419
+        ]
+      },
+      "excess": {
+        "context_means": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "percentile95": [
+          0.0,
+          0.0
+        ]
+      },
+      "kl_pq": {
+        "context_means": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "percentile95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "forced": {
+      "before_nll": {
+        "context_means": [
+          4.797102826052419,
+          2.463513567499443
+        ],
+        "mean": 3.630308196775931,
+        "percentile95": [
+          2.463513567499443,
+          4.797102826052419
+        ]
+      },
+      "after_nll": {
+        "context_means": [
+          6.493330023637931,
+          5.329155645613399
+        ],
+        "mean": 5.911242834625665,
+        "percentile95": [
+          5.329155645613399,
+          6.493330023637931
+        ]
+      },
+      "excess": {
+        "context_means": [
+          1.6962271975855123,
+          2.8656420781139564
+        ],
+        "mean": 2.280934637849734,
+        "percentile95": [
+          1.6962271975855123,
+          2.8656420781139564
+        ]
+      },
+      "kl_pq": {
+        "context_means": [
+          1.6328493803853736,
+          3.0452156618364454
+        ],
+        "mean": 2.3390325211109095,
+        "percentile95": [
+          1.6328493803853736,
+          3.0452156618364454
+        ]
+      }
+    }
+  },
+  "median_seconds": {
+    "query": 12.068881750004948,
+    "prose_token": 5.648554150015116,
+    "teach": 0.03399510000599548,
+    "replace": 0.031088799994904548
+  }
+}
