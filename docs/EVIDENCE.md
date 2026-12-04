@@ -36,6 +36,10 @@ All values are nats. Each row has one paired measurement per independent stream.
 
 The eight available distribution pairs passed the locked precision policy. Maximum absolute error was 3.45 × 10⁻¹⁵ for the signed loss identity, 2.67 × 10⁻¹⁴ for the independent KL calculation and 8.00 × 10⁻¹⁴ between integration orders. The [math note](MATHEMATICS.md) explains the two-stream endpoints. They provide no reliable population coverage.
 
+### Clean-clone regression
+
+The first clone replayed the study correctly. One of 117 software tests errored because the newly archived case IDs triggered duplicate rejection before the existing-directory test reached its expected error. The corrected fixture supplies an isolated empty evidence root to that single test. A separate test requires that the actual release archive rejects rescoring. No model, worker, measurement, acceptance rule or runtime guard changed. The clean-clone check was repeated without inference.
+
 ### Review decision
 
 The new supervisor completed its bounded task. The [three new Bug2Eval pairs](BUG2EVAL06.md) test injected faults in completeness, duplicate accounting and chat framing. Nine independent header renderings matched the deployed formatter. No production use, broader generalization, robust power-failure recovery or transferable memory is established. The main measured scientific blocker is large distribution distortion under direct memory exposure, particularly at the first token. No read-strength tuning or further campaign is authorized by this result.

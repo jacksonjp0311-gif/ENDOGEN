@@ -26,7 +26,10 @@ class Campaign(unittest.TestCase):
     def test_existing_directory_cannot_launch(self):
         with TemporaryDirectory() as out:
             argv = ["smoke", "--model", "unused", "--python", "unused", "--ggml-lib", "unused", "--out", out]
-            with patch("sys.argv", argv), patch("tools.smoke06.supervise") as monitor:
+            # Give this test a separate empty evidence root. The real archive
+            # independently rejects duplicate cases before directory creation.
+            with (patch("sys.argv", argv), patch("tools.smoke06.ROOT", Path(out)),
+                  patch("tools.smoke06.supervise") as monitor):
                 with self.assertRaises(FileExistsError):
                     main()
                 monitor.assert_not_called()
