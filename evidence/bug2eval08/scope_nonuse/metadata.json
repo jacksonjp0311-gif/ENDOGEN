@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 1801,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "836b268758830d683a5cada8df2b490a17f1947ca93ef2a3539fd7f6103bd78e"
+    },
+    "before": {
+      "bytes": 1804,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "7a61db3f6e310e599f457b700fd28fe1d2058a017bf151752bb836a47f0776fa"
+    },
+    "prompt": {
+      "bytes": 52,
+      "path": "prompt.md",
+      "sha256": "61ab86e4cb31c1859ae42ce8420ed614ffed9eb0c9e8e794217d036080cd3213"
+    }
+  },
+  "case_id": "scope_nonuse",
+  "created_at": "2026-12-04T19:59:16Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/scope08.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN scope_nonuse \u00b7 injected functional control",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

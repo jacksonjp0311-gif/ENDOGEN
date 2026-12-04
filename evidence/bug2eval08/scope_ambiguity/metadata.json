@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 1847,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "e5c2f57ce51af996c9817489c56b546e476d4772ee8ae44d438819b1e7117d9d"
+    },
+    "before": {
+      "bytes": 1842,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "c57bdf1d8ea005109d46ea18c7d3c8ad2e0dd1086f9e5647ce155a31431e4868"
+    },
+    "prompt": {
+      "bytes": 55,
+      "path": "prompt.md",
+      "sha256": "9d36adb3d017eae5902f1801130a107ef1fd8b111261ab53d58c188a8c458862"
+    }
+  },
+  "case_id": "scope_ambiguity",
+  "created_at": "2026-12-04T19:59:15Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/scope08.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN scope_ambiguity \u00b7 injected functional control",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

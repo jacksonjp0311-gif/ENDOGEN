@@ -13,7 +13,7 @@ dependencies = ["numpy>=1.26", "torch>=2.5", "tokenizers>=0.21"]
 smoke = ["psutil>=5.9", "jinja2>=3.1.6"]
 
 [project.scripts]
-endogen = "endogen.cli:main"
+endogen = "endogen.console:main"
 
 [tool.setuptools]
 packages = ["endogen"]

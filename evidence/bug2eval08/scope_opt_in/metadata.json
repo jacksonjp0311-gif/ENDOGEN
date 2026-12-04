@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 1809,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "0a5036374e3631ec006c1a80171c30b73485090bddea7f329fc91936c8410002"
+    },
+    "before": {
+      "bytes": 1805,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "598fb91109517047d8f0d917ae3f7852b9e66ac635ad4ea24cbd3a3b9eab7402"
+    },
+    "prompt": {
+      "bytes": 52,
+      "path": "prompt.md",
+      "sha256": "5ecc581405b5f37fa18d67a0e211f91c1d92fb94c15e5ac2cefa909814428926"
+    }
+  },
+  "case_id": "scope_opt_in",
+  "created_at": "2026-12-04T19:59:15Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/scope08.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN scope_opt_in \u00b7 injected functional control",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

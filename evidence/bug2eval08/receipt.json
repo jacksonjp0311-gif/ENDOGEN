@@ -1,0 +1,92 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "verify.py"
+  ],
+  "bug2eval_commit": "8b794dec92a41a3c974f378517b229cbe6c816d1",
+  "cases": {
+    "scope_ambiguity": {
+      "after": {
+        "archive_sha256": "e5c2f57ce51af996c9817489c56b546e476d4772ee8ae44d438819b1e7117d9d",
+        "module_sha256": "d6bc821d013c1e3f1ea3a33cc6c0c6212893a9a92da3a78414761559952a10f3"
+      },
+      "before": {
+        "archive_sha256": "c57bdf1d8ea005109d46ea18c7d3c8ad2e0dd1086f9e5647ce155a31431e4868",
+        "module_sha256": "5c15ce97d5dd44da0985fb14c31bb19c3d73bc05abda5e0fb98cff1bf8a58f00"
+      },
+      "kind": "controlled mutation",
+      "module": "endogen/scope08.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "scope_ambiguity regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "1a642c370c6efc6898a069e6b9ad5945fb385765960f12a780cb4ec7f2522383"
+    },
+    "scope_correction": {
+      "after": {
+        "archive_sha256": "9fc5d6be0454c4c661eec59619859c9c24494a8abc71f19416ee6e9703cc4b3a",
+        "module_sha256": "d6bc821d013c1e3f1ea3a33cc6c0c6212893a9a92da3a78414761559952a10f3"
+      },
+      "before": {
+        "archive_sha256": "c3c71020a923a446d86d66d3b5a8db9437fdef8cfe2fff18cc66709900ad7a99",
+        "module_sha256": "5f12a9fcd7e3deb5c457e2910b1fbfdf373467270a02f0b1329abaa016ac1c61"
+      },
+      "kind": "controlled mutation",
+      "module": "endogen/scope08.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "scope_correction regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "b1eef739ff004537a0e481b44828233917c7c8b17ab9f3e49cecb6e7b94dd477"
+    },
+    "scope_nonuse": {
+      "after": {
+        "archive_sha256": "836b268758830d683a5cada8df2b490a17f1947ca93ef2a3539fd7f6103bd78e",
+        "module_sha256": "d6bc821d013c1e3f1ea3a33cc6c0c6212893a9a92da3a78414761559952a10f3"
+      },
+      "before": {
+        "archive_sha256": "7a61db3f6e310e599f457b700fd28fe1d2058a017bf151752bb836a47f0776fa",
+        "module_sha256": "644268d27de9be3c76af2e9a259896cb489562b6297127b063a20bc92cc35066"
+      },
+      "kind": "controlled mutation",
+      "module": "endogen/scope08.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "scope_nonuse regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "7540b327e79b4558ab1556a7871516375d12171a9929587974ab78a90af110b8"
+    },
+    "scope_opt_in": {
+      "after": {
+        "archive_sha256": "0a5036374e3631ec006c1a80171c30b73485090bddea7f329fc91936c8410002",
+        "module_sha256": "d6bc821d013c1e3f1ea3a33cc6c0c6212893a9a92da3a78414761559952a10f3"
+      },
+      "before": {
+        "archive_sha256": "598fb91109517047d8f0d917ae3f7852b9e66ac635ad4ea24cbd3a3b9eab7402",
+        "module_sha256": "f089b7a8123f1ea4ef2e87c0af91be3d9cfe4e4cd20cd86ca87c1ad0ef5f71f0"
+      },
+      "kind": "controlled mutation",
+      "module": "endogen/scope08.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "scope_opt_in regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "edd8792b4a6c35c9d9c09bd9e056d1ea82091085fab5d31fe67344619014fbe2"
+    }
+  },
+  "license": "MIT",
+  "version": "0.1.3"
+}

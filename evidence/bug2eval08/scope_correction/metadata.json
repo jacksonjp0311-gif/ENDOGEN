@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 1824,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "9fc5d6be0454c4c661eec59619859c9c24494a8abc71f19416ee6e9703cc4b3a"
+    },
+    "before": {
+      "bytes": 1822,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "c3c71020a923a446d86d66d3b5a8db9437fdef8cfe2fff18cc66709900ad7a99"
+    },
+    "prompt": {
+      "bytes": 56,
+      "path": "prompt.md",
+      "sha256": "23fc8e8e5fcb4e11587aba31bf36822abe873ce628e0a041b2c53f45fb615c75"
+    }
+  },
+  "case_id": "scope_correction",
+  "created_at": "2026-12-04T19:59:15Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/scope08.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN scope_correction \u00b7 injected functional control",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}
