@@ -1,0 +1,50 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 2406,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "6f4cf0f130490c1bf0bd4b8635efb98d449b20c148bd33184b8c39cdb5666e6d"
+    },
+    "before": {
+      "bytes": 1748,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "95aead17073ffcd95ccd72b762139727676dea5a7cdcb2eda48d4fbbb1e35002"
+    },
+    "prompt": {
+      "bytes": 57,
+      "path": "prompt.md",
+      "sha256": "1f3d5575d59dc71d41e9caf0ad337990b5ae0e9be937667cdd1801291c6b53c9"
+    }
+  },
+  "case_id": "comma_choices",
+  "created_at": "2026-12-04T19:35:47Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/cli.py",
+      "endogen/requests07.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN comma_choices \u00b7 historical reduced reproduction",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

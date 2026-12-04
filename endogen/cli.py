@@ -2,7 +2,6 @@
 import argparse
 import json
 from pathlib import Path
-import re
 import sys
 from .ask import USAGE, canonicalize
 from .backbone import FrozenQwen
@@ -10,11 +9,13 @@ from .chat import complete as single_turn
 from .dialog import AmbiguousQuestion, USAGE as MORE_QUESTIONS, translate
 from .engine import HELP as SESSION_HELP, Session
 from .line import validate
+from .requests07 import IncompleteRequest, USAGE as NEW_QUESTIONS, ambiguous, normalize
 from .stages import execute, unsupported
 from .text import Text
 
-QUESTIONS = USAGE + "\n" + MORE_QUESTIONS
+QUESTIONS = USAGE + "\n" + MORE_QUESTIONS + "\n" + NEW_QUESTIONS
 HELP = (SESSION_HELP + "\n/correct KEY RELATION VALUE  replace an existing fact only"
+        "\n/revise KEY RELATION = VALUE replace an existing fact only"
         "\n/reload                      reopen this stream, as with /reset"
         "\n/chat TEXT                   one Qwen turn, up to 52 tokens, no memory"
         "\n\nExplicit alternatives to /query\n" + QUESTIONS +
@@ -23,13 +24,13 @@ HELP = (SESSION_HELP + "\n/correct KEY RELATION VALUE  replace an existing fact 
 
 
 def _canonical(line):
-    line = translate(validate(line))
+    line = translate(normalize(validate(line)))
     try:
         return canonicalize(line)
     except ValueError:
         # Only diagnose alternatives after trying all valid v0.4 field names.
-        if re.search(r"\b(?:or|and)\b|/", line.strip()[5:], re.IGNORECASE):
-            raise AmbiguousQuestion("Ask about one key and one relation at a time.") from None
+        if ambiguous(line.strip()[5:]):
+            raise AmbiguousQuestion("Choose one key and one relation. Use /query KEY RELATION.") from None
         raise ValueError("Use one supported question form.\n" + QUESTIONS) from None
 
 
@@ -40,6 +41,8 @@ def dispatch(session, line, observe=None):
         result = unsupported(str(exc))
         if isinstance(exc, AmbiguousQuestion):
             result["diagnostics"]["parse"] = "ambiguous"
+        elif isinstance(exc, IncompleteRequest):
+            result["diagnostics"]["parse"] = "incomplete"
         return result
     command, _, message = request.strip().partition(" ")
     if command == "/chat":
@@ -89,7 +92,8 @@ def _message(result):
         detail = " A binding was quarantined." if result.get("quarantine_changed") else ""
         return f"Write rejected ({reason}).{detail}"
     stage = result.get("diagnostics", {}).get("parse")
-    label = {"ambiguous": "Ambiguous question", "unsupported": "Unsupported input"}.get(stage, "Error")
+    label = {"ambiguous": "Ambiguous question", "incomplete": "Incomplete request",
+             "unsupported": "Unsupported input"}.get(stage, "Error")
     return f"{label}. {reason}"
 
 
@@ -135,7 +139,7 @@ def main():
     p.add_argument("--state-dir", type=Path, required=True)
     p.add_argument("--stream", required=True)
     p.add_argument("--threads", type=int, default=8)
-    p.add_argument("--tokens", type=int, default=4, help="Prose continuation only (1–16)")
+    p.add_argument("--tokens", type=int, default=4, help="Prose and chat generation limit (1–16)")
     p.add_argument("--json", action="store_true", help="Emit one result object per line")
     p.add_argument("--explain", action="store_true", help="Show stage diagnostics in the human console")
     a = p.parse_args()

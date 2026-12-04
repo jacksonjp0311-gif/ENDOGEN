@@ -1,0 +1,50 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 2405,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "43a89497d3ef330483654997d532386ede2fc41e3b3e257d4b47a4e8c2bc3f5b"
+    },
+    "before": {
+      "bytes": 1745,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "563cbde4513d63d5773484cbd8f64de2a40fefa305b2b369c75fba7aa30bac82"
+    },
+    "prompt": {
+      "bytes": 59,
+      "path": "prompt.md",
+      "sha256": "fc7e356863f29fbaceb334856aebdafa2e93f6bdfc16e2f9a2b72fcc971d62b5"
+    }
+  },
+  "case_id": "double_question",
+  "created_at": "2026-12-04T19:35:47Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/cli.py",
+      "endogen/requests07.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN double_question \u00b7 historical reduced reproduction",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

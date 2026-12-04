@@ -1,0 +1,90 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "verify.py"
+  ],
+  "bug2eval_commit": "8b794dec92a41a3c974f378517b229cbe6c816d1",
+  "candidate_cli_sha256": "c42b0103baf735e7ec01e5604d240a1d294bd9909020e5733d0d672ca3357a81",
+  "candidate_parser_sha256": "a46a48c66044317b94cc48345bf9b24720a214832ec28500138297423cbb0920",
+  "cases": {
+    "ask_spaces": {
+      "after": {
+        "archive_sha256": "341940effb453ec9dd620d118007d6911cb98324679cac636cf8fd180658c76d",
+        "module_sha256": "728686226026b22ad06c98d55cb5688dbd8da25299888483f1c8e64ca061d28e"
+      },
+      "before": {
+        "archive_sha256": "c939e7b8411bf353351d70401dc82f35d33b668806249b2d8a33b64608eb682a",
+        "module_sha256": "093fbf502f8e876b026ad34e4f8bcccb2c9e9c7c5ae9f95c5983b4e8412a2c72"
+      },
+      "expected": "/query bird color",
+      "kind": "historical reduced reproduction",
+      "module": "endogen/cli.py",
+      "observed": "unsupported",
+      "request": "/ask   What  color is bird?",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "ask_spaces regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "ef0f415abd7501dc40aab20b1aeaec64859bc823e31b6cbc2cc0b4309f04c245"
+    },
+    "comma_choices": {
+      "after": {
+        "archive_sha256": "6f4cf0f130490c1bf0bd4b8635efb98d449b20c148bd33184b8c39cdb5666e6d",
+        "module_sha256": "728686226026b22ad06c98d55cb5688dbd8da25299888483f1c8e64ca061d28e"
+      },
+      "before": {
+        "archive_sha256": "95aead17073ffcd95ccd72b762139727676dea5a7cdcb2eda48d4fbbb1e35002",
+        "module_sha256": "093fbf502f8e876b026ad34e4f8bcccb2c9e9c7c5ae9f95c5983b4e8412a2c72"
+      },
+      "expected": "ambiguous",
+      "kind": "historical reduced reproduction",
+      "module": "endogen/cli.py",
+      "observed": "unsupported",
+      "request": "/ask What color is bird, lake?",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "comma_choices regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "0d4a238ce05af76ed1317e71d7f82406f925f7426e7d226a5f595530eb345985"
+    },
+    "double_question": {
+      "after": {
+        "archive_sha256": "43a89497d3ef330483654997d532386ede2fc41e3b3e257d4b47a4e8c2bc3f5b",
+        "module_sha256": "728686226026b22ad06c98d55cb5688dbd8da25299888483f1c8e64ca061d28e"
+      },
+      "before": {
+        "archive_sha256": "563cbde4513d63d5773484cbd8f64de2a40fefa305b2b369c75fba7aa30bac82",
+        "module_sha256": "093fbf502f8e876b026ad34e4f8bcccb2c9e9c7c5ae9f95c5983b4e8412a2c72"
+      },
+      "expected": "unsupported",
+      "kind": "historical reduced reproduction",
+      "module": "endogen/cli.py",
+      "observed": "ambiguous",
+      "request": "/ask What color is bird??",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "double_question regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "2c34a689eba52c5b4d9f9c1bf7fb531160894696fd8a4969d485b26e19c0daf3"
+    }
+  },
+  "license": "MIT",
+  "parent": "3a40e61c663a7c4a624aa5cd594e4969bda869d5",
+  "parent_cli_sha256": "076a1e9f8b6cf91760322b7b9d78f9ac724ecf9ed23b92d0ae92147a02068708",
+  "shared_sha256": {
+    "endogen/ask.py": "9a7434ac12ff82df1c5cf49790f88acbe44e78cd39b23e8f859e521c49815e4f",
+    "endogen/dialog.py": "c6456168c842354368615b5b2bc4c1b82659bd35cb3962ecf162b79edc9ec169",
+    "endogen/line.py": "7e1b56bc0b0d1e4c385a48d0fd3b56e957609670529b447f91a081377b606257"
+  },
+  "version": "0.1.3"
+}

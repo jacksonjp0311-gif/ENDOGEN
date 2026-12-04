@@ -1,0 +1,50 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 2402,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "341940effb453ec9dd620d118007d6911cb98324679cac636cf8fd180658c76d"
+    },
+    "before": {
+      "bytes": 1744,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "c939e7b8411bf353351d70401dc82f35d33b668806249b2d8a33b64608eb682a"
+    },
+    "prompt": {
+      "bytes": 54,
+      "path": "prompt.md",
+      "sha256": "bc60b0e29c70f3b39dbc32e7a4c0c75dc852e8f6082d572f65bcc451f3af6b35"
+    }
+  },
+  "case_id": "ask_spaces",
+  "created_at": "2026-12-04T19:35:48Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/cli.py",
+      "endogen/requests07.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN ask_spaces \u00b7 historical reduced reproduction",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}
