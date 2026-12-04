@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "endogen"
+version = "0.1.0"
+description = "Local numerical memory experiments for a pinned frozen Qwen GGUF"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "torch>=2.5", "tokenizers>=0.21"]
+
+[project.scripts]
+endogen = "endogen.cli:main"
+
+[tool.setuptools]
+packages = ["endogen"]
+
+[tool.setuptools.package-data]
+endogen = ["markers.json"]

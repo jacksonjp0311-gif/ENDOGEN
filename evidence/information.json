@@ -1,0 +1,283 @@
+{
+  "archive_manifest_sha256": "d49828ed73f16105ff086f3e738c77cb172ea2bf67110de91ee25144fb977177",
+  "chance": 0.03125,
+  "conditional_entropy_bits": 5.0,
+  "domains": {
+    "familiar": {
+      "A": {
+        "classes_per_replication": 32,
+        "contexts": 16,
+        "deposit": {
+          "accuracy": 0.0625,
+          "context_interval95": [
+            0.0,
+            0.15625
+          ],
+          "fano_plugin_bits": 0.018150892395,
+          "fixed_prior_sensitivity_bits": [
+            0.0,
+            0.194634457888
+          ],
+          "own": 2,
+          "swapped": 1,
+          "zero": 1
+        },
+        "distinct_cue_ids": 32,
+        "paired_accuracy_gain": {
+          "context_interval95": [
+            0.40625,
+            0.78125
+          ],
+          "mean": 0.59375
+        },
+        "pooled_direction": {
+          "accuracy": 0.65625,
+          "context_interval95": [
+            0.5,
+            0.78125
+          ],
+          "fano_plugin_bits": 2.36863294591,
+          "fixed_prior_sensitivity_bits": [
+            1.522901844807,
+            3.158391094564
+          ],
+          "own": 21,
+          "swapped": 0,
+          "zero": 1
+        },
+        "trials": 32,
+        "trials_per_class_per_replication": 1
+      },
+      "B": {
+        "classes_per_replication": 32,
+        "contexts": 16,
+        "deposit": {
+          "accuracy": 0.03125,
+          "context_interval95": [
+            0.0,
+            0.09375
+          ],
+          "fano_plugin_bits": 0.0,
+          "fixed_prior_sensitivity_bits": [
+            0.0,
+            0.061395104989
+          ],
+          "own": 1,
+          "swapped": 2,
+          "zero": 1
+        },
+        "distinct_cue_ids": 32,
+        "paired_accuracy_gain": {
+          "context_interval95": [
+            0.53125,
+            0.90625
+          ],
+          "mean": 0.75
+        },
+        "pooled_direction": {
+          "accuracy": 0.78125,
+          "context_interval95": [
+            0.625,
+            0.90625
+          ],
+          "fano_plugin_bits": 3.158391094564,
+          "fixed_prior_sensitivity_bits": [
+            2.18774238068,
+            4.086679607178
+          ],
+          "own": 25,
+          "swapped": 0,
+          "zero": 1
+        },
+        "trials": 32,
+        "trials_per_class_per_replication": 1
+      },
+      "pooled": {
+        "classes_per_replication": 32,
+        "contexts": 32,
+        "deposit": {
+          "accuracy": 0.046875,
+          "context_interval95": [
+            0.0,
+            0.109375
+          ],
+          "fano_plugin_bits": 0.005060783748,
+          "fixed_prior_sensitivity_bits": [
+            0.0,
+            0.089641024527
+          ],
+          "own": 3,
+          "swapped": 3,
+          "zero": 2
+        },
+        "distinct_cue_ids": 32,
+        "paired_accuracy_gain": {
+          "context_interval95": [
+            0.53125,
+            0.796875
+          ],
+          "mean": 0.671875
+        },
+        "pooled_direction": {
+          "accuracy": 0.71875,
+          "context_interval95": [
+            0.609375,
+            0.8125
+          ],
+          "fano_plugin_bits": 2.749483850275,
+          "fixed_prior_sensitivity_bits": [
+            2.099565367505,
+            3.374875931677
+          ],
+          "own": 46,
+          "swapped": 0,
+          "zero": 2
+        },
+        "trials": 64,
+        "trials_per_class_per_replication": 1
+      }
+    },
+    "unseen": {
+      "A": {
+        "classes_per_replication": 32,
+        "contexts": 16,
+        "deposit": {
+          "accuracy": 0.125,
+          "context_interval95": [
+            0.0,
+            0.28125
+          ],
+          "fano_plugin_bits": 0.121513785212,
+          "fixed_prior_sensitivity_bits": [
+            0.0,
+            0.582022964481
+          ],
+          "own": 4,
+          "swapped": 0,
+          "zero": 1
+        },
+        "distinct_cue_ids": 32,
+        "paired_accuracy_gain": {
+          "context_interval95": [
+            0.65625,
+            0.9375
+          ],
+          "mean": 0.8125
+        },
+        "pooled_direction": {
+          "accuracy": 0.9375,
+          "context_interval95": [
+            0.84375,
+            1.0
+          ],
+          "fano_plugin_bits": 4.353072663984,
+          "fixed_prior_sensitivity_bits": [
+            3.600644421279,
+            5.0
+          ],
+          "own": 30,
+          "swapped": 0,
+          "zero": 1
+        },
+        "trials": 32,
+        "trials_per_class_per_replication": 1
+      },
+      "B": {
+        "classes_per_replication": 32,
+        "contexts": 16,
+        "deposit": {
+          "accuracy": 0.15625,
+          "context_interval95": [
+            0.0625,
+            0.28125
+          ],
+          "fano_plugin_bits": 0.194634457888,
+          "fixed_prior_sensitivity_bits": [
+            0.018150892395,
+            0.582022964481
+          ],
+          "own": 5,
+          "swapped": 2,
+          "zero": 1
+        },
+        "distinct_cue_ids": 32,
+        "paired_accuracy_gain": {
+          "context_interval95": [
+            0.65625,
+            0.9375
+          ],
+          "mean": 0.8125
+        },
+        "pooled_direction": {
+          "accuracy": 0.96875,
+          "context_interval95": [
+            0.90625,
+            1.0
+          ],
+          "fano_plugin_bits": 4.644559040988,
+          "fixed_prior_sensitivity_bits": [
+            4.086679607178,
+            5.0
+          ],
+          "own": 31,
+          "swapped": 0,
+          "zero": 1
+        },
+        "trials": 32,
+        "trials_per_class_per_replication": 1
+      },
+      "pooled": {
+        "classes_per_replication": 32,
+        "contexts": 32,
+        "deposit": {
+          "accuracy": 0.140625,
+          "context_interval95": [
+            0.0625,
+            0.234375
+          ],
+          "fano_plugin_bits": 0.156614252899,
+          "fixed_prior_sensitivity_bits": [
+            0.018150892395,
+            0.421383157607
+          ],
+          "own": 9,
+          "swapped": 2,
+          "zero": 2
+        },
+        "distinct_cue_ids": 64,
+        "paired_accuracy_gain": {
+          "context_interval95": [
+            0.703125,
+            0.90625
+          ],
+          "mean": 0.8125
+        },
+        "pooled_direction": {
+          "accuracy": 0.953125,
+          "context_interval95": [
+            0.890625,
+            1.0
+          ],
+          "fano_plugin_bits": 4.494801190037,
+          "fixed_prior_sensitivity_bits": [
+            3.960106892017,
+            5.0
+          ],
+          "own": 61,
+          "swapped": 0,
+          "zero": 2
+        },
+        "trials": 64,
+        "trials_per_class_per_replication": 1
+      }
+    }
+  },
+  "input_sha256": {
+    "calibration.json": "bc6e89e19424ad564e7344bc84d342ee52cf51308c359ae9858b99b3862e985c",
+    "panels.json": "ff5849eafcf5fc701f0b86bc92540d7fa005b291eebd935b5acd1d72f9caa6c1",
+    "writer_predictions.jsonl": "56a610d2be8d791ee6e10afb2d00acd4958ea67753bfa124254ea9d925b8d544"
+  },
+  "limits": "Fixed-prior Fano plug-ins and cluster sensitivity only. No population information guarantee.",
+  "scope": "Historical enrolled first-write diagnostics conditional on replication. No native inference.",
+  "source_commit": "ac96b39b1ef915cc5f0f3be68c625842a70d141a"
+}
