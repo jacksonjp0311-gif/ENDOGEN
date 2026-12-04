@@ -1,6 +1,12 @@
-# ENDOGEN v0.6.0 · Mathematical continuity
+# ENDOGEN v0.7.0 · Mathematical continuity
 
 The equations below describe the pinned implementation. [Lineage](LINEAGE.md) links each research stage to the original sources. [Provenance](PROVENANCE.md) maps code files to those sources. Results from IWT and this local smoke have different scopes.
+
+## v0.7 · Sufficient range bounds
+
+The [derivation and counterexample](BOUNDS07.md) cover both the signed loss identity and the exact variance integral. Let R be the largest logit change minus the smallest. Every token's excess loss is bounded by R. Forward KL is bounded by R²/8. A common shift gives R = 0. The worst token increase is the log partition change minus the smallest logit change. Checking this exact quantity can give a much tighter answer than the range.
+
+The v0.7 recount compares two implementations of log partition, forward KL and centered path variance. It reports target-specific loss only where a target was registered. In chat, the distributional check covers every generated step, including a genuine end marker. It cannot rate semantic quality. The range is diagnostic only. Exceeding a sufficient threshold does not show that an observed loss exceeds the ceiling. Direct forced exposure measurements determine that decision.
 
 ## v0.6 matched prefixes and preservation
 

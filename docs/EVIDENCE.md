@@ -1,4 +1,65 @@
-# Engineering evidence ledger · v0.6.0
+# Engineering evidence ledger · v0.7.0
+
+**Engineering PASS · Scientific qualification HOLD · Human review required**
+
+[Registration](PROTOCOL07.md) · [Raw events](../evidence/v0.7.0/trace.jsonl) · [Full vectors](../evidence/v0.7.0/vectors) · [Recount](../evidence/v0.7.0/summary.json) · [Resource log](../evidence/v0.7.0/resource.json) · [Replay](REPRODUCE.md)
+
+### The demonstrated boundary
+
+Two fresh streams each held one synthetic binding. After the text reset and a new session, an explicit query expressed the stored value. A new authorized revision replaced it. An ordinary question mentioning the same key followed untouched Qwen instead. The evidence supports explicit switching on this narrow panel. It provides no basis for activating this reader on arbitrary prose or treating forced exposure as harmless. The v0.6 reader was unchanged and no alternative was selected.
+
+| Stream | Before revision | After revision | Chat about the same key | Unrelated chat |
+|---|---|---|---|---|
+| grass | gold gold | violet! | Green | January |
+| snow | blue blue | orange... | White | Monday |
+
+Four marked queries passed address membership, admission and numerical retrieval. The diagnostic bank-only winner matched 8/8 target ordinals. Independently, native generation matched 8/8 ordinals, 4/4 exact sequences and 4/4 structural stops. The diagnostic runs after the native choice. Neither oracle labels nor candidate restrictions were available at generation. Agreement cannot prove that all information is recoverable in other contexts.
+
+Two ambiguous questions and two incomplete corrections received clarification before lookup. Neither prompted any state change. Two cross-stream and two post-deletion queries abstained. Both revisions and both deletions succeeded. Reset trace comparisons after two separate histories had zero maximum logit difference over 248,320 entries. Reopening used separate sessions within a process. This was not a crash-recovery or cross-device test.
+
+### Correct non-use
+
+Each chat used the full supported single-user path with a 16-token cap. Untouched Qwen started from an independently rendered GGUF template and advanced its own greedy prefix. All four chats ended naturally after one content token and an end marker. No response was truncated. Across eight steps, every live prefix, winner, displayed answer and termination matched the control. Maximum logit discrepancy, KL and displacement were zero. Neither correct grammar nor semantic helpfulness was graded.
+
+The two unmarked continuations were `cup` and `book`, with identical logits to untouched Qwen. These are two independent streams, not four independent memory contexts or eight independent conversations. Related and unrelated questions reused each stream. The observed result cannot establish a population rate.
+
+### Genuine forced exposure
+
+The historical six fixed first-position transplants were rechecked from the v0.3 archive using the exact residuals, displacements, logits and target IDs without running the model again. Their three context means were +0.878253, +1.918547 and +4.242780 nats. Mean excess was **+2.346527**, mean KL **2.156343**. The descriptive upper endpoint was 4.242780. This preserves the original negative result and the v0.3 numerical HOLD. All 12 saved v0.6 pairs passed the separate [arithmetic audit](BOUNDS07.md). Historical observations do not add fresh contexts.
+
+For each fresh prompt, the harness applied the stream's actual unscaled displacement to the same unrelated residual and ran the frozen output head. Four of six transplants changed the winning token. The upper endpoint must be at most 0.25 nats for each forced group.
+
+| Path | Base NLL | Changed NLL | Excess | KL | Target term | Descriptive 95% excess endpoints |
+|---|---:|---:|---:|---:|---:|---:|
+| Automatic | 1.654764 | 1.654764 | 0 | 0 | 0 | 0 to 0 |
+| Initial first | 1.654764 | 5.524036 | +3.869272 | 4.074405 | −0.205133 | 3.523082 to 4.215463 |
+| Initial second | 1.654764 | 2.105850 | +0.451086 | 0.595287 | −0.144202 | 0.027973 to 0.874198 |
+| Revised second | 1.654764 | 3.910861 | +2.256097 | 2.184522 | +0.071575 | 0.448028 to 4.064166 |
+
+The table reports nats per designated next token. Endpoints are the extrema of four ordered resamples of two streams. They cannot yield reliable population coverage. All three fresh groups fail. The original separate requirement across historical panels and seeds remains unchanged. Different prompts and donors across versions preclude attributing a change of means to the software.
+
+### Range bounds and actual effects
+
+| Stream and donor | R | Worst token excess | Observed target excess | R²/8 | KL |
+|---|---:|---:|---:|---:|---:|
+| grass first | 14.9929 | 5.4736 | 4.2155 | 28.0983 | 4.2008 |
+| grass second | 5.7167 | 0.5452 | 0.0280 | 4.0851 | 0.0281 |
+| grass revised second | 14.1535 | 4.5491 | 0.4480 | 25.0402 | 0.4532 |
+| snow first | 11.2715 | 5.6520 | 3.5231 | 15.8809 | 3.9480 |
+| snow second | 7.5462 | 2.3158 | 0.8742 | 7.1181 | 1.1624 |
+| snow revised second | 19.6456 | 10.0896 | 4.0642 | 48.2439 | 3.9159 |
+
+On the grass second-token pair, target excess was only 0.0280, while another token's excess reached 0.5452. The range certificate was looser still. The [derivation](BOUNDS07.md) explains why a failed sufficient test alone is inconclusive. All 16 fresh distribution comparisons respected both bounds. Maximum all-token identity residual was 3.11 × 10⁻¹⁵, independent partition KL error 4.45 × 10⁻¹⁵, integration error 6.22 × 10⁻¹⁵ and disagreement with the earlier verifier 7.11 × 10⁻¹⁵. No inference decision depends on the audit.
+
+### Resources and review
+
+One eight-thread CPU campaign finished in 295.156 wall seconds. The worker recorded 2,064.375 CPU seconds. The process-tree monitor sampled 2,065.266 CPU seconds and 13,399,543,808 bytes peak RSS (12.479 GiB). AC stayed online across 1,346 samples and 136 checkpoints. Maximum polling gap was 0.238 s and maximum clock skew was below 0.014 s. No anomaly fired. Median live memory read time was 11.440 s. No speed or efficiency advantage is claimed.
+
+Each active stream used 515,684 serialized bytes, 515,765 bytes on disk current-only and 1,031,449 bytes with undo. Logged synthetic evidence and frozen model resources are separate. No stored transcript or new persistent conversational state was introduced.
+
+All [three new Bug2Eval pairs](BUG2EVAL07.md) reproduce concrete v0.6 parser failures. Their repairs change command interpretation only. The next unresolved issue is preserving unrelated output distributions during genuine active influence. No stronger reader, automatic memory use, deployment or further study is authorized by this evidence.
+
+## Archived v0.6.0
 
 **Engineering checks PASS · Scientific qualification HOLD · Human review required**
 

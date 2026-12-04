@@ -30,6 +30,22 @@ Console → whole-line validation → explicit command parser
 
 The sole change in v0.2.0 inference is the choice between two existing bounded displacement sizes on a hit. The [reader](../endogen/reader.py) checks full-vocabulary competition on the raw axis before accepting the shared size. The historical policy remains available as `RawReader` in the comparison harness. Neither B_gate nor Bug2Eval runs in the application.
 
+## v0.7 request handling
+
+The [stateless translator](../endogen/requests07.py) runs after whole-line validation. It normalizes extra ASCII spaces only within marked questions. Two additional question templates translate to the existing key and relation fields. The new `/revise KEY RELATION = VALUE` form uses replace-only admission. A missing binding cannot be created by a correction. `/forget KEY RELATION` still requires both fields and consumes undo. Unmarked prose and chat stay on Qwen even if they mention an enrolled key.
+
+An ambiguous question or incomplete command produces a diagnostic and suggested syntax. The user must send a complete new command. No partial write, modal confirmation, remembered selection or pending value survives a clarification. The parser only recognizes specified patterns. It cannot detect every semantic ambiguity.
+
+| Observation | What it establishes |
+|---|---|
+| Address match, accepted admission and a solved numerical read | The requested stream supplied a vector |
+| Bank-only top token compared with a test target offline | A diagnostic readout recovered or missed that ordinal |
+| Actual native sequence and structural stop | The emitted answer and length can be checked independently |
+| Explicit miss | The query abstained without guessing |
+| Ordinary chat and prose | The live path bypassed retrieval. Matched controls test every generated prefix and full logit vector |
+
+The [offline verifier](../tools/bounds07.py) has no connection to generation. It never clips logits, adjusts read strength or chooses a candidate. No alternative reader was installed. Returning to v0.6 requires no migration.
+
 ## Single-turn chat and execution boundaries in v0.6
 
 The [chat adapter](../endogen/chat.py) implements one rendering of the pinned GGUF template. It verifies the template digest, tokenizer family, BOS policy, end tokens and special spellings. The only message is the current user line. The assistant generation prompt includes the template's empty thinking block. No historical messages, tools, system role or bank reads enter the prompt. The fixed template tokens surround 1–52 ordinary BPE tokens. A message must be printable ASCII, up to 512 characters, without angle brackets or the reserved padding prefix. An unsupported template or malformed request fails closed. A command-looking phrase inside a chat message is inert text.

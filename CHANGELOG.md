@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 · 2026-12-04 · Research prototype
+
+- Added two marked question templates and replace-only `/revise KEY RELATION = VALUE`. Incomplete commands and ambiguous questions request a complete new command without storing pending state.
+- Reproduced and corrected three v0.6 parsing failures involving comma-separated choices, doubled question marks and extra spaces. Preserved protected Bug2Eval fixtures.
+- Added independent range, signed loss, KL and path integration checks on saved and fresh full-vocabulary logits. No runtime clipping, change in gain, training or new reader.
+- Compared every chat prefix, token, displayed answer and stop against independently rendered untouched Qwen. Four exact memory reads and four matching chats across two fresh streams. Scientific HOLD remains in force after all forced groups failed their upper-endpoint requirement.
+
 ## 0.6.0 · 2026-12-04 · Research prototype
 
 - Added explicit single-turn `/chat` using the pinned Qwen template, matched independent controls and metadata-only verification. Kept plain text and authorized memory operations separate.

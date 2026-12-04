@@ -1,5 +1,15 @@
 # Component provenance
 
+## v0.7.0 continuity
+
+The [v0.6 reference](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/3a40e61c663a7c4a624aa5cd594e4969bda869d5) supplies the unchanged engine, state, generation, access, chat and supervisor paths. The runtime edits are confined to [console dispatch](../endogen/cli.py) and [marked request translation](../endogen/requests07.py). Commit 6a166ea5da6c0dc168863ee58281a7560a0abf2e froze the [protocol](PROTOCOL07.md), cases, [worker](../tools/smoke07.py), [range audit](../tools/bounds07.py) and [three historical bug reproductions](BUG2EVAL07.md). The worker extends the v0.6 harness with observation of live prefixes and independent template rendering. The [recount](../tools/replay07.py) imports prior reset, resource, ordinal and operation checks. All new prompts are hand-written benign synthetic fixtures.
+
+### Research context
+
+- Qing, Shi and Vosoughi distinguish factual access from using evidence across a conversation in [UTILMEM](https://arxiv.org/abs/2608.30508). This motivates separate retrieval, expression and non-use observations. No benchmark data were imported and no multi-session synthesis is claimed.
+- O’Neill and colleagues study repeated parameter updates and varied factual restatements in [Can a Language Model Learn Facts Continually in Its Weights?](https://arxiv.org/abs/2607.11020). Here the changes are numerical records and explicit paraphrase templates. Backbone weights remain frozen.
+- Jeong, Kim and Kang study distribution preservation during editing in [KLOD](https://arxiv.org/abs/2608.27839). This audit measures full-vocabulary drift at matched prefixes without any optimizer or target exclusions. The range proof is self-contained.
+
 ## v0.6.0 continuity
 
 The parent is the unmodified local [v0.5 HOLD](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/744fede62fe9ff63611f3fcd588eb62da4273bf3), a descendant of published v0.4.0. The [budget](RECOVERY06.md), [panel](../tools/panel06.py), [protocol](PROTOCOL06.md), [supervisor](../tools/monitor06.py), [worker](../tools/smoke06.py), application and [offline mutations](BUG2EVAL06.md) were committed at 21a891a2be45c8c6a877437de90d095f466eb8ba. Scoring and release checks are separate from inference. The implemented bank, role fields, reader, structural stop, stream format, engine and v0.5 stage diagnostics remain byte-identical to the parent.
