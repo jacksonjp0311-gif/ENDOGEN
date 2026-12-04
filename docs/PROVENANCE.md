@@ -1,5 +1,11 @@
 # Component provenance
 
+## v0.6.0 continuity
+
+The parent is the unmodified local [v0.5 HOLD](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/744fede62fe9ff63611f3fcd588eb62da4273bf3), a descendant of published v0.4.0. The [budget](RECOVERY06.md), [panel](../tools/panel06.py), [protocol](PROTOCOL06.md), [supervisor](../tools/monitor06.py), [worker](../tools/smoke06.py), application and [offline mutations](BUG2EVAL06.md) were committed at 21a891a2be45c8c6a877437de90d095f466eb8ba. Scoring and release checks are separate from inference. The implemented bank, role fields, reader, structural stop, stream format, engine and v0.5 stage diagnostics remain byte-identical to the parent.
+
+The template source is the local GGUF metadata field `tokenizer.chat_template`, SHA-256 `e84f32a23fdda27689f868aa4a1a5621f41133e51a48d7f3efcbea2839574259` over UTF-8. The live adapter uses a fixed rendering of its single-user branch. The [independent metadata test](../tests/test_chat06.py) uses the trusted GGUF header and a sandboxed Jinja renderer with special-token-aware BPE. It reads no tensor data. The model and native library hashes remain the ones below. No extra adapter checkpoint is used by v0.6.
+
 ## v0.5.0 continuity
 
 The baseline is [published v0.4.0](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/9a6a45fc8b20558a39ad5ddeec5a33cca31eafbf). The [protocol](PROTOCOL05.md), [target table](../tools/panel05.py), [worker](../tools/smoke05.py), application and [regression pairs](BUG2EVAL05.md) were fixed at `a4b8c407634d9268d6845771858682faef50ce94`. The v0.5 questions and fixtures are hand-authored synthetic inputs. The [recount](../tools/replay05.py) runs independently of the worker using saved outputs, NumPy and the frozen precision policy.

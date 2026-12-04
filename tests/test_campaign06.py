@@ -13,7 +13,12 @@ from tools.panel06 import schedule
 
 class Campaign(unittest.TestCase):
     def test_case_keys_and_history(self):
-        fresh()
+        if (Path(__file__).resolve().parents[1]/"evidence/v0.6.0/trace.jsonl").exists():
+            # Publication intentionally locks out a second scoring of these inputs.
+            with self.assertRaisesRegex(ValueError, "Case already scored"):
+                fresh()
+        else:
+            fresh()
         rows = list(schedule())
         self.assertEqual(len(set((g, c) for g, c, _ in rows)), 26)
         self.assertEqual([r[1] for r in rows[:2]], ["teach", "teach"])

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 · 2026-12-04 · Research prototype
+
+- Added explicit single-turn `/chat` using the pinned Qwen template, matched independent controls and metadata-only verification. Kept plain text and authorized memory operations separate.
+- Added AC and RAM preflight, clock checks, rolling resource receipts, synced event records and duplicate-case rejection. Preserved the interrupted v0.5 attempt and the v0.3 HOLD.
+- Recorded 4/4 exact sequences and four correct stops across two new streams. Both chat and both prose controls matched unassisted Qwen. All three forced strata exceeded the registered upper-endpoint limit. Scientific qualification remains HOLD.
+- Added three deterministic Bug2Eval controls and a NumPy-only independent evidence replay. The bank, reader, structural stopping and checkpoint were unchanged.
+
 ## 0.5.0.dev0 · 2026-12-04 · Unreleased HOLD
 
 - Added two marked question templates, replace-only `/correct`, `/reload`, and request-local stage diagnostics in `--explain` and JSON.

@@ -1,8 +1,6 @@
 # ENDOGEN
 
-**v0.5.0 development snapshot · Release HOLD · Scientific qualification HOLD**
-
-The [published v0.4.0](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/v0.4.0) remains the rollback point. This local candidate adds two question forms, correction and reload shortcuts, stricter write parsing and per-token diagnostics. The single supervised run timed out before the second stream could be scored. No v0.5 release was published.
+**v0.6.0 · Local research prototype · Engineering checks PASS · Scientific qualification HOLD**
 
 Teach a frozen Qwen model a small synthetic fact, reset the text context, ask for the value, then revise or forget it. ENDOGEN carries a numerical association bank between queries. Each answer token comes from Qwen's ordinary full-vocabulary head. Plain prose goes straight to the frozen model.
 
@@ -10,42 +8,48 @@ This is an engineering port of [Interior Web Transformer v3.3](https://github.co
 
 [Run locally](#run-locally) · [Evidence ledger](docs/EVIDENCE.md) · [Architecture](docs/ARCHITECTURE.md) · [Mathematics](docs/MATHEMATICS.md) · [Provenance](docs/PROVENANCE.md) · [Reproduction](docs/REPRODUCE.md)
 
-## Ask explicitly or keep ordinary completion
+## Choose what the model can use
 
-Four explicit question templates reach the same numerical read path. Try `/ask What color is oak?` or `/ask What is oak's color?`. Use `/correct` to revise an existing binding and `/reload` to reopen its stream. A plain question without `/ask` follows untouched Qwen. Only the documented commands can teach, revise or forget a fact. These are fixed templates.
+- `/teach piano color mint mint` adds one authorized synthetic fact. Use `/correct` to replace it.
+- `/ask What color is piano?` reads the selected stream. A miss returns an explicit abstention.
+- `/chat Name a fruit.` applies the checkpoint's single-user chat template. No memory is read. No previous turn is included.
+- Unmarked prose uses the original ordinary completion path. It never teaches the bank.
 
-| Completed observations | Result |
+The new supervisor checks AC and available memory, records progress independently of inference and refuses reused output directories. The v0.5 attempt remains [incomplete](docs/RECOVERY06.md). None of its scored inputs were repeated.
+
+### What the single smoke established
+
+| Check | Observed across two fresh streams |
 |---|---:|
-| Exact answers in one stream, v0.5 and matched v0.4 | 4/4 each |
-| Correct stops, correction and retained second binding | 4/4 · 1/1 · 1/1 |
-| Explicit abstentions | 4/4 |
-| Automatic memory activations on scored prose | 0/2 |
-| Completed two-step chat controls | 0/2 planned |
+| Unrestricted exact recall and correct stops | 4/4 each |
+| Corrections and deletions | 2/2 each |
+| Cross-stream and post-deletion abstentions | 4/4 |
+| Chat vs untouched Qwen with the same template | 2/2 matched |
+| Unmarked prose vs untouched Qwen | 2/2 matched |
 
-Two fresh streams were initialized. Only one contributed recall and prose scores. Its four reads share the same bank. The chat request returned a decoder timeout, and the second chat was never reached. No conversational quality or transfer claim follows from these observations.
+The chat prompts produced `Apple` and `Spring`, each followed by the end marker. These short controls test template and output parity. Each stream held one binding with two successive values. The four reads represent two independent contexts.
 
-**Forced exposure still disrupts ordinary text.** On two prompts, mean excess loss was +4.078 nats with first-position donors and +0.959 with second-position donors. Both exceed 0.25 nats on the observed stream. Automatic excess loss and KL were zero. The independent-context interval is unavailable. See the [evidence ledger](docs/EVIDENCE.md) and [frozen protocol](docs/PROTOCOL05.md).
+**Forced exposure remains the measured blocker.** Unrelated prose showed zero excess loss and KL during automatic fallback. Directly adding first-position memory displacements increased mean loss by 8.106 nats. The initial and revised second-position results were +0.202 and +2.875 nats. Every upper endpoint exceeded the 0.25-nat ceiling. [Evidence and limitations](docs/EVIDENCE.md) · [Frozen protocol](docs/PROTOCOL06.md)
 
 ## Check the evidence offline
 
-Use Python 3.11+ with NumPy from the repository root. The first command reproduces the historical v0.3 HOLD. The second applies the prospective policy to archived outputs. The last verifies the fresh results and Git history.
+From a full Git clone with Python 3.11+ and NumPy, run the independent recount without loading the model.
 
 ```sh
-python -B tools/review03.py
-python -B tools/precision04.py --archive
-python -B tools/hold05.py --history
+python -B tools/replay06.py --history
 ```
 
-All 40 archived and eight available fresh comparisons passed the prospective precision checks. The full-panel verifier rejects the incomplete archive as required. The two integration orders are compared to an independent direct calculation at the original absolute tolerance. This validates the measurements, including the negative results. [Reproduction guide](docs/REPRODUCE.md) · [Bug2Eval controls](docs/BUG2EVAL05.md) · [Raw results](evidence/v0.5.0/trace.jsonl)
+[Reproduction guide](docs/REPRODUCE.md) · [Bug2Eval controls](docs/BUG2EVAL06.md) · [Raw results](evidence/v0.6.0/trace.jsonl) · [Resource log](evidence/v0.6.0/resource.json)
 
 ## Run locally
 
-The tested setup used Windows x64, Python 3.12.10, PyTorch 2.15.0+cpu, NumPy 2.5.4 and tokenizers 0.23.3. Use a trusted local environment with the [exact Qwen3.6-35B-A3B Q4_K_M file and GGML base library](docs/PROVENANCE.md#source-sha-256). Both hashes are checked before loading. Other files and builds are unsupported. Neither weights nor native binaries are distributed. Expect a large CPU working set and several seconds per generated token. The interrupted v0.5 smoke lasted 592.89 seconds and recorded 10.985 GiB sampled peak worker-tree RSS. This measurement does not establish a minimum RAM requirement.
+The tested setup used Windows x64, Python 3.12.10, PyTorch 2.15.0+cpu, NumPy 2.5.4 and tokenizers 0.23.3. Use a trusted local environment with the [exact Qwen3.6-35B-A3B Q4_K_M file and GGML base library](docs/PROVENANCE.md#source-sha-256). Both hashes are checked before loading. Other files and builds are unsupported. Neither weights nor native binaries are distributed. Expect a large CPU working set and several seconds per generated token. The v0.6 smoke lasted 220.49 seconds and recorded 11.094 GiB sampled peak worker-tree RSS. This measurement does not establish a minimum RAM requirement.
 
 Run from a checkout with dependencies already available, or install from an offline wheel directory. For PowerShell, set the three paths to your local files and a private state directory outside the repository.
 
 ```powershell
-# Start in the local research/utility-v0-5 checkout. There is no v0.5 tag.
+git clone --branch v0.6.0 https://github.com/jacksonjp0311-gif/ENDOGEN.git
+cd ENDOGEN
 # Optional installation in an existing offline Python environment
 python -m pip install --no-index --find-links $WheelDirectory --no-build-isolation .
 python -m endogen --model $QwenGGUF --ggml-lib $GgmlLibrary --state-dir $PrivateState --stream demo --explain
@@ -68,6 +72,7 @@ Running from source with `python -m endogen` needs no package installation if th
 /rollback
 /forget oak color
 /ask Which color does oak have?
+/chat Name a fruit.
 /complete The musician tuned the
 /quit
 ```
@@ -84,12 +89,13 @@ The expected value is `tan tan` before revision and `purple;` afterward. Once fo
 | `/forget KEY RELATION` | Remove the binding and discard the undo snapshot. |
 | `/rollback` | Restore one previous numerical snapshot and consume undo. |
 | `/reset` or `/reload`, `/status` | Reopen the stream or inspect byte and conditioning diagnostics. |
+| `/chat TEXT` | One user turn with the pinned chat template. No stored history or memory access. |
 | Plain text or `/complete TEXT` | Ordinary greedy Qwen continuation with no memory read. |
 | `/help`, `/quit` | Show syntax or exit. |
 
-Use one printable ASCII line per request. A tab or hidden separator is rejected before parsing. An ambiguous marked request, unsupported syntax and a missing binding have distinct messages. Plain correction statements never change the bank. With `--explain`, each emitted token shows the numerical read's top token and Qwen's native choice. The diagnostic runs after the choice. Only an independent target can establish correctness.
+Use one printable ASCII line per request. Chat allows 1–52 ordinary message tokens, up to 512 characters, without angle brackets or the reserved padding prefix. Its 1–16 token generation limit is set by `--tokens`. Longer answers may be truncated. A tab or hidden separator is rejected before parsing. An ambiguous marked request, unsupported syntax and a missing binding have distinct messages. Plain correction statements never change the bank. With `--explain`, each emitted token shows the numerical read's top token and Qwen's native choice. The diagnostic runs after the choice. Only an independent target can establish correctness.
 
-Names must each be one alphabetic token with a leading space. Values must fit 1–4 tokens including punctuation. Reserved marker tokens such as a standalone `?`, `.`, `,` or `:` are rejected. The smoke covers `!`, `;` and the single token `...`. The stream holds 61 token slots. Use `--tokens 1` through `--tokens 16` for prose and `--json` for line-delimited responses. Malformed commands fail explicitly. This interface does not infer when to remember prose.
+Names must each be one alphabetic token with a leading space. Values must fit 1–4 tokens including punctuation. Reserved marker tokens such as a standalone `?`, `.`, `,` or `:` are rejected. The v0.6 smoke covers `!` and the single token `...`. The example above uses the archived v0.5 fixtures. The stream holds 61 token slots. Use `--tokens 1` through `--tokens 16` for prose and `--json` for line-delimited responses. Malformed commands fail explicitly. This interface does not infer when to remember prose.
 
 **Persistence costs.** The serialized active bank uses 515,684 bytes. A current-only disk file takes 515,765 bytes and undo raises it to 1,031,449 bytes. The file is neither encrypted nor a secure erasure mechanism. Keep it private.
 

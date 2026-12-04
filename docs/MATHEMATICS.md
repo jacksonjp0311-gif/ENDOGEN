@@ -1,6 +1,14 @@
-# ENDOGEN v0.5.0 · Mathematical continuity
+# ENDOGEN v0.6.0 · Mathematical continuity
 
 The equations below describe the pinned implementation. [Lineage](LINEAGE.md) links each research stage to the original sources. [Provenance](PROVENANCE.md) maps code files to those sources. Results from IWT and this local smoke have different scopes.
+
+## v0.6 matched prefixes and preservation
+
+For each chat comparison the deployed branch and the control start from the same fixed tokenization. Each advances using its own greedy winner. Compare each pair of full-vocabulary distributions, maximum absolute logit difference, and both token sequences. Empty comparisons are invalid. A real end marker can end a sequence early. There is no designated chat target, so the chat metric is KL only. Agreement on two steps does not measure helpfulness.
+
+For unmarked prose there is a designated next token y. With δ equal to the change in logits, the excess loss is KL(p‖q) + Eₚ[δ] − δᵧ. The independent replay scores the automatic path and the same recipient plus each recorded memory displacement. It checks the source and applied displacement norms, scores all saved logits, and rechecks the exact path identity with both quadrature orders. The metric is in nats. A small or zero automatic effect cannot establish the fixed-donor preservation guarantee.
+
+The v0.6 [protocol](PROTOCOL06.md) separates first-position, second-position and revised second-position forced strata. For a stratum with one value per stream, the equally weighted two-stream bootstrap has four ordered draws. The descriptive 95% endpoints are the two observed extrema. These are fragile summaries and cannot support a generalization claim. No older attempt contributes additional independent streams.
 
 ## v0.5 checks on state and expression
 

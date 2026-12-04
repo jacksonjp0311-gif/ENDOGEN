@@ -1,20 +1,18 @@
-# Reproduction and review · v0.5.0 development HOLD
+# Reproduction and review · v0.6.0
 
-## 1. Verify all evidence without loading Qwen
+## 1. Recount the archived study offline
 
-Run from a full Git checkout with Python 3.11+ and NumPy. These commands read only repository files and Git objects.
+Start with a full Git checkout, Python 3.11+ and NumPy. No Qwen, GGML, chat renderer, network, model state or training code is needed for replay.
 
 ```sh
+python -B tools/replay06.py --history
 python -B tools/review03.py
 python -B tools/precision04.py --archive
-python -B tools/hold05.py --history
 ```
 
-The first command requires the historical 32-node rejection and explains it. The second checks all 40 archived distribution comparisons under the prospective 64/128 policy. The third independently checks the [new trace](../evidence/v0.5.0/trace.jsonl), [numerical receipt](../evidence/v0.5.0/partial.json), [file hashes](../evidence/v0.5.0/sha256.json), the four earlier manifests against their own commits, and the protocol and worker pins. Omit `--history` for a source archive. Run old manifest-specific programs in their own pinned checkout. To reproduce the original v0.3 rejection directly run `python -B tools/lab03.py` and expect a nonzero status and `KL integral discrepancy`. This is intentional.
+The [v0.6 audit](../tools/replay06.py) checks the [raw trace](../evidence/v0.6.0/trace.jsonl), [resource checkpoints](../evidence/v0.6.0/resource.json), [summary](../evidence/v0.6.0/summary.json) and [file manifest](../evidence/v0.6.0/sha256.json). The history flag additionally checks the source freeze and earlier manifests against Git objects. Omit it for a plain archive. To reproduce the interrupted v0.5 rejection independently, run `python -B tools/hold05.py --history` in a separate checkout of 744fede. Run historical programs against their own source pins. The v0.3 rejection is preserved.
 
-Compressed vectors are contiguous little-endian fp32 synthetic values with 248,320 entries for logits or 2,048 for residuals and displacements. Each filename stem is the SHA-256 of the decompressed bytes. The release manifest hashes compressed files, including historical archives, and excludes itself. The trace names each vector by digest. The offline replay can verify distributions, declared operations and differences in captured images. It cannot regenerate unsaved backbone activations or measure past RSS. The native head test uses the six original recipient and donor pairs separately from the two new streams. No runtime query reads this archive.
-
-The [interruption verifier](../tools/hold05.py) explicitly requires the recorded decoder error and missing observations. It fails if the [full verifier](../tools/replay05.py) accepts this run. Running `python -B tools/replay05.py --history` directly must exit nonzero with `Incomplete worker or invalid resource measurements`. Successful archive replay only verifies the HOLD. Eight fresh distribution comparisons are available, and CPU time was never finalized.
+Compressed evidence contains synthetic fp32 logits (248,320 entries) or 2,048-element recipient residuals and displacement vectors. Filenames hash the decompressed little-endian bytes. The manifest hashes the stored files and excludes itself. Offline recount checks arithmetic and recorded transitions. It does not regenerate missing activations or independently resample time, memory or power.
 
 ## 2. Run the software tests
 
@@ -27,9 +25,9 @@ $env:MKL_NUM_THREADS = "2"
 python -B -m unittest discover -s tests -v
 ```
 
-If psutil and PyTorch live in separate interpreters, run the command above with PyTorch and run `python -B -m unittest discover -s tests -p test_supervisor.py -v` separately with psutil. A skipped monitor fixture alone is insufficient. Tests use synthetic tensors and temporary files. The numerical checks compare the deployed dual to an independent primal recomputation and verify an explicit counterexample for signed stopping.
+If psutil and PyTorch live in separate interpreters, run the command above with PyTorch and run `python -B -m unittest discover -s tests -p test_supervisor.py -v` separately with psutil. Also run `python -B -m unittest discover -s tests -p test_monitor06.py` with psutil. Every skipped fixture must be covered in one environment. Tests use synthetic tensors and temporary files. The numerical checks compare the deployed dual to an independent primal recomputation and verify an explicit counterexample for signed stopping.
 
-The optional [original Bug2Eval guide](BUG2EVAL.md) and [two new preservation controls](BUG2EVAL03.md) give the pinned source and offline commands for all seven before/after pairs. The [two question controls](BUG2EVAL04.md) bring the total to nine. The [five v0.5 pairs](BUG2EVAL05.md) bring it to 14, including two reduced historical failures and three controlled mutations. Regular tests validate the contracts without executing Bug2Eval. The additional [timeout scoring control](TIMEOUT05.md) was added after the run and brings the review total to 15. Use the pinned checkout for all pairs.
+The optional [original Bug2Eval guide](BUG2EVAL.md) and [two new preservation controls](BUG2EVAL03.md) give the pinned source and offline commands for all seven before/after pairs. The [two question controls](BUG2EVAL04.md) bring the total to nine. The [five v0.5 pairs](BUG2EVAL05.md) bring it to 14, including two reduced historical failures and three controlled mutations. Regular tests validate the contracts without executing Bug2Eval. The additional [timeout scoring control](TIMEOUT05.md) was added after the run and brings the review total to 15. Three [v0.6 recovery and chat mutations](BUG2EVAL06.md) bring the total to 18. Use the pinned checkout for all pairs.
 
 ```sh
 python -B tools/bug2eval_cases.py ../bug2eval
@@ -37,6 +35,7 @@ python -B tools/bug2eval03.py ../bug2eval
 python -B tools/bug2eval04.py ../bug2eval
 python -B tools/bug2eval05.py ../bug2eval
 python -B tools/timeout05.py ../bug2eval
+python -B tools/bug2eval06.py ../bug2eval
 ```
 
 ## 3. Reconstruct historical references
@@ -53,19 +52,22 @@ python -B tools/source_parity.py ../iwt-archive
 
 The first two scripts need only the standard library. The third uses CPU PyTorch and NumPy. [Information audit](INFORMATION.md) describes the rare first-write labels and context pairing. [Lineage](LINEAGE.md) traces the later bank, geometry and stopping decisions.
 
-## 4. Optional native reproduction
+## 4. Optional template verification and campaign boundaries
 
-The single allowance was consumed. The archive is incomplete and must never be resumed in place. Only after separate human authorization for a new cycle on an idle host, use the [protocol](PROTOCOL05.md), the pinned [worker](../tools/smoke05.py) and a new directory outside this checkout. Set the paths in the following example to trusted local assets. The seed-201 B_gate file is required only by the comparison harness. Its hash is checked before loading. The application needs only Qwen and the runtime library.
+With the pinned trusted GGUF, the worker dependencies and Jinja2 (tested with 3.1.6), compare nine independent metadata renderings without loading weights.
 
 ```powershell
-git clone --branch v0.4.0 https://github.com/jacksonjp0311-gif/ENDOGEN.git ../reference04
-if ((git -C ../reference04 rev-parse HEAD) -ne '9a6a45fc8b20558a39ad5ddeec5a33cca31eafbf') { throw "Wrong reference" }
-python -B tools/smoke05.py --reference ../reference04 --python $WorkerPython --model $QwenGGUF --ggml-lib $GgmlLibrary --gate $HistoricalBGate201 --out $NewOutput
-if ($LASTEXITCODE) { throw "Inspect partial receipts and stop" }
-python -B tools/replay05.py --source $NewOutput --history --json
+python -B tests/test_chat06.py --gguf $QwenGGUF
 ```
 
-The supervisor allows 600 wall seconds and 48 GiB sampled worker-tree RSS, with a 590-second cooperative deadline. The worker imports local v0.4 code only after checking the package against the pinned manifest. The independent recount uses NumPy and no model. A separate replay of these saved measurements requires no additional native run. The [pre-load debit](PRELOAD04.md) belongs to v0.4 only. Verifying the original frozen software requires the full Git repository.
+Only the [original worker](../tools/smoke06.py) at the frozen commit was used for scoring. Its invocation is recorded below for provenance. The authorized allowance was consumed. Do not rerun these scored inputs. The release checkout rejects them and refuses existing output directories. If a future independent reproduction is authorized, freeze a fresh panel, new scoring targets and resource limits first. A partial run cannot be resumed from cumulative statistics.
+
+```powershell
+# Historical command at 21a891a only
+python -B tools/smoke06.py --python $WorkerPython --model $QwenGGUF --ggml-lib $GgmlLibrary --out $NewOutput
+```
+
+The supervisor needs psutil and the worker needs local CPU PyTorch, NumPy and tokenizers. It never fetches a checkpoint. No B_gate file is required. The [recovery record](RECOVERY06.md) and [registered criteria](PROTOCOL06.md) specify the budget and controls.
 
 ## Rollback and limits
 

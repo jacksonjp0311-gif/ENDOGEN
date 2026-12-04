@@ -5,6 +5,8 @@ ENDOGEN is a local, single-owner Python console for **synthetic records**. There
 ```text
 Console → whole-line validation → explicit command parser
              │
+             ├─ /chat → validated single-user template → independent Qwen completion
+             │
              ├─ ordinary text → fresh Qwen forward → ordinary vocabulary head
              │
              ├─ teach / replace / forget
@@ -27,6 +29,14 @@ Console → whole-line validation → explicit command parser
 ```
 
 The sole change in v0.2.0 inference is the choice between two existing bounded displacement sizes on a hit. The [reader](../endogen/reader.py) checks full-vocabulary competition on the raw axis before accepting the shared size. The historical policy remains available as `RawReader` in the comparison harness. Neither B_gate nor Bug2Eval runs in the application.
+
+## Single-turn chat and execution boundaries in v0.6
+
+The [chat adapter](../endogen/chat.py) implements one rendering of the pinned GGUF template. It verifies the template digest, tokenizer family, BOS policy, end tokens and special spellings. The only message is the current user line. The assistant generation prompt includes the template's empty thinking block. No historical messages, tools, system role or bank reads enter the prompt. The fixed template tokens surround 1–52 ordinary BPE tokens. A message must be printable ASCII, up to 512 characters, without angle brackets or the reserved padding prefix. An unsupported template or malformed request fails closed. A command-looking phrase inside a chat message is inert text.
+
+The existing ordinary completion path greedily chooses each unrestricted token and stops on the configured limit, EOS or padding. The display removes a final end marker. JSON retains the token sequence. Session creation still initializes or validates the selected stream. A chat operation never fetches a binding. The CLI's ordinary unmarked prose behavior stays unchanged.
+
+The [test supervisor](../tools/monitor06.py) is separate from the application. It tracks the worker tree and writes an atomic rolling resource checkpoint. The [worker](../tools/smoke06.py) flushes and syncs each trace record. These are offline synthetic evaluation artifacts. They are never read by the application. A rolling receipt can establish partial progress but cannot reconstruct transient state after a crash. An existing output directory and a recorded case both prevent accidental reuse. A failed attempt needs human review.
 
 ## Console boundary in v0.5
 

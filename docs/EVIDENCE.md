@@ -1,4 +1,46 @@
-# Engineering evidence ledger · v0.5.0 development snapshot
+# Engineering evidence ledger · v0.6.0
+
+**Engineering checks PASS · Scientific qualification HOLD · Human review required**
+
+[Recovery record](RECOVERY06.md) · [Protocol](PROTOCOL06.md) · [Raw events](../evidence/v0.6.0/trace.jsonl) · [Independent scores](../evidence/v0.6.0/summary.json) · [Resources](../evidence/v0.6.0/resource.json) · [Rolling receipt](../evidence/v0.6.0/resource.partial.json) · [Reproduction](REPRODUCE.md)
+
+### Continuity and execution
+
+No prior v0.6 execution was found. The earlier v0.5 partial trace and vectors matched the original local output files byte for byte. Battery-related sleep overlapped that study. The available timestamps do not establish the cause of the entire comparator delay. The v0.5 HOLD remains intact. Neither its valid scores nor its unfinished cases were used as new observations.
+
+One new eight-thread CPU worker finished normally in **220.487 seconds** under a 600-second ceiling. The worker recorded 1,493.672 CPU seconds. The supervisor sampled 1,494.813 CPU seconds across the worker tree. These are accumulated processor times. The two clocks differed by at most 0.012 s. Across 998 samples and 103 retained checkpoints, AC stayed connected and the maximum polling gap was 0.240 s. No anomaly fired. Peak sampled process-tree RSS was 11,912,269,824 bytes (11.094 GiB). Available memory started at 62,954,790,912 bytes and never sampled below 50,921,660,416 bytes. Median positive read time was 12.245 s. This smaller study cannot establish a speedup over v0.5.
+
+### Functional evidence
+
+| Independent stream | First native answer | Answer after correction | Single-turn chat | Post-deletion and isolation checks |
+|---|---|---|---|---|
+| piano | mint mint | amber! | Apple + end | Both abstained |
+| bridge | silver silver | peach... | Spring + end | Both abstained |
+
+All four native sequences matched their two-token targets and stopped correctly. Both numerical and native winners matched at all eight positions. Both keys were populated before cross-stream checks. After deletion and reload, both streams were empty. Bank hashes remained unchanged on reads, fallback and rejected lookups. One current numerical image used 515,684 bytes. Disk usage was 515,765 bytes current-only or 1,031,449 with one undo image. Structural stopping, state format, reader and weights stayed fixed.
+
+The two-history reset probe reported zero maximum difference over all 248,320 logits and zero measured attention and recurrent-frame errors. A new session reopened the same stream before each positive query and after deletion. This verifies cold text context inside a process. It does not test recovery of live model execution after abrupt power loss.
+
+Both chat answers matched the independently constructed template control for two steps, including the end token. Two unmarked prompts produced `cake` and `flag` in both paths. The designated ordinary targets for scoring were `bread` and `sail`. Absolute logit differences and KL were zero at all six observed ordinary or chat steps. No quality rating is inferred from agreement.
+
+### Unrelated-language loss
+
+| Arm | Base NLL | Changed NLL | Excess | KL | Target term | Descriptive 95% excess endpoints |
+|---|---:|---:|---:|---:|---:|---:|
+| Automatic | 2.423328 | 2.423328 | 0 | 0 | 0 | 0 to 0 |
+| First | 2.423328 | 10.529483 | +8.106155 | 8.191634 | −0.085479 | 5.999988 to 10.212322 |
+| Second | 2.423328 | 2.625332 | +0.202004 | 0.246681 | −0.044677 | 0.067835 to 0.336174 |
+| Revised second | 2.423328 | 5.298226 | +2.874898 | 2.502609 | +0.372289 | 1.038718 to 4.711078 |
+
+All values are nats. Each row has one paired measurement per independent stream. A direct transplant used the actual displacement for the named ordinal with no recipient-specific scaling. Five of six forced probes changed the winning token. The second-position mean alone is below 0.25. Its upper endpoint is 0.336174, so it also fails. The original fixed-donor result stays a separate failed qualification gate. No archived scored case was repeated. Automatic routing cannot demonstrate forced preservation.
+
+The eight available distribution pairs passed the locked precision policy. Maximum absolute error was 3.45 × 10⁻¹⁵ for the signed loss identity, 2.67 × 10⁻¹⁴ for the independent KL calculation and 8.00 × 10⁻¹⁴ between integration orders. The [math note](MATHEMATICS.md) explains the two-stream endpoints. They provide no reliable population coverage.
+
+### Review decision
+
+The new supervisor completed its bounded task. The [three new Bug2Eval pairs](BUG2EVAL06.md) test injected faults in completeness, duplicate accounting and chat framing. Nine independent header renderings matched the deployed formatter. No production use, broader generalization, robust power-failure recovery or transferable memory is established. The main measured scientific blocker is large distribution distortion under direct memory exposure, particularly at the first token. No read-strength tuning or further campaign is authorized by this result.
+
+## Archived v0.5.0 development snapshot
 
 **Release HOLD · Scientific qualification HOLD · Human review required**
 
