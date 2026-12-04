@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 1167,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "9bd0fea5b4e564fe19a028ef244dbcc17b40df1828f2d945c15673177c64c3fe"
+    },
+    "before": {
+      "bytes": 1166,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "110783cae4a7e6530abdc27e8f6ba1869e37f03bffa3c6ca50c96031dc7bc9d4"
+    },
+    "prompt": {
+      "bytes": 51,
+      "path": "prompt.md",
+      "sha256": "49df12770e19116b490ffa08991e928b2251860992d1d3d2082cbc38595b84e0"
+    }
+  },
+  "case_id": "target_term",
+  "created_at": "2026-12-04T17:37:23Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/preservation.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN target_term \u00b7 injected functional control",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

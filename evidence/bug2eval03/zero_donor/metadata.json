@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 1107,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "6a799829602075a4b26527d7278c76b101cb94af900a0b93c6f8e22da77d3b07"
+    },
+    "before": {
+      "bytes": 1106,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "42dfbebfc51bb480cfca4a53719b46e88cca8f8f5c17f52f360377c6dd3f3bf1"
+    },
+    "prompt": {
+      "bytes": 50,
+      "path": "prompt.md",
+      "sha256": "85b1531633acdce034b6dcc821924833c904cfaa0bc0e9f1f715454e482ec161"
+    }
+  },
+  "case_id": "zero_donor",
+  "created_at": "2026-12-04T17:37:23Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/preservation.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN zero_donor \u00b7 injected functional control",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

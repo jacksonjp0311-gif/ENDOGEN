@@ -1,0 +1,52 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "verify.py"
+  ],
+  "bug2eval_commit": "8b794dec92a41a3c974f378517b229cbe6c816d1",
+  "cases": {
+    "target_term": {
+      "after": {
+        "archive_sha256": "9bd0fea5b4e564fe19a028ef244dbcc17b40df1828f2d945c15673177c64c3fe",
+        "module_sha256": "1b586be3cbe2b2add7a0daae96e5a79dc872eca1c503db7cd7826673039eccb7"
+      },
+      "before": {
+        "archive_sha256": "110783cae4a7e6530abdc27e8f6ba1869e37f03bffa3c6ca50c96031dc7bc9d4",
+        "module_sha256": "b7287fe9b52b560295dde5a63d4393a4827b28c592b8162b98038198181c974e"
+      },
+      "kind": "controlled mutation",
+      "module": "endogen/preservation.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "target_term regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "84d18d663129d4bec4897d18b88af929e01a48664590b6d861f936bb98969226"
+    },
+    "zero_donor": {
+      "after": {
+        "archive_sha256": "6a799829602075a4b26527d7278c76b101cb94af900a0b93c6f8e22da77d3b07",
+        "module_sha256": "1b586be3cbe2b2add7a0daae96e5a79dc872eca1c503db7cd7826673039eccb7"
+      },
+      "before": {
+        "archive_sha256": "42dfbebfc51bb480cfca4a53719b46e88cca8f8f5c17f52f360377c6dd3f3bf1",
+        "module_sha256": "d6dcc04282afecadf12580310394073f30554308a601ef6d7d765e0abfd08d2b"
+      },
+      "kind": "controlled mutation",
+      "module": "endogen/preservation.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "zero_donor regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "ffdec2457f59305b0f2d6b795519b52410e6a4c08db10449417213b7a85fcca4"
+    }
+  },
+  "license": "MIT",
+  "version": "0.1.3"
+}
