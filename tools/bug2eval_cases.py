@@ -128,6 +128,16 @@ def snapshots(name, archived=None):
         filename, original, replacement, verify = CONTROLS[name]
         module = "endogen/" + filename
         after = (ROOT/module).read_bytes()
+        if filename == "persistence.py":
+            # Replay the original v0.2 fixture even after the v0.11 rollback fix.
+            # Recover the unmutated bytes from the archive, then check a fixed digest.
+            if archived is None:
+                after = git(ROOT, "show", "2da308413fc3279f9e727a2757df69de6e3bcc83:"+module)
+            else:
+                require(archived[module].count(replacement.encode()) == 1, "Persistence fixture drift")
+                after = archived[module].replace(replacement.encode(), original.encode(), 1)
+            require(sha(after) == "762bdc04245b758c1ba5ab33507430ff49642f9baaa0b9e6c00bcd8497478350",
+                    "Historical persistence digest mismatch")
         require(after.count(original.encode()) == 1, "Mutation site drift")
         before = after.replace(original.encode(), replacement.encode(), 1)
         verifier = verify.encode()

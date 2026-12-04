@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 4827,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "8fe7793f80674c5e51b3c29125a1a626bb15c18898b556fc2418aec2a38a728f"
+    },
+    "before": {
+      "bytes": 4687,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "d0fd3b2bd6abffcbc364a38969c8f1651367395d789d670810a7c0770d002b7b"
+    },
+    "prompt": {
+      "bytes": 55,
+      "path": "prompt.md",
+      "sha256": "005915a0f657226dd0701fb5f8778c1684eda04a011bd10032599e134c45cfb3"
+    }
+  },
+  "case_id": "presumed_edit",
+  "created_at": "2026-12-04T21:25:32Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/intent11.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN presumed_edit \u00b7 historical translator failure",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

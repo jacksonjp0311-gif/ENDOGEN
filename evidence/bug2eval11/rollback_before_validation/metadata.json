@@ -1,0 +1,50 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 5207,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "fabf8599afc9c6f8d7d4474f2af17c54170f7889c14c44056bd46f518b366696"
+    },
+    "before": {
+      "bytes": 5158,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "a495dcf5bd7355b592621f388d404453ba61b49f3decfa0021b2af044c616757"
+    },
+    "prompt": {
+      "bytes": 66,
+      "path": "prompt.md",
+      "sha256": "db22d48197fa02e670cb31e8c87aa46e7e7632f51826432ae9cb8b484e7d3393"
+    }
+  },
+  "case_id": "rollback_before_validation",
+  "created_at": "2026-12-04T21:25:30Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/engine.py",
+      "endogen/persistence.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN rollback_before_validation \u00b7 historical rollback failure",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

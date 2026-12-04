@@ -4,10 +4,10 @@ import json
 from pathlib import Path
 import sys
 
-from . import cli, scope08, context09, intent10
+from . import cli, scope08, context09
 from .backbone import FrozenQwen
 from .lifecycle10 import Session, explain as describe
-from .line import validate
+from .routing11 import assess
 from .stages import STAGES, unsupported
 from .text import Text
 
@@ -29,18 +29,12 @@ def dispatch(session, line, observe=None):
 def _dispatch(session, line, observe=None):
     """Validate the whole turn before authorizing any translation or mode change."""
     try:
-        line = validate(line).strip()
-        first, _, rest = line.partition(" ")
-        if first == "/scope":
-            mode = rest.strip()
-            if mode not in ("", "on", "off"):
-                return unsupported("Use /scope, /scope on or /scope off.")
-            if mode:
-                session._conversation_scope = mode == "on"
+        request, lead, enabled = assess(line, _enabled(session))
+        if request.partition(" ")[0] == "/scope":
+            session._conversation_scope = enabled
             marks = dict.fromkeys(STAGES, "skipped")
             marks["parse"] = "scope"
             return dict(status="scope", enabled=_enabled(session), diagnostics=marks)
-        request, lead = intent10.route(line, _enabled(session))
     except scope08.Clarify as exc:
         result = unsupported(str(exc))
         result["diagnostics"]["parse"] = "ambiguous"
@@ -48,10 +42,6 @@ def _dispatch(session, line, observe=None):
     except ValueError as exc:
         return unsupported(str(exc))
 
-    # Only explicit slash commands or complete, authorized directives may mutate.
-    if (not line.startswith("/") and request.startswith(("/teach ", "/replace ", "/forget ", "/rollback"))
-            and (not _enabled(session) or first.lower() not in ("remember","update","correct","forget"))):
-        return unsupported("An explicit change instruction is required.")
     result = cli.dispatch(session, request, observe)
     if result["status"] in ("answer", "abstain"):
         result["intent"] = "contextual" if lead else "direct"
@@ -119,7 +109,7 @@ def main():
     p.add_argument("--state-dir", type=Path, required=True)
     p.add_argument("--stream", required=True)
     p.add_argument("--threads", type=int, default=8)
-    p.add_argument("--tokens", type=int, default=4, help="Prose and chat generation limit (1Ã¢â‚¬â€œ16)")
+    p.add_argument("--tokens", type=int, default=4, help="Prose and chat generation limit (1ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“16)")
     p.add_argument("--json", action="store_true", help="Emit one result object per line")
     p.add_argument("--explain", action="store_true", help="Show stage diagnostics in the human console")
     a = p.parse_args()

@@ -126,7 +126,7 @@ class DiskStore:
                 raise ConflictError("State changed. Reload this stream before saving.")
             self._commit(data, current if retain_previous else None)
 
-    def rollback(self, expected: bytes) -> bytes:
+    def rollback(self, expected: bytes, *, validate=None) -> bytes:
         """Restore the single prior payload, consuming the undo slot."""
         self._validate(expected)
         with self._locked():
@@ -135,6 +135,9 @@ class DiskStore:
                 raise ConflictError("State changed. Reload this stream before rollback.")
             if previous is None:
                 raise NoRollbackError("No rollback snapshot")
+            # The outer checksum does not validate the inner state schema.
+            if validate is not None:
+                validate(previous)
             self._commit(previous, None)
             return previous
 

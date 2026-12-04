@@ -119,7 +119,7 @@ class Session:
             return dict(status="context_reset", slots=memory.bank.n, facts=memory.bank.facts)
         previous = memory.dumps()
         if action == "rollback":
-            restored = self._decode(self.disk.rollback(previous))
+            restored = self._decode(self.disk.rollback(previous, validate=self._decode))
             return dict(status="rolled_back", facts=restored.bank.facts, slots=restored.bank.n)
         # Reject accidental overwrites and never upsert a missing replacement.
         _, _, _, present, reason = memory.read(cmd.query, 0)
