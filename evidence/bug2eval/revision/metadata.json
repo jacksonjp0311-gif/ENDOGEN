@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 3763,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "603e7649b2ddd8686744a21c1e43f38ef7e4eaa21a2457d02f4e96971cdec7b7"
+    },
+    "before": {
+      "bytes": 3766,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "657c712d9ac1fb8b9c7339110d3ecde727212f337a9955b0717e0946ceb19699"
+    },
+    "prompt": {
+      "bytes": 48,
+      "path": "prompt.md",
+      "sha256": "3dfe94cecf339db3c9c5c562e032786171c788557b8561667877fc68503e8b6f"
+    }
+  },
+  "case_id": "revision",
+  "created_at": "2026-12-04T17:13:33Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/bank.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN revision \u00b7 injected functional control",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

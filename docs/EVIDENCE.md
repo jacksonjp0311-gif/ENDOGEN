@@ -1,4 +1,55 @@
-# Engineering evidence ledger · v0.1.0
+# Engineering evidence ledger · v0.2.0
+
+**Functional decision — PASS. Scientific qualification — HOLD.** The [pre-run commit](https://github.com/jacksonjp0311-gif/ENDOGEN/commit/9eba14b9580c21e9e4e6c5c20499ea59a5c8f255) fixed the [protocol](SMOKE02.md), reader and scoring criteria. We ran one CPU Qwen suite. The [raw trace](../evidence/v0.2.0/trace.jsonl), [resource receipt](../evidence/v0.2.0/resource.json) and [recount](../evidence/v0.2.0/summary.json) include every scored trial. No retry or post-run reader adjustment.
+
+## Where the punctuation failed
+
+The pinned tokenizer round-tripped the value ` green!` to [5983, 0] and back. Both old reads produced [5983, 220], a trailing space. These are two observations of **one binding**, before and after revising robin. At the second position the membership test succeeded, the bank-only vocabulary winner was token 0 and the structural stop fired. The first token and generated prefix agreed across the comparison. The old policy used the smaller radius proposed for a different direction. At that radius, space still beat the punctuation after combining the read with the current residual.
+
+| Second token | Old gain | New gain | Old target − space | New target − space |
+|---|---:|---:|---:|---:|
+| green! before | 0.084693 | 0.121259 | −0.510555 | +1.782446 |
+| green! after | 0.084765 | 0.121900 | −0.534372 | +1.781889 |
+| orange... revision | 0.087180 | 0.129379 | −0.921495 | +1.733414 |
+
+The [new rule](MATHEMATICS.md) tests competition along the applied direction. It changed only these three gains among 23 matched token positions. The same head, input residuals, recovered directions and stop policy now produce the requested punctuation. This locates the observed defect in read strength on these inputs. The reader has no punctuation list or target-dependent decision. Stronger influence elsewhere could cause harm.
+
+## Exact sequence results
+
+| Free-running arm | Known stream | Fresh river | Fresh cloud | Total | Revised | Unchanged after revision | Right length |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| v0.2.0 | 4/4 | 4/4 | 4/4 | 12/12 | 3/3 | 3/3 | 12/12 |
+| v0.1.0 matched | 2/4 | 3/4 | 4/4 | 9/12 | 2/3 | 2/3 | 12/12 |
+| Historical B_gate | 4/4 | 4/4 | 4/4 | 12/12 | 3/3 | 3/3 | 12/12 |
+| Untouched Qwen | 0/4 | 0/4 | 0/4 | 0/12 | 0/3 | 0/3 | fixed four steps |
+
+Untouched Qwen also matched **0/12 target prefixes**. Its fixed horizon supplies no learned stop comparison. B_gate ran only as a reference. The v0.1.0 score above uses this release's fixtures. The original 6/8 result below belongs to an earlier panel.
+
+There are two fresh contexts. The paired exact differences against v0.1.0 were +25 and 0 percentage points, mean +12.5. Enumerating the four ordered two-context resamples gives a descriptive 95% percentile range of 0 to +25 points. Against B_gate both differences were zero, and against the untouched prefix comparator both were +100 points. Two clusters cannot support a precise population estimate. Repeat questions and revisions share state.
+
+All three streams passed byte-exact rollback. Absent key, wrong relation, cross-stream and deleted-key probes each abstained 3/3. Reopening preserved the tested records. Two reset histories matched all 248,320 reference logits and the recorded attention and convolution comparisons exactly. This covers a narrow fixed command grammar. The native run used up to four occupied slots. Capacity and transaction boundaries were tested separately on numerical fixtures.
+
+## Preservation is still unresolved
+
+| Six single-token prose targets | Mean NLL before | Mean NLL after | Excess | KL(base ‖ changed) | Top changes |
+|---|---:|---:|---:|---:|---:|
+| Automatic fallback | 3.035301 | 3.035301 | 0 | 0 | 0/6 |
+| v0.1.0 forced | 3.035301 | 5.381827 | +2.346527 | 2.156343 | 5/6 |
+| v0.2.0 forced | 3.035301 | 5.381827 | +2.346527 | 2.156343 | 5/6 |
+
+Units are nats. All six automatic responses stayed inactive and matched the untouched logits. Both forced arms applied real nonzero first-position donor vectors to unrelated prompts. Their hashes match pairwise because only second-position gains changed. This comparison leaves the effect of **forcing the changed second-position vectors** unmeasured. It gives no evidence of better preservation. The prior +2.281 and current +2.347 means use different prompts. Neither clears the independent historical requirement of an upper paired 95% endpoint ≤0.25 nats in every stratum. We did not reopen that historical qualification suite.
+
+## Cost and review checkpoint
+
+The single 600-second, 48-GiB run finished in 394.485 seconds with 2,709 worker CPU seconds on eight threads. Sampled peak worker-tree RSS was 12,650,356,736 bytes (11.78 GiB). The supervisor samples every 0.2 seconds. Shared pages can be counted twice and short peaks missed. Median application times were 13.312 s per query, 6.253 s per prose token, 37.7 ms per teach and 33.0 ms per replace. Comparators share equal forward prefixes. No speedup is inferred. A 61-slot bank remains 515,684 bytes, or 515,765 on disk and 1,031,449 with one undo.
+
+All 48 software checks passed across the CPU and supervisor environments. The separate synthetic IWT parity check reproduced 16 state transitions, 128 read and stop comparisons and 128 historical gain and displacement comparisons exactly. It tests the archived comparator. The new gain intentionally differs in ambiguous cases.
+
+The [five offline regression pairs](BUG2EVAL.md) comprise a reduced historical reader failure and four injected controls. Use [reproduction instructions](REPRODUCE.md) to verify the old comparator, independent ridge oracle, active-set replacement, stopping, persistence, numerical identities and the archive. Restore tag `v0.1.0` in a separate checkout for rollback. Stop for human review. The next measured risk is distribution damage under unrelated real displacement. No automatic model update, deployment or new qualification follows.
+
+---
+
+# Archived engineering evidence · v0.1.0
 
 **Research HOLD.** The console ran on the pinned local Qwen. This release establishes a runnable engineering baseline. It did not improve or qualify the historical readout. All numerical and scientific failures remain in the release.
 

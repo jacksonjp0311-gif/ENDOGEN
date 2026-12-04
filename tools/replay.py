@@ -124,6 +124,11 @@ if __name__=="__main__":
     else:
         require(rec==json.loads((ROOT/"evidence/summary.json").read_bytes()),"Recount changed")
         manifest=json.loads((ROOT/"evidence/sha256.json").read_bytes())
-        for name,sha in manifest.items():
-            require(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha,"Changed artifact "+name)
+        if (ROOT/"tools/replay02.py").is_file():
+            # The old manifest pins source and documentation to the original commit.
+            from replay02 import history
+            history()
+        else:
+            for name,sha in manifest.items():
+                require(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha,"Changed artifact "+name)
         print("Smoke and manifest verified. Historical forced preservation remains HOLD.")

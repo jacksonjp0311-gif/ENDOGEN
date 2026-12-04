@@ -1,0 +1,112 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "verify.py"
+  ],
+  "bug2eval_commit": "8b794dec92a41a3c974f378517b229cbe6c816d1",
+  "cases": {
+    "isolation": {
+      "after": {
+        "archive_sha256": "4228ed7508cf2d4ebc0a21eb90ef8d960774ebeb5b6479a3411b894cd17725dc",
+        "module_sha256": "762bdc04245b758c1ba5ab33507430ff49642f9baaa0b9e6c00bcd8497478350"
+      },
+      "before": {
+        "archive_sha256": "2d36cb2d9181fead2fe15c82e34a0d99ad8e7f05800780ef86a01e36917a4eb6",
+        "module_sha256": "e6c4d787b063b2c0f3bc7aeba6393469144d3e498f802fd02cd588eae9660c49"
+      },
+      "kind": "controlled mutation",
+      "module": "endogen/persistence.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "isolation regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "c7ff6570fd372a46a60611df77c3498c774cf4b0cfc29ef862eefcff454e9daa"
+    },
+    "punctuation": {
+      "after": {
+        "archive_sha256": "8fb6c11aa11774bbc73b619346cbe3ad1194c31ef9906d2050ac8e99e68cb6fa",
+        "module_sha256": "10a775a58c33e3465f78a16a8fe8081168a381cb1c53b67016405d57a05e5d6c"
+      },
+      "before": {
+        "archive_sha256": "c638b7001442cb9b2ebbad0b00c8aa79df6e3ba67248ca6d8a0897032f3e0208",
+        "module_sha256": "e1a07984d71b7921988c523390b6752883db29a773b9609b7dfad275b985bb03"
+      },
+      "kind": "mechanism fixture",
+      "module": "endogen/reader.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "punctuation regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "e0eeb23da59a3ca09a0bf3026a3b78b526d8b7272fb9a60720d5b27a6b51f728"
+    },
+    "revision": {
+      "after": {
+        "archive_sha256": "603e7649b2ddd8686744a21c1e43f38ef7e4eaa21a2457d02f4e96971cdec7b7",
+        "module_sha256": "1f05d98710cba4d096eea55550e1c518b8556964f87b10c51a4b47c5d7f3dbe1"
+      },
+      "before": {
+        "archive_sha256": "657c712d9ac1fb8b9c7339110d3ecde727212f337a9955b0717e0946ceb19699",
+        "module_sha256": "37a7f679c1b372cf3d6376eab9e71dbffdbaa3c1285f5b914726c7bc5675b79b"
+      },
+      "kind": "controlled mutation",
+      "module": "endogen/bank.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "revision regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "698475ba61114725aaf1e4b79d843bc54ad836b49e4fbf030e17c847f1be7539"
+    },
+    "serialization": {
+      "after": {
+        "archive_sha256": "7eeeb938dc421e5fe2700161d01c9ee9e8a1fc605b870ef468b79015814267da",
+        "module_sha256": "762bdc04245b758c1ba5ab33507430ff49642f9baaa0b9e6c00bcd8497478350"
+      },
+      "before": {
+        "archive_sha256": "6bd2219d7392c480b6a69b99e4a3b5f7445f9ba3de2b88f4162662147a8a66e4",
+        "module_sha256": "dc5661d647c711fb8305b693b91c5389a1dd9222cc32e25cfc3f0d87a8fcd173"
+      },
+      "kind": "controlled mutation",
+      "module": "endogen/persistence.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "serialization regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "d5b6dc89af308a8371aaeece1905e7018b1859c2372a41037a982be05ededfd4"
+    },
+    "termination": {
+      "after": {
+        "archive_sha256": "50ea310f814ac45c5c34f3f082dc4068da4f663ddf082d0c75d26954c6120d17",
+        "module_sha256": "10a775a58c33e3465f78a16a8fe8081168a381cb1c53b67016405d57a05e5d6c"
+      },
+      "before": {
+        "archive_sha256": "04860a9adc790775963e9827128fac2f243bc22c9efe98b0cfec19d7172c1a1c",
+        "module_sha256": "cb3f33dd852a5db0eeaa863113db68a157ff6261ed95227976c0274831076349"
+      },
+      "kind": "controlled mutation",
+      "module": "endogen/reader.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "termination regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "3553729ebf0d3fe0cc03cb98e811d6183cd34a611e0de81719bbae45ce2c53cf"
+    }
+  },
+  "license": "MIT",
+  "version": "0.1.3"
+}

@@ -1,0 +1,185 @@
+{
+  "abstentions": 12,
+  "arms": {
+    "B_gate": {
+      "by_case": {
+        "initial": 3,
+        "latest": 3,
+        "other": 3,
+        "retained": 3
+      },
+      "by_group": [
+        4,
+        4,
+        4
+      ],
+      "exact": 12,
+      "length": 12,
+      "prefix": 12,
+      "repaired_minus_arm": {
+        "fresh_means": [
+          0,
+          0
+        ],
+        "mean": 0,
+        "percentile95": [
+          0,
+          0
+        ]
+      }
+    },
+    "raw": {
+      "by_case": {
+        "initial": 3,
+        "latest": 2,
+        "other": 2,
+        "retained": 2
+      },
+      "by_group": [
+        2,
+        3,
+        4
+      ],
+      "exact": 9,
+      "length": 12,
+      "prefix": 9,
+      "repaired_minus_arm": {
+        "fresh_means": [
+          0.25,
+          0
+        ],
+        "mean": 0.125,
+        "percentile95": [
+          0,
+          0.25
+        ]
+      }
+    },
+    "repaired": {
+      "by_case": {
+        "initial": 3,
+        "latest": 3,
+        "other": 3,
+        "retained": 3
+      },
+      "by_group": [
+        4,
+        4,
+        4
+      ],
+      "exact": 12,
+      "length": 12,
+      "prefix": 12,
+      "repaired_minus_arm": {
+        "fresh_means": [
+          0,
+          0
+        ],
+        "mean": 0,
+        "percentile95": [
+          0,
+          0
+        ]
+      }
+    },
+    "untouched": {
+      "by_case": {
+        "initial": 0,
+        "latest": 0,
+        "other": 0,
+        "retained": 0
+      },
+      "by_group": [
+        0,
+        0,
+        0
+      ],
+      "exact": 0,
+      "length": 0,
+      "prefix": 0,
+      "repaired_minus_arm": {
+        "fresh_means": [
+          1,
+          1
+        ],
+        "mean": 1,
+        "percentile95": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "checks": {
+    "abstentions": true,
+    "fallback": true,
+    "historical_fixed": true,
+    "lengths": true,
+    "no_losses": true,
+    "reproduced": true,
+    "revisions": true
+  },
+  "cpu_seconds": 2709.0,
+  "gain_changes": [
+    [
+      0,
+      "other",
+      1
+    ],
+    [
+      0,
+      "retained",
+      1
+    ],
+    [
+      1,
+      "latest",
+      1
+    ]
+  ],
+  "median_seconds": {
+    "prose_token": 6.253486100002192,
+    "query": 13.311681849998422,
+    "replace": 0.03295120000257157,
+    "teach": 0.037719399988418445
+  },
+  "misses": [],
+  "paired_forced": {
+    "fresh_means": [
+      0.0,
+      0.0
+    ],
+    "mean": 0.0,
+    "percentile95": [
+      0.0,
+      0.0
+    ]
+  },
+  "peak_tree_rss_bytes": 12650356736,
+  "prose": {
+    "automatic": {
+      "after_nll": 3.0353005666914936,
+      "before_nll": 3.0353005666914936,
+      "changed_top": 0,
+      "excess": 0.0,
+      "kl_pq": 0.0
+    },
+    "forced": {
+      "after_nll": 5.381827124182867,
+      "before_nll": 3.0353005666914936,
+      "changed_top": 0.8333333333333334,
+      "excess": 2.346526557491374,
+      "kl_pq": 2.1563429486916155
+    },
+    "raw_forced": {
+      "after_nll": 5.381827124182867,
+      "before_nll": 3.0353005666914936,
+      "changed_top": 0.8333333333333334,
+      "excess": 2.346526557491374,
+      "kl_pq": 2.1563429486916155
+    }
+  },
+  "scientific_decision": "HOLD",
+  "smoke_pass": true,
+  "wall_seconds": 394.48499999998603
+}

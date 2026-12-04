@@ -1,0 +1,1 @@
+ENDOGEN punctuation · reader mechanism

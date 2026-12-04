@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 2564,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "8fb6c11aa11774bbc73b619346cbe3ad1194c31ef9906d2050ac8e99e68cb6fa"
+    },
+    "before": {
+      "bytes": 2359,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "c638b7001442cb9b2ebbad0b00c8aa79df6e3ba67248ca6d8a0897032f3e0208"
+    },
+    "prompt": {
+      "bytes": 40,
+      "path": "prompt.md",
+      "sha256": "92e7c07646ed2a78fb398f3247673cce4ec1234d2a707db81a8fecf32c225ca3"
+    }
+  },
+  "case_id": "punctuation",
+  "created_at": "2026-12-04T17:13:51Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/reader.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN punctuation \u00b7 reader mechanism",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 2587,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "4228ed7508cf2d4ebc0a21eb90ef8d960774ebeb5b6479a3411b894cd17725dc"
+    },
+    "before": {
+      "bytes": 2593,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "2d36cb2d9181fead2fe15c82e34a0d99ad8e7f05800780ef86a01e36917a4eb6"
+    },
+    "prompt": {
+      "bytes": 49,
+      "path": "prompt.md",
+      "sha256": "33b0000393ecbc0f1b49f80fa7e1b4a6ea1476817ac2de4cf30aa97d28471630"
+    }
+  },
+  "case_id": "isolation",
+  "created_at": "2026-12-04T17:13:33Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/persistence.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN isolation \u00b7 injected functional control",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

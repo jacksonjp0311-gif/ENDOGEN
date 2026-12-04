@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 2111,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "50ea310f814ac45c5c34f3f082dc4068da4f663ddf082d0c75d26954c6120d17"
+    },
+    "before": {
+      "bytes": 2099,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "04860a9adc790775963e9827128fac2f243bc22c9efe98b0cfec19d7172c1a1c"
+    },
+    "prompt": {
+      "bytes": 51,
+      "path": "prompt.md",
+      "sha256": "10cba362660c11638aec6da11331fb4c65ed995df23e36f6595049779bd033d5"
+    }
+  },
+  "case_id": "termination",
+  "created_at": "2026-12-04T17:13:43Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/reader.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN termination \u00b7 injected functional control",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

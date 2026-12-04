@@ -1,5 +1,11 @@
 # Component provenance
 
+## v0.2.0 change record
+
+[ENDOGEN v0.1.0](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/dc584baadf7867c7fe23969d795214a2300a5b13) is the immediate parent and rollback point. The [protocol commit](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/9eba14b9580c21e9e4e6c5c20499ea59a5c8f255) freezes the new read-strength decision, console wiring, reduced fixture and matched Qwen harness. The historical comparator keeps the original minimum. The numerical state, persistence format, access rules, stop signal, loader and model assets carry over. The new [recount](../tools/replay02.py) checks both the historical Git objects and the frozen candidate. The optional [Bug2Eval integration](BUG2EVAL.md) documents its upstream pin, API, MIT terms and provenance of each snapshot. No regression tool code enters the reader.
+
+## v0.1.0 import inventory
+
 ENDOGEN v0.1.0 descends from the [IWT v3.3 review snapshot](https://github.com/jacksonjp0311-gif/interior-web-transformer/tree/76a3f7ada1cb43a47e0bb6ac83530835dbece526). The import used a clean checkout at that exact commit. The original MIT copyright and [license](../LICENSE) are retained. No IWT history, branch or weights were moved. The first ENDOGEN commit `8a56f7b4350e682231158726379d20038d7c9fa1` is the rollback point for the implementation and smoke protocol.
 
 ## Code inventory

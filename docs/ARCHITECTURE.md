@@ -1,6 +1,6 @@
 # Architecture and trust boundary
 
-ENDOGEN v0.1.0 is a local, single-owner Python console for **synthetic records**. There is no general-purpose agent loop, remote inference, retrieval service, tool calling or background training. The frozen Qwen decoder has no retained conversation.
+ENDOGEN v0.2.0 is a local, single-owner Python console for **synthetic records**. There is no general-purpose agent loop, remote inference, retrieval service, tool calling or background training. The frozen Qwen decoder has no retained conversation.
 
 ```text
 Console → explicit command parser
@@ -25,6 +25,8 @@ Console → explicit command parser
                            next ordinal exists? → advance with actual winner
                                       otherwise → finish
 ```
+
+The sole change in v0.2.0 inference is the choice between two existing bounded displacement sizes on a hit. The [reader](../endogen/reader.py) checks full-vocabulary competition on the raw axis before accepting the shared size. The historical policy remains available as `RawReader` in the comparison harness. Neither B_gate nor Bug2Eval runs in the application.
 
 ## Interface
 
@@ -57,4 +59,4 @@ The app persists a hash of the stream ID and model profile in the envelope. A fi
 
 ## Boundaries of the evidence
 
-[Mathematics](MATHEMATICS.md) covers the equations, [provenance](PROVENANCE.md) identifies all imported components and [smoke protocol](SMOKE.md) fixes the comparison. Only the offline diagnostics consume targets, hold current-query forward outputs for paired controls, or deliberately transplant donor vectors. The application has no diagnostic checkpoint dependency.
+[Mathematics](MATHEMATICS.md) covers the equations, [provenance](PROVENANCE.md) identifies all imported components and [smoke protocol](SMOKE02.md) fixes the comparison. Only the offline diagnostics consume targets, hold current-query forward outputs for paired controls, or deliberately transplant donor vectors. The application has no diagnostic checkpoint dependency.

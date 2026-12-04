@@ -1,4 +1,4 @@
-# ENDOGEN v0.1.0 · Mathematical continuity
+# ENDOGEN v0.2.0 · Mathematical continuity
 
 The equations below describe the pinned implementation. [Lineage](LINEAGE.md) links each research stage to the original sources. [Provenance](PROVENANCE.md) maps code files to those sources. Results from IWT and this local smoke have different scopes.
 
@@ -45,9 +45,29 @@ $$
 
 Here $\operatorname{sign}_+(0)=1$, $D$ is the final RMS multiplier, $w_y$ is an observed vocabulary row, and $\eta_j$ is +1 at the last position and −1 elsewhere. The encoder normalizes in float64 then caps rounding overshoot in fp32. At query time the reader receives only current features and numerical state. The structural stop reads next-ordinal validity, discards its numerical value and stops at the four-token cap. Signed ridge predictions can disagree with observed ends even at enrolled addresses. In the [v3.2 archive](https://github.com/jacksonjp0311-gif/interior-web-transformer/blob/4709b4d36c80fa2f12230c9d72059d335ccb1afb/research/influence-v3-2/RESULTS.md) contrast had 328/328 ordered lengths and 282/328 exact sequences.
 
-For raw read $r$ and pre-RMS current residual $h$, the [reader](../endogen/reader.py) uses $h'=h+t\|h\|\operatorname{unit}(r)$. The v3.3 matched rule computes the smaller of two bounded projection radii using the unconditioned and covariance-preconditioned directions. Both use the full head, no answer label. The [source code](../endogen/reader.py) retains the five fixed smooth-contrast steps and $10^{-5}\le t\le0.30$. Unrestricted logits are $W_U D h'/\sqrt{\operatorname{mean}(h'^2)+\epsilon}$. V1.9 target-aware oracle directions stay out of inference.
+For raw read $r$ and pre-RMS current residual $h$, the [reader](../endogen/reader.py) uses $h'=h+t\|h\|\operatorname{unit}(r)$. The v0.1.0 comparator (v3.3 matched rule) computes the smaller of two bounded projection radii using the unconditioned and covariance-preconditioned directions. Both use the full head, no answer label. The [source code](../endogen/reader.py) retains the five fixed smooth-contrast steps and $10^{-5}\le t\le0.30$. Unrestricted logits are $W_U D h'/\sqrt{\operatorname{mean}(h'^2)+\epsilon}$. V1.9 target-aware oracle directions stay out of inference.
 
 The v3.3 marked primary archive has 1,630/1,632 exact for raw and 750/1,632 (45.96%) for fitted tangent despite smaller reference error for tangent. That result motivates preserving raw. It supplies no guarantee for arbitrary prompts, new backbones, other memory loads or prose distortion.
+
+## v0.2.0 read strength
+
+Write $d=\operatorname{unit}(r)$ and $\tilde d=\operatorname{unit}(C^{-1}r)$, with $C$ the regularized head covariance and the inverse action evaluated by a Cholesky solve. Put $s=\sqrt{\operatorname{mean}(h^2)+\epsilon}$, $a=W_UDh/s$, $b_d=W_UDd\|h\|/s$ and $w=\operatorname{softmax}(\operatorname{head}(r))$. For either direction define
+
+$$
+x(t)=a+t b_d,\qquad
+F_d(t)=\tfrac12\log\sum_i\exp\{2(x_i(t)-w^\top x(t))\}.
+$$
+
+Starting at zero, repeat five times
+
+$$
+t\gets\operatorname{clip}_{[10^{-5},0.30]}
+\left(t+\frac{\max(F_d(t)-0.01,0)}{\max(-F'_d(t),0.01)}\right).
+$$
+
+Call the proposals $t_d,t_{\tilde d}$. The v0.1.0 reader always applies $t_s=\min(t_d,t_{\tilde d})$ **along $d$**. A solution for the second direction need not work along the first. The application now uses $t_d$ when $F_d(t_s)\ge\log(2)/2$ and retains $t_s$ otherwise. If two logits reach the weighted mean, their exponential terms alone sum to at least two. The converse can fail. This deterministic test indicates possible competition. It guarantees neither a correct answer nor low distortion. It uses no target, special token, restricted candidate list or token replacement.
+
+The final RMS rescales every $x_i$ by one positive factor. Up to fp32 roundoff, the sign of the $i,j$ margin is therefore the sign of $a_i-a_j+t(b_{d,i}-b_{d,j})$. On the two archived failures the base exclamation-minus-space gap was −5.89746. The slopes were 63.55198 and 63.21444, so winning **against space** required gains above approximately 0.09280 and 0.09329. At equality the logits tie. The old gains were 0.08469 and 0.08477. The new gains were 0.12126 and 0.12190. [Measured native logits](EVIDENCE.md) verify the sign change against space and the full-head winner. Those comparisons are offline diagnostics. Neither rival nor desired token enters the policy.
 
 ## Preservation identities
 

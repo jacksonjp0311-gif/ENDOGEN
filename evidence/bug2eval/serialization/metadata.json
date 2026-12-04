@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 2579,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "7eeeb938dc421e5fe2700161d01c9ee9e8a1fc605b870ef468b79015814267da"
+    },
+    "before": {
+      "bytes": 2579,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "6bd2219d7392c480b6a69b99e4a3b5f7445f9ba3de2b88f4162662147a8a66e4"
+    },
+    "prompt": {
+      "bytes": 53,
+      "path": "prompt.md",
+      "sha256": "4a3a1518bc398e365a463e25ad496649a115ebcf55df008f2291ff8643a9c966"
+    }
+  },
+  "case_id": "serialization",
+  "created_at": "2026-12-04T17:13:32Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/persistence.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN serialization \u00b7 injected functional control",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}
