@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "verify.py"
+  ],
+  "bug2eval_commit": "8b794dec92a41a3c974f378517b229cbe6c816d1",
+  "cases": {
+    "timeout_parity": {
+      "after": {
+        "archive_sha256": "4fa33dbf1e8b5e2b404fe103c359474e58b0a6be2fde6bba7994ec37157e3f44",
+        "module_sha256": "a3d07dbcf483437215e3e405cf7a578133aea72487344ba26bd220c4a6e4b5a4"
+      },
+      "before": {
+        "archive_sha256": "ed76f656a30bb34de52f925a7314eca2b6320514b472cdc3a94d0bad8cda5f6c",
+        "module_sha256": "feedf57bf9c2ee6e381a3eaecd9c0a35659be1571774951e1839cfa74f97c81c"
+      },
+      "kind": "controlled mutation",
+      "module": "endogen/chat_receipt.py",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "timeout_parity regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "6e5617989e3e2a653a2810291ddd9ab3afcd46f9622d9b5970e9cc7efe5a43c0"
+    }
+  },
+  "license": "MIT",
+  "version": "0.1.3"
+}

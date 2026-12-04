@@ -1,6 +1,14 @@
-# ENDOGEN v0.4.0 · Mathematical continuity
+# ENDOGEN v0.5.0 · Mathematical continuity
 
 The equations below describe the pinned implementation. [Lineage](LINEAGE.md) links each research stage to the original sources. [Provenance](PROVENANCE.md) maps code files to those sources. Results from IWT and this local smoke have different scopes.
+
+## v0.5 checks on state and expression
+
+The [invariant tests](../tests/test_invariants05.py) use nearly parallel addresses as well as replacement, rejected growth, isolation and rollback. For unit columns of U, the largest eigenvalue of UᵀU is at most its trace N, and its smallest is nonnegative. The regularized dual therefore satisfies κ₂(UᵀU + 0.25 I) ≤ 1 + 4N ≤ 245 at N ≤ 61. The test allows rounding of the stored fp32 columns, compares conditioning with an independent singular-value calculation and checks the deployed read against a fresh primal solution. Regularization bounds conditioning. It cannot ensure that similar addresses recover distinct values. Preserving unrelated columns also does not guarantee identical predictions after a neighboring column changes.
+
+For each ordinal, let b denote the unrestricted winner from the recovered vector alone and a the actual winner after blending with Qwen's fresh prefix residual. Compare both with y only in the offline recount. If b = y but a ≠ y, the native blend disagrees with the correct diagnostic. If both miss, the probe leaves the cause unresolved. If a = y and b ≠ y, the native computation succeeded despite that diagnostic. A successful solve or a correct stop by itself says nothing about token correctness.
+
+The [frozen protocol](PROTOCOL05.md) retains the v0.4 numerical policy and the original 0.25-nat forced-loss criterion. A zero displacement gives exactly zero KL and zero target term for the automatic control. The forced arms use measured nonzero displacements. Results are averaged within each stream before taking equal weights over the two streams. The four ordered bootstrap resamples can only yield the lower stream mean, the pooled mean twice and the higher stream mean. Reported endpoints are descriptive and have no reliable population coverage at this size.
 
 ## v0.4 prospective check and feasibility
 
@@ -128,6 +136,6 @@ $$
 =\int_0^1(1-t)\operatorname{Var}_{\operatorname{softmax}(z+t\delta)}(\delta)\,dt .
 $$
 
-All logarithms here are natural. A single observed loss can decrease while KL is positive. Common logit offsets change neither distribution nor loss. [Tests](../tests/test_distortion.py) recompute both identities using float64 log-softmax and 64-node Gauss–Legendre quadrature with tolerance $10^{-12}$ on small fixtures. Smoke receipts use 32 nodes for forced logits and report quadrature error separately.
+All logarithms here are natural. A single observed loss can decrease while KL is positive. Common logit offsets change neither distribution nor loss. [Tests](../tests/test_distortion.py) recompute both identities using float64 log-softmax and 64-node Gauss–Legendre quadrature with tolerance $10^{-12}$ on small fixtures. The v0.3 smoke used 32 nodes and reported quadrature error separately. The v0.4 and v0.5 independent replays use the prospective 64/128-node policy.
 
 The original fixed-donor gate requires the upper paired 95% excess-loss endpoint at most **0.25 nats in every stratum**. The [historical cache](../evidence/iwt-reference.json) retains its failure. An explicit relevance boundary can avoid unintended reads on prose. It cannot establish that an actual unrelated displacement is harmless. No route success or small smoke overrides the independent gate.

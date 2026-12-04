@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 720,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "4fa33dbf1e8b5e2b404fe103c359474e58b0a6be2fde6bba7994ec37157e3f44"
+    },
+    "before": {
+      "bytes": 729,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "ed76f656a30bb34de52f925a7314eca2b6320514b472cdc3a94d0bad8cda5f6c"
+    },
+    "prompt": {
+      "bytes": 54,
+      "path": "prompt.md",
+      "sha256": "2fc93c6408f226c2a6f4bb79f58c72bd44c11590293e5edd98e7a29384a458a7"
+    }
+  },
+  "case_id": "timeout_parity",
+  "created_at": "2026-12-04T19:05:49Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/chat_receipt.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN timeout_parity \u00b7 injected functional control",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

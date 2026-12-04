@@ -1,4 +1,56 @@
-# Engineering evidence ledger · v0.4.0
+# Engineering evidence ledger · v0.5.0 development snapshot
+
+**Release HOLD · Scientific qualification HOLD · Human review required**
+
+[Preregistration](PROTOCOL05.md) · [Raw events](../evidence/v0.5.0/trace.jsonl) · [Vectors](../evidence/v0.5.0/vectors) · [Partial recount](../evidence/v0.5.0/partial.json) · [Supervisor](../evidence/v0.5.0/resource.json) · [Replay](REPRODUCE.md)
+
+### Why the run stopped
+
+The single authorized worker returned exit code 1 after 592.89 seconds under the 600-second ceiling. The ordinary chat record gives the explicit reason `Frozen decoder time budget exhausted`. The decoder checked a 590-second deadline. The process left no closing record. The final event is the second stream's rejected missing-key correction. There was no retry, extension, interpolation or tuning.
+
+A workstation timing discontinuity coincided with a tool-session interruption. The v0.4 comparator recorded 489.958 seconds on the corrected oak query. The other three comparator reads took 7.642–12.156 seconds. The measured v0.5 median was 12.100 seconds. The timing anomaly is preserved. Its cause is unverified and this run cannot establish a speed difference. The supervisor measured 11,794,984,960 bytes (10.985 GiB) peak sampled worker-tree RSS. Total worker CPU seconds are unavailable because the closing receipt is missing. The host used eight CPU threads. Active state occupied 515,684 bytes, with a 515,765-byte file or 1,031,449 bytes including undo. The model, shared factors and transient activations are separate from these state sizes.
+
+### What was actually measured
+
+Both fresh streams completed teaching, reset, reopening and rejection tests. Only stream 0 produced recall and prose data. Stream 1 has no positive recall, post-revision, abstention, chat or prose measurement. The full verifier rejects the archive. The [separate partial verifier](../tools/hold05.py) requires that rejection and checks the recorded operation prefixes against the original order. It cannot authorize release. There is one measured independent recall context. No paired interval or population estimate is reported.
+
+| Registered check | Observed | Planned |
+|---|---|---|
+| Unrestricted exact sequences and structural stops | 4/4 each | 8 |
+| Identical v0.4 token, text, gain, stop and displacement receipts | 4/4 | 8 |
+| Corrected value and preserved neighbor | 1/1 each | 2 each |
+| Absent, wrong relation, cross-stream and deleted-key abstention | 4/4 | 8 |
+| Unmarked prose matching untouched Qwen | 2/2 | 4 |
+| Two-step ordinary chat | One timeout, zero completed | 2 |
+| Fresh distribution comparisons | 8 verified | 16 |
+
+The entered sequences were `tan tan` and `lime!`. After `/correct` and `/reload`, the model generated `purple;` and the retained `lime!`. Rollback restored the original numerical bank hash. Forgetting and reopening left the key absent. Two different prior text histories gave zero maximum logit difference across the full 248,320-token vocabulary on the reset probe. Reload used new session objects in the same process.
+
+The diagnostic bank winner agreed with the target and native output at all eight measured ordinals. No expression disagreement was observed. The historical raw and B_gate controls each matched 4/4 sequences. Untouched Qwen matched 0/4 two-token target prefixes on the marked requests. These are repeated measurements on two bindings in one stream. They provide no evidence of a reader improvement over v0.4.
+
+Two ambiguous questions, two requests with trailing material and two malformed writes with hidden separators stopped before lookup. Duplicate teaching and correction of an absent key were rejected once each per stream. No rejected operation changed the bank. The interrupted ordinary completion returned an error, with no paired tokens. Empty comparisons cannot establish parity. See the [post-run scoring control](TIMEOUT05.md).
+
+### Preservation and numerical checks
+
+The frozen head reproduced the six archived base and forced pairs with zero maximum error. These historical cases add no fresh contexts. For the two new prose prompts, each first-position probe used the registered unmodified donor. Each prompt also received second-position donors from the same binding before and after correction of the first key. The preserved second binding supplies a repeated comparison. All six forced observations changed the winning token.
+
+| Probe | Count | Base NLL | Changed NLL | Excess | KL | Target term |
+|---|---:|---:|---:|---:|---:|---:|
+| Automatic | 2 | 2.022261 | 2.022261 | 0 | 0 | 0 |
+| Forced first | 2 | 2.022261 | 6.100531 | +4.078270 | 3.812396 | +0.265874 |
+| Forced second | 4 | 2.022261 | 2.981053 | +0.958793 | 0.581341 | +0.377452 |
+
+Units are nats per observed target. The table describes one stream. The unchanged automatic path matched base logits. Both observed forced means exceed 0.25 nats. The registered two-context upper endpoints cannot be computed. The original preservation gate remains unresolved and the v0.3 HOLD is unchanged.
+
+All 40 historical distributions passed the prospective precision checks. On the eight available fresh comparisons, maximum absolute error was 1.56 × 10⁻¹⁵ for the loss identity, 2.45 × 10⁻¹⁴ for the independent partition calculation, 7.11 × 10⁻¹⁵ and 3.56 × 10⁻¹⁴ for 64 and 128 nodes, 4.27 × 10⁻¹⁴ between orders and 4.09 × 10⁻¹⁴ against PyTorch. These checks validate the observed measurements only.
+
+### Software and next decision
+
+The final local regression suite comprised 96 distinct tests. The PyTorch interpreter passed 95, and the separate psutil interpreter passed the supervisor fixture skipped in that environment. All 14 preregistered Bug2Eval pairs reproduced their expected failure and passing reference. The fifteenth pair is a post-run mutation checking timeout accounting. It cannot fix a resource failure. The 61-slot and near-collinear tests use synthetic tensors, outside the native recall sample.
+
+Before another authorized run, inspect clock and resource contention and record incremental CPU snapshots so interrupted measurements remain interpretable. The separate scientific blocker is distortion when a real donor is forced onto unrelated prose. No model, gain, threshold or control was changed in response. No release or deployment.
+
+## Archived v0.4.0
 
 **Functional checks PASS · Numerical verification PASS · Scientific qualification HOLD**
 

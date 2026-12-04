@@ -3,7 +3,7 @@
 ENDOGEN is a local, single-owner Python console for **synthetic records**. There is no general-purpose agent loop, remote inference, retrieval service, tool calling or background training. The frozen Qwen decoder has no retained conversation.
 
 ```text
-Console → explicit command parser
+Console → whole-line validation → explicit command parser
              │
              ├─ ordinary text → fresh Qwen forward → ordinary vocabulary head
              │
@@ -27,6 +27,26 @@ Console → explicit command parser
 ```
 
 The sole change in v0.2.0 inference is the choice between two existing bounded displacement sizes on a hit. The [reader](../endogen/reader.py) checks full-vocabulary competition on the raw axis before accepting the shared size. The historical policy remains available as `RawReader` in the comparison harness. Neither B_gate nor Bug2Eval runs in the application.
+
+## Console boundary in v0.5
+
+The unit of authorization is one input line. [Whole-line validation](../endogen/line.py) accepts printable ASCII with an optional terminal LF or CRLF. It rejects embedded controls, tabs and nonbreaking spaces before splitting fields. A pasted multi-line console transcript still consists of separate commands. Use trusted input only. This is a single-owner command interface, with no authentication or access control between local users.
+
+The [dialogue layer](../endogen/dialog.py) adds `/ask What color is oak?` and `/ask What is oak's color?` to the two earlier patterns. It translates `/correct` to replace-only and `/reload` to reset. It never extracts writes from ordinary conversation. An explicit multi-question or recognized alternative is reported as ambiguous. Unsupported syntax stops before a numerical lookup. A well-formed miss abstains. Neither path asks Qwen to guess a stored fact.
+
+[Stage events](../endogen/stages.py) last for one request. Use `--explain` for the console or `--json` to inspect structured results. Skipped stages carry no outcome. The caller controls any logging of these outputs.
+
+| Stage | What the observation means |
+|---|---|
+| Parse | Recognized operation, unsupported syntax or detected ambiguity |
+| Address | Membership check against the current stream |
+| Admission | Accepted, rejected or abstained, with a reason when available |
+| Retrieval | The numerical solve ran, or confidence prevented use |
+| Expression | The full head produced a token. The bank-only top token provides a separate diagnostic |
+| Stopping | The actual ordinal boundary decision |
+| Fallback | Ordinary text bypasses memory. Marked reads never fall through to a model guess |
+
+After the native decision, a separate head projection scores the recovered vector alone. This adds computation even when the human display is off. Neither the diagnostic winner nor a target enters the next prefix. Agreement can still be wrong. Correctness is scored only on synthetic fixtures with independent target IDs. No diagnostic or prompt is added to the numerical stream file.
 
 ## Explicit question forms in v0.4
 
@@ -85,4 +105,4 @@ The app persists a hash of the stream ID and model profile in the envelope. A fi
 
 ## Boundaries of the evidence
 
-[Mathematics](MATHEMATICS.md) covers the equations, [provenance](PROVENANCE.md) identifies all imported components and [smoke protocol](SMOKE03.md) fixes the comparison. Only the offline diagnostics consume targets, hold current-query forward outputs for paired controls, or deliberately transplant donor vectors. The application has no diagnostic checkpoint dependency.
+[Mathematics](MATHEMATICS.md) covers the equations, [provenance](PROVENANCE.md) identifies all imported components and [v0.5 protocol](PROTOCOL05.md) fixes the current comparison. Only the offline diagnostics consume targets, hold current-query forward outputs for paired controls, or deliberately transplant donor vectors. The application has no diagnostic checkpoint dependency.

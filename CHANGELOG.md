@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0.dev0 · 2026-12-04 · Unreleased HOLD
+
+- Added two marked question templates, replace-only `/correct`, `/reload`, and request-local stage diagnostics in `--explain` and JSON.
+- Rejected hidden command separators before splitting fields. Archived two historical failure reproductions, three controlled mutations and a separate post-run timeout scoring control.
+- Preserved the v0.4 numerical reader, bank and authorization rules. Checked full occupancy, rollback, isolation and an independent ridge oracle.
+- Retained the interrupted 592.89-second smoke. Four matched reads succeeded in one stream. Chat timed out and the second stream lacks scores. The completed forced probes exceeded the preservation ceiling. No release or second run.
+
 ## 0.4.0 · 2026-12-04
 
 - Added two explicit question forms through the canonical v0.2 reader. Preserved command authorization, state format, numerical writes, rollback, structural stopping and plain-text fallback.

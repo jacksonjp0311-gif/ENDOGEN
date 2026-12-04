@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "endogen"
-version = "0.4.0"
+version = "0.5.0.dev0"
 description = "Local numerical memory experiments for a pinned frozen Qwen GGUF"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26", "torch>=2.5", "tokenizers>=0.21"]

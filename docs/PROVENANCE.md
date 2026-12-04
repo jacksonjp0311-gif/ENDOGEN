@@ -1,5 +1,13 @@
 # Component provenance
 
+## v0.5.0 continuity
+
+The baseline is [published v0.4.0](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/9a6a45fc8b20558a39ad5ddeec5a33cca31eafbf). The [protocol](PROTOCOL05.md), [target table](../tools/panel05.py), [worker](../tools/smoke05.py), application and [regression pairs](BUG2EVAL05.md) were fixed at `a4b8c407634d9268d6845771858682faef50ce94`. The v0.5 questions and fixtures are hand-authored synthetic inputs. The [recount](../tools/replay05.py) runs independently of the worker using saved outputs, NumPy and the frozen precision policy.
+
+The comparison imports the original package under a separate namespace from a trusted local v0.4 checkout. Its manifest SHA-256 is `1a11b709045112192852be9b974d1c8fdd30be09ee57431ed89216911f8e70c4`. The second execution uses the canonical query and the same serialized image, frozen backbone, tokenizer and covariance factor. This compares expression on identical state. It does not independently recreate the writes or constitute a second independent sample. Historical manifests remain bound to their own source trees.
+
+The [interruption verifier](../tools/hold05.py) and [timeout mutation](TIMEOUT05.md) were added after the supervised run. They preserve the recorded error and exclude it from completed comparisons. The [partial summary](../evidence/v0.5.0/partial.json) cannot pass the original full-panel gate. The raw archive retains all 50 records and 18 unique vector files. The package version is 0.5.0.dev0 pending human review.
+
 ## v0.4.0 continuity
 
 The starting point is published [v0.2.0](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/6df8dbea995d83bb3fe3712811dc75082a767eea) and the retained v0.3 HOLD at `50765afd34b6f480680a424577b07b8e67a96fc3`. The [protocol](PROTOCOL04.md), independently transcribed [target IDs](../tools/panel04.py), integration policy and console were fixed at `f36492597c97693b6d7a9f59b9e23de4e9f1a155`. A [pre-load correction](PRELOAD04.md) at `a8c1d1ea5627415a0f42dbddd65c77331f460e1b` fixed one comparator-hash name and debited seven seconds before any model load.
