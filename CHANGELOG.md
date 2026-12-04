@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 candidate · unreleased · HOLD
+
+- Added an offline scalar audit, full synthetic logits and displacement replay, a fixed second-position stress test and two deterministic Bug2Eval negative controls.
+- Reproduced v0.2.0 recall and first-position loss. Later donor stress revealed greater unrelated-prose damage on all three changed punctuation probes.
+- Preserved the registered 32-node integration failure. The follow-up analysis uses the same saved logits. No checkpoint or application change, tag or publication.
+
 ## 0.2.0 · 2026-12-04
 
 - Corrected read strength when the shared radius leaves competing vocabulary logits on the applied direction. The historical raw reader remains the matched control. State and model formats are unchanged.

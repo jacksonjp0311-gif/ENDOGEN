@@ -1,4 +1,61 @@
-# Engineering evidence ledger · v0.2.0
+# Engineering evidence ledger · v0.3.0
+
+**Preservation remains HOLD.** This version adds observability and regression checks. Neither the frozen reader nor the memory write, dispatch or rollback path changed. The [registered protocol](SMOKE03.md) and [pre-run freeze](https://github.com/jacksonjp0311-gif/ENDOGEN/commit/4685633ea50244e495684a01a1aeef7e6874dd70) specify a single repeat of the v0.2 functional panel. See the [raw records](../evidence/v0.3.0/trace.jsonl), [full vector archive](../evidence/v0.3.0/vectors), [recount](../evidence/v0.3.0/summary.json) and [supervisor receipt](../evidence/v0.3.0/resource.json).
+
+## Phase 1 · Archived output audit
+
+The SHA-checked [v0.2 archive](../evidence/v0.2.0/trace.jsonl) supplies loss summaries, selected recall logits, donor fingerprints and displacement norms. Full prose distributions and donors were absent. We matched the hashes to their initial/other source reads and checked the arithmetic on all six observations. The maximum absolute scalar residual was below 7 × 10⁻¹⁵ nats. The older raw policy and current reader had identical first-position donor hashes and forced scores in every pair. The target-specific term is the expectation of the logit change under untouched Qwen minus the change at the observed target.
+
+| Context, two prompts each | Base NLL | Forced NLL | Excess | KL(base ‖ forced) | Target term | Winner changes |
+|---|---:|---:|---:|---:|---:|---:|
+| robin / lake | 2.795243 | 3.673496 | 0.878253 | 0.809198 | 0.069056 | 1/2 |
+| river / moon | 3.551495 | 5.470042 | 1.918547 | 1.840677 | 0.077870 | 2/2 |
+| cloud / forest | 2.759163 | 7.001943 | 4.242780 | 3.819154 | 0.423626 | 2/2 |
+| Equal context mean | 3.035301 | 5.381827 | **2.346527** | **2.156343** | **0.190184** | 5/6 |
+
+Values in nats, rounded independently. The largest component on this panel was distribution drift. The signed target-specific term also increased loss on average. Descriptive 95% endpoints from all 27 context resamples were +0.878253 and +4.242780 nats. Three known context groups with repeated targets give little information about population uncertainty. Even the lowest group mean exceeds the 0.25-nat limit.
+
+## Phase 2 · One fixed repeat
+
+The native process completed normally. The application checks passed. **The registered lab rejected the run.** All 40 direct comparisons were independently recomputed from 52 deduplicated vectors (six automatic, twelve first-position forced and 22 later-position forced comparisons). Maximum scalar identity residual was 2.49 × 10⁻¹⁴ nats. The direct logits confirm the archived first-position table within the registered tolerance. The 52 files include recipient residuals and donor vectors. They contain no model weights or test-time answer lookup.
+
+| Unrestricted arm | Exact | Correct lengths | Revised | Unchanged after revision |
+|---|---:|---:|---:|---:|
+| Current v0.2 reader, unchanged | 12/12 | 12/12 | 3/3 | 3/3 |
+| Historical v0.1 raw | 9/12 | 12/12 | 2/3 | 2/3 |
+| Historical B_gate | 12/12 | 12/12 | 3/3 | 3/3 |
+| Untouched Qwen | 0/12 prefixes | Four fixed steps | 0/3 prefixes | 0/3 prefixes |
+
+All 12 explicit hits activated. All 12 wrong-key, wrong-relation, other-stream or deleted-key probes abstained. All three rollbacks restored the original bytes. Both reset checks and six automatic prose logit comparisons had maximum error zero. Ordinary passthrough gave NLL 3.035301 before and after, no activations and zero KL. The original direct fixed-donor means remain +2.346527 nats excess and 2.156343 nats KL. There were **zero new independent contexts**. No evidence here supports more general routing or safer injection.
+
+## Phase 3 · Stressing the later displacements
+
+The v0.2 repair changed the second displacement on three reads in two groups. We added each original and current displacement directly to the **same** unrelated residual with no rescaling. This diagnostic does not model the frequency of accidental activation.
+
+| Synthetic second-position donor | Raw excess | Current excess | Raw KL | Current KL |
+|---|---:|---:|---:|---:|
+| green! before unrelated revision | 4.979164 | 7.922353 | 1.994264 | 3.688537 |
+| green! after unrelated revision | 5.018232 | 8.021843 | 2.018415 | 3.748423 |
+| orange... after replacement | 6.453230 | 13.377535 | 6.178746 | 12.960516 |
+| Changed only, two contexts equally weighted | 5.725964 | 10.674817 | 4.092543 | 8.339498 |
+| All 11 paired probes, three contexts equally weighted | 2.818139 | 4.055920 | 1.929169 | 2.874792 |
+
+Across the full set the old → current mean excess was 3.739904 → 5.722171 in group 0, 2.836406 → 4.567483 in group 1 and 1.878106 → 1.878106 in group 2. Every secondary exposure changed the top token in both arms. Two reads of the same exclamation mark share a binding and recipient. The changed-only means average those two first and then average equally with the ellipsis result. These descriptive stress results show increased damage on every changed example while preserving the original recall fix. They do not establish an impossibility theorem for other interfaces.
+
+## Phase 4 · Release decision
+
+The [registered lab](../tools/lab03.py) failed its 10⁻⁷ absolute KL quadrature tolerance on the new ellipsis displacement paired with the kitchen-window prompt. Direct KL was 12.960516342830074 nats. The 32-node integral gave 12.96051567664776, an absolute error of 6.661823 × 10⁻⁷. The [post-run review](../tools/review03.py) reproduced that discrepancy with NumPy and recomputed the integral at 64 and 128 nodes using saved logits. Errors fell to 7.28 × 10⁻¹⁴ and 2.13 × 10⁻¹⁴. This isolates the numerical integration error. The large target loss and distribution change remain present in the independently scored logits.
+
+**Functional release HOLD. Scientific qualification HOLD.** The more accurate integration is a diagnostic only. The frozen comparator still rejects the evidence. The historical scientific gate separately requires an upper paired 95% endpoint ≤0.25 nats in every original stratum and all other registered criteria. No historical qualification campaign was run.
+
+- 57 pre-run software checks passed across two Python environments. Seven deterministic Bug2Eval pairs detected their expected faults and passed the reference. The [two new controls](BUG2EVAL03.md) are synthetic. Three post-run tests cover vector integrity, context resampling and reproduction of the rejection.
+- One worker run took 432.328 seconds wall time, 2,950.6875 process CPU seconds and 12,637,376,512 bytes sampled peak worker-tree RSS (11.77 GiB), below 600 seconds and 48 GiB. Sampling at 0.2 s may miss peaks or double-count shared pages. Median query, prose token, teach and replace durations were 12.493 s, 6.578 s, 32.1 ms and 28.5 ms.
+- The 61-slot state remains 515,684 bytes. The current-only file is 515,765 bytes and a file with undo is 1,031,449 bytes. The separate offline vector archive totals 23,389,250 compressed bytes. It never enters inference.
+- Retain v0.2.0 for local explicit commands and ordinary fallback with synthetic data only. Keep current work on the local review branch. Review convergence checking and later-position influence before authorizing another cycle. No tag, publication or promotion.
+
+---
+
+# Archived engineering evidence · v0.2.0
 
 **Functional decision — PASS. Scientific qualification — HOLD.** The [pre-run commit](https://github.com/jacksonjp0311-gif/ENDOGEN/commit/9eba14b9580c21e9e4e6c5c20499ea59a5c8f255) fixed the [protocol](SMOKE02.md), reader and scoring criteria. We ran one CPU Qwen suite. The [raw trace](../evidence/v0.2.0/trace.jsonl), [resource receipt](../evidence/v0.2.0/resource.json) and [recount](../evidence/v0.2.0/summary.json) include every scored trial. No retry or post-run reader adjustment.
 

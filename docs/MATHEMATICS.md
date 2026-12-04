@@ -1,6 +1,31 @@
-# ENDOGEN v0.2.0 · Mathematical continuity
+# ENDOGEN v0.3.0 · Mathematical continuity
 
 The equations below describe the pinned implementation. [Lineage](LINEAGE.md) links each research stage to the original sources. [Provenance](PROVENANCE.md) maps code files to those sources. Results from IWT and this local smoke have different scopes.
+
+## What the preservation audit measures
+
+Use the **base-to-changed** divergence. With natural log partition $A(z)=\log\sum_j e^{z_j}$, $p=\mathrm{softmax}(z)$, $q=\mathrm{softmax}(z+\delta)$,
+
+$$
+\mathrm{KL}(p\Vert q)=A(z+\delta)-A(z)-\langle p,\delta\rangle,\qquad
+\Delta\mathrm{NLL}_y=A(z+\delta)-A(z)-\delta_y.
+$$
+
+Subtracting gives the signed correction $T_y=\langle p,\delta\rangle-\delta_y$. Its expectation under $y\sim p$ is zero. Our hand-specified benign targets need not follow $p$. This term can have either sign, and a small or negative observed loss change can coexist with substantial KL. In the v0.2 receipts the mean expected displacement was 0.356015015711, while the mean observed displacement was 0.165831406911. The full-precision means give $2.156342948692+0.190183608800\approx2.346526557491$ nats after rounding. Each context contributes two prompts, so the primary prompt and context means coincide. Later-token probes have unequal counts and use within-context means first.
+
+**Identifiability.** A digest and a norm can check recorded pairing. Neither reconstructs a vector. The v0.2 audit checks the identities between reported scalars and recovers the margins of recorded competitors. The v0.3 lab independently recomputes both distributions from complete synthetic prose logits using float64 log-sum-exp. The test also checks sender bytes and $\| \mathrm{fl}_{32}(h+d)-h\|_2$ against the receipt. Reproducing the map from residual to logits still requires the frozen local head. The reader's 0.30 relative displacement cap gives no 0.25-nat guarantee.
+
+**Limits of a local constraint.** Softmax is unchanged exactly when all logit differences are equal, since all pairwise log odds then agree. Protecting one output row is insufficient. For the identity head, $h=(1,0)$ and $d=(0,3)$, the first logit is unchanged but the second takes the lead. Even a perturbation invisible to one pre-normalization projection can change the RMS denominator. Separately, moving logits from $(1,0)$ to $(7,0)$ preserves the winner while moving probability away from the second token. The [finite fixtures](../tests/test_preservation03.py) check these counterexamples and common-shift invariance. They demonstrate limits of specific measurements. They cannot prove that all bounded readers fail or that any particular repair works.
+
+### Numerical review limit
+
+A fixed Gauss–Legendre node count approximates the integral below. It supplies no uniform accuracy certificate across arbitrary logit shifts. One second-position stress case exceeded the registered absolute error of $10^{-7}$ at 32 nodes. The [post-run review](EVIDENCE.md) uses the direct log-probability expression as the reference and recomputes the same path integral at 32, 64 and 128 nodes. The latter two are retrospective diagnostics. Their agreement does not alter the original decision.
+
+### Research context
+
+- Jeong, Kim and Kang's [KLOD](https://arxiv.org/abs/2608.27839) distinguishes target modification from preserving surrounding distributions during fine-tuning. ENDOGEN measures full-distribution KL on unrelated prose without updating weights or excluding tokens.
+- Liu et al. [question the sensitivity of edit-locality scores](https://arxiv.org/abs/2601.17343). The lab reports route activation, exact retrieval, stopping, top changes, distribution drift and target loss separately.
+- Fang et al. propose [AlphaEdit](https://arxiv.org/abs/2410.02355), projecting parameter changes into a protected null space. Suresh and Hariharan's [reproducibility study](https://arxiv.org/abs/2606.26783) reports limits across architectures and longer edit sequences. Neither setup supplies a guarantee for this residual intervention. No projection or parameter edit was deployed.
 
 ## First-write representations and information
 
