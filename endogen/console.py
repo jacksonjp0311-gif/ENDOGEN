@@ -4,14 +4,17 @@ import json
 from pathlib import Path
 import sys
 
-from . import cli, scope08, context09
+from . import cli, scope08, context09, intent10
 from .backbone import FrozenQwen
-from .engine import Session
+from .lifecycle10 import Session, explain as describe
 from .line import validate
 from .stages import STAGES, unsupported
 from .text import Text
 
-HELP = context09.HELP + "\n\n" + scope08.HELP + "\n\nExplicit commands (available in both modes)\n" + cli.HELP
+HELP = ("Use a definite Remember, Correct, Update or Forget directive for saved changes.\n"
+        "Tentative requests may need clarification. /rollback undoes one retained write.\n"
+        "Try 'Which dessert do I usually pick?' or 'Where is the meeting for project cedar?'\n"
+        "Use --explain to see the decision reason.\n\n") + context09.HELP + "\n\n" + scope08.HELP + "\n\nExplicit commands (available in both modes)\n" + cli.HELP
 
 
 def _enabled(session):
@@ -20,6 +23,10 @@ def _enabled(session):
 
 
 def dispatch(session, line, observe=None):
+    return describe(_dispatch(session, line, observe))
+
+
+def _dispatch(session, line, observe=None):
     """Validate the whole turn before authorizing any translation or mode change."""
     try:
         line = validate(line).strip()
@@ -33,7 +40,7 @@ def dispatch(session, line, observe=None):
             marks = dict.fromkeys(STAGES, "skipped")
             marks["parse"] = "scope"
             return dict(status="scope", enabled=_enabled(session), diagnostics=marks)
-        request, lead = context09.route(line, _enabled(session))
+        request, lead = intent10.route(line, _enabled(session))
     except scope08.Clarify as exc:
         result = unsupported(str(exc))
         result["diagnostics"]["parse"] = "ambiguous"
@@ -41,7 +48,10 @@ def dispatch(session, line, observe=None):
     except ValueError as exc:
         return unsupported(str(exc))
 
-    # Keep legacy authorization, model, structural stop and observer logic identical.
+    # Only explicit slash commands or complete, authorized directives may mutate.
+    if (not line.startswith("/") and request.startswith(("/teach ", "/replace ", "/forget ", "/rollback"))
+            and (not _enabled(session) or first.lower() not in ("remember","update","correct","forget"))):
+        return unsupported("An explicit change instruction is required.")
     result = cli.dispatch(session, request, observe)
     if result["status"] in ("answer", "abstain"):
         result["intent"] = "contextual" if lead else "direct"
@@ -93,6 +103,8 @@ def run(session, source, sink, *, interactive=False, machine=False, explain=Fals
         elif result["status"] != "quit":
             print(_message(result), file=sink)
             if explain and result["status"] != "help":
+                for label, value in result["lifecycle"].items():
+                    print(f"  {label:<14} {value}", file=sink)
                 for detail in cli._explain(result):
                     print(detail, file=sink)
         if result["status"] == "quit":
@@ -107,7 +119,7 @@ def main():
     p.add_argument("--state-dir", type=Path, required=True)
     p.add_argument("--stream", required=True)
     p.add_argument("--threads", type=int, default=8)
-    p.add_argument("--tokens", type=int, default=4, help="Prose and chat generation limit (1â€“16)")
+    p.add_argument("--tokens", type=int, default=4, help="Prose and chat generation limit (1Ã¢â‚¬â€œ16)")
     p.add_argument("--json", action="store_true", help="Emit one result object per line")
     p.add_argument("--explain", action="store_true", help="Show stage diagnostics in the human console")
     a = p.parse_args()

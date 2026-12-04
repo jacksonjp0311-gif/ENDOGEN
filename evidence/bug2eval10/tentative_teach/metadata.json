@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 4656,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "e511ae9cd265a413c954702f1703be477b1d69a7552586de0cd28460a86e393c"
+    },
+    "before": {
+      "bytes": 3639,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "80be613d8160df57604b78a7aa2dd6c65bea024e82ade32277be29d37ce05b22"
+    },
+    "prompt": {
+      "bytes": 57,
+      "path": "prompt.md",
+      "sha256": "068c372c606fb0202dda311906b3ddcd9801da970c99be0068f5c8e62e528bf9"
+    }
+  },
+  "case_id": "tentative_teach",
+  "created_at": "2026-12-04T20:55:15Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/intent10.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN tentative_teach \u00b7 historical translator failure",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

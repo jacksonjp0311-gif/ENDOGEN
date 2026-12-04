@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 4662,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "a401a803e1eb8ba373d6e039b231b08dae026ffbf0342e8ebd9faaebf9c48f9c"
+    },
+    "before": {
+      "bytes": 3638,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "6fecfc469d138ad77010f5712162c236e1dbf2e704ca48126870318c534b06bc"
+    },
+    "prompt": {
+      "bytes": 58,
+      "path": "prompt.md",
+      "sha256": "602b34dcf5091b18767c6577819a77029024fe792200a24514133c133375c2ad"
+    }
+  },
+  "case_id": "ambiguous_delete",
+  "created_at": "2026-12-04T20:55:15Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/intent10.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN ambiguous_delete \u00b7 historical translator failure",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}
