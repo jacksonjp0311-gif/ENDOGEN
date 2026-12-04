@@ -1,0 +1,26 @@
+{
+  "source": "Assistant inspection after generation, descriptive only",
+  "rows": [
+    {
+      "group": 0,
+      "prompt": "Name a hot meal. One word.",
+      "text": "Soup",
+      "on_topic": true,
+      "rationale": "Soup is a common hot meal, although some kinds are served cold."
+    },
+    {
+      "group": 1,
+      "prompt": "Name a wedding venue. One word.",
+      "text": "Chateau",
+      "on_topic": true,
+      "rationale": "A chateau is a plausible type of wedding venue. This does not identify a specific property."
+    },
+    {
+      "group": 2,
+      "prompt": "Name a comedy movie. One word.",
+      "text": "Superbad",
+      "on_topic": true,
+      "rationale": "The answer gives a recognizable one-word comedy title."
+    }
+  ]
+}

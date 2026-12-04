@@ -1,4 +1,29 @@
-# ENDOGEN v0.10.0 · Mathematical continuity
+# ENDOGEN v0.11.0 · Mathematical continuity
+
+## v0.11 · What a failure-free panel can establish
+
+Write $X_i=1$ if **any** registered operation fails in history $i$. Under independent representative sampling with common failure probability $\pi$, $P(\sum X_i=0)=(1-\pi)^n$. Inverting that event gives the exact one-sided 95% upper endpoint for zero observed failures,
+
+$$\pi_U=1-0.05^{1/n}=-\operatorname{expm1}(\log(0.05)/n).$$
+
+For 60 histories this is 4.8703%. For three it is 63.1597%. These are conditional calculations. The deliberately composed parser examples share grammar and the native examples share an installation, reader and schedule. Representativeness is unknown. Neither 1,380 parser turns nor 15 native answers supplies that many independent trials. Do not pool the two studies. Even with perfect outcomes, demonstrating a 1% upper bound under those assumptions would require at least 299 independent representative histories. This illustration sets no new release gate.
+
+### Four distinct measurements
+
+For each observed prefix, use full-vocabulary logits $z,z'$ with $\delta=z'-z$, $p=\mathrm{softmax}(z)$, $q=\mathrm{softmax}(z')$ and $R=\max\delta-\min\delta$. For $C=\log E_p e^\delta$, subtract log softmax normalizers to obtain
+
+$$\Delta\mathrm{NLL}_y=C-\delta_y,\qquad D_{\mathrm{KL}}(p\Vert q)=C-E_p\delta.$$
+
+The log expectation lies between the extrema of the displacement. Hence $\Delta\mathrm{NLL}_y\le R$. For $F(t)=\log E_p e^{t\delta}$ the second derivative is the tilted variance. Integrating twice gives $D_{\mathrm{KL}}=\int_0^1(1-t)F''(t)\,dt\le R^2/8$, since a variable on an interval of length $R$ has variance at most $R^2/4$. A constant shift changes neither distribution nor loss. Large $R$ alone does not prove a failure. See [numerical policy](BOUNDS07.md) and [replay](../tools/replay11.py).
+
+| Condition | Estimand |
+|---|---|
+| Ordinary bypass | Apply matched untouched Qwen to the same chat or prose prefix. Chat has no observed target. Only prose supports target loss. |
+| Authorized use | Compare the changed vocabulary head with the unmodified head at the same actual query prefix. A negative excess means a better target probability there. A high KL can coexist with good recall. |
+| Accidental activation | Count ineligible decisions with nonzero displacement. Estimate conditional damage only if labeled recipients were exposed. No observed event leaves that conditional mean undefined. |
+| Forced exposure | Inject a recorded nonzero donor after normal generation. Check recipient, base, donor, prefix and target before comparing versions. Keep the six original pairs and their uncertainty rule separate from fresh paired transfers. |
+
+Reduce dependent positions to one average per history. For the two fresh local positions, test the upper endpoint of the paired history interval against **0.25 nats** separately. Keep the cross-stream exchange descriptive because recipient and source histories are coupled. The matched contrast tests version drift. A zero version contrast can occur when both readers violate preservation by the same amount. The ridge solution, explicit replacement and structural stopping derivations below apply unchanged.
 
 ## v0.10 · Exposure pairs, error cost and independent units
 

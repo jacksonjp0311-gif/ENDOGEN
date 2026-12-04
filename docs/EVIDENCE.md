@@ -1,4 +1,60 @@
-# Engineering evidence ledger · v0.10.0
+# Engineering evidence ledger · v0.11.0
+
+## v0.11.0 · Engineering PASS · Scientific HOLD · v1.0 NO-GO
+
+[Protocol](PROTOCOL11.md) · [Parser design](PARSER11.md) · [Native trace](../evidence/v0.11.0/trace.jsonl) · [Vectors](../evidence/v0.11.0/vectors) · [Recount](../evidence/v0.11.0/summary.json) · [Supervisor](../evidence/v0.11.0/resource.json) · [Readiness](READINESS11.md)
+
+### Parser only
+
+The [frozen inputs](../evidence/parser11/parser_cases.jsonl) and [predictions](../evidence/parser11/predictions.jsonl) agree on **60/60 complete histories and 1,380/1,380 turns**. Each history uses two symbolic streams. We observed 480 hits, 120 misses, 240 new records, 60 duplicate rejections, 60 replacements, 60 deletions, 60 clarification requests, 60 chat decisions and 240 scope changes. No unintended symbolic changes occurred. [Raw counts and hashes](../evidence/parser11/summary.json).
+
+These authored histories share phrase families. They do not test the tokenizer, numerical state or native output. Under hypothetical independent representative sampling, zero failures in 60 histories gives a one-sided 95% upper failure rate of 4.8703%. The analogous figure for three is 63.1597%. Neither sample establishes a population rate.
+
+### Native Qwen · three fresh histories
+
+One supervised run covered 78 turns. The first process exited before a new interpreter opened three distinct saved envelopes. File and payload digests matched across the handoff. Scope started off each time. The two prior-text reset checks met the registered tolerance. Table entries are the actual generated strings in test order.
+
+| History | Initial → revised → contextual → retained → sibling after deletion |
+|---|---|
+| Meal and cloud | soup → fresh bread → fresh bread → garden → yellow |
+| Stone and tea | school → concert hall → concert hall → mint → jane |
+| Movie and sun | cars → star wars → star wars → studio → ben |
+
+All 15 unrestricted sequences were exact, structurally stopped and correctly attributed, including six direct and nine contextual answers. The bank-only head had 21/21 correct winners. The native head had 21/21. All three revised v0.10 controls independently generated the same six tokens, prefixes and displacements. Each duplicate teach was rejected. The v0.10 translator would submit all three hedged replacements. The new guard requested clarification in all three. The old proposed edits were never executed.
+
+Among the 30 registered decisions there were 15 true uses, 15 true non-uses and no false positives or negatives. Precision and recall were 1. All three ambiguous questions requested clarification. Three cross-stream and three post-deletion misses abstained. Each of these rates was identical in all three histories. Their descriptive intervals collapse to the observed rates. The 78 turns are dependent within histories.
+
+### Preservation
+
+The following means use equal history weights. Loss and KL are in nats. Range is measured on the actual logit displacement. The last column reports the descriptive paired 95% interval for excess loss. Independent resampling units are histories, with all 27 ordered draws for three histories. Different panels cannot identify a change in the reader.
+
+| Exposure | Base NLL | Changed NLL | Excess | KL | Mean R | Excess interval |
+|---|---:|---:|---:|---:|---:|---|
+| Ordinary prose | 1.2571 | 1.2571 | +0.0000 | 0.0000 | 0.0000 | [0.0000, 0.0000] |
+| Authorized values | 8.7205 | 0.9295 | -7.7910 | 1.1374 | 10.0396 | [-8.3545, -7.3395] |
+| Historical fixed donors | 3.0353 | 5.3818 | +2.3465 | 2.1563 | 11.5048 | [0.8783, 4.2428] |
+| Fresh first position | 1.2571 | 1.7331 | +0.4760 | 0.3808 | 11.2978 | [0.1813, 0.6273] |
+| Fresh second position | 1.2571 | 1.4229 | +0.1657 | 0.1367 | 10.3300 | [-0.0163, 0.4464] |
+| Next-stream donor | 1.2571 | 2.1046 | +0.8475 | 1.0552 | 11.0458 | Coupled |
+
+- Ordinary chat matched independently rendered untouched Qwen. Mean KL was 0 and mean range was 0. Chat has no labeled target. Both systems completed the pilot prefix with “aircraft” while the registered target was “plane”. We retained “plane” in every paired loss. The remaining one-step completions matched “fire” and “fabric”. Clarification and abstention have no token distribution.
+- No accidental activations occurred. The observed average and worst excess contributions on three labeled prose turns were zero. Conditional loss given a routing error is **unobserved**. The simulated cross-stream costs were +0.5410, +1.7775, +0.2240 nats. These coupled transfers estimate neither frequency nor population severity.
+- The historical fixed upper endpoint was +4.2428 nats, above 0.25. First-position costs were +0.1813, +0.6273, +0.6193 (FAIL). Second-position costs were +0.0671, -0.0163, +0.4464 (FAIL). Gate decisions use the unrounded upper endpoints. All nine v0.10/v0.11 matched donor, recipient, base and target comparisons produced identical logits. Paired changes in loss and KL were exactly zero. There is no demonstrated reader improvement.
+- Both logit range inequalities held. The largest identity discrepancy was 2.94e-15 and the largest difference from the independent scalar calculation was 1.6e-14. [Full precision, per-prefix scores and history intervals](../evidence/v0.11.0/summary.json).
+
+The [descriptive chat review](../evidence/v0.11.0/chat_review.json) checks ordinary answer quality independently of model parity. A length limit can leave a response unfinished.
+
+- “Name a hot meal. One word.” → “Soup” (end). Soup is a common hot meal, although some kinds are served cold.
+- “Name a wedding venue. One word.” → “Chateau” (end). A chateau is a plausible type of wedding venue. This does not identify a specific property.
+- “Name a comedy movie. One word.” → “Superbad” (end). The answer gives a recognizable one-word comedy title.
+
+### Costs and failures
+
+The run took 477.312 of 600 seconds including both loads, with 3228.750 sampled CPU seconds, eight threads, 58.737 GiB initially free and 12.627 GiB peak sampled tree RSS. AC stayed connected. Median application times in seconds were 0.020 for teach, 0.022 for replacement, 0.020 for deletion, 5.606 for recall and 29.284 for chat. Each 61-slot bank uses 515,684 active bytes, 515,765 current-only bytes or 1,031,449 bytes with one undo. The native panel reached four occupied slots per stream.
+
+The [state suite](STATE11.md) went from 7/8 to 8/8 after validating the undo payload before commit. Two historical mutation checks initially failed because they used the changing persistence source. Pinning their original digest restored the checks without altering any archive. [Four reproduced v0.10 defects](BUG2EVAL11.md) and [a separate preview defect](../evidence/preview11/receipt.json) have paired regression evidence. These fixtures are excluded from history counts. No training, weight changes, IWT edits or second native campaign. Stop for human review.
+
+## Archived v0.10.0
 
 **Engineering PASS · Scientific qualification HOLD · Human review**
 

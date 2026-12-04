@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "after": {
+      "bytes": 7378,
+      "path": "artifacts/workspace_after.tar.gz",
+      "sha256": "89d5010e10ed1204cb3bc51471ad2460d7fc371d15fa1552c91b6820f9a6c872"
+    },
+    "before": {
+      "bytes": 7370,
+      "path": "artifacts/workspace_before.tar.gz",
+      "sha256": "e55e951eaf8983b871ee4a4fb0d6fc1be9eeaf46f77709899595f5a79db5c7c1"
+    },
+    "prompt": {
+      "bytes": 43,
+      "path": "prompt.md",
+      "sha256": "d97c0ef7da6b061ec94df444238e88c4b83683ce7cc4ed3de0b231b7ed297526"
+    }
+  },
+  "case_id": "single_word_preview",
+  "created_at": "2026-12-04T21:37:18Z",
+  "expected": {
+    "after": "pass",
+    "before": "fail",
+    "verify_exit_code": 0
+  },
+  "schema_version": "1.0",
+  "source": {
+    "after": "after",
+    "before": "before",
+    "changed_files": [
+      "endogen/preview.py"
+    ],
+    "kind": "directory_pair"
+  },
+  "tags": [],
+  "title": "ENDOGEN single-word preview with scope off",
+  "verification": {
+    "argv": [
+      "python",
+      "-B",
+      "verify.py"
+    ],
+    "protected_paths": [
+      "verify.py",
+      "endogen/__init__.py"
+    ],
+    "timeout_sec": 60
+  }
+}

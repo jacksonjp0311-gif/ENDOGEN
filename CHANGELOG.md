@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.0 · 2026-12-04 · Local research prerelease
+
+- Protect rollback by decoding the predecessor under the stream lock before commit. The serialized state format is unchanged.
+- Add a model-free routing preview and stop three reproduced tentative-write translations. Document the supported grammar, operator recovery and limits of logical deletion.
+- Separate the 60-history symbolic parser qualification from three native restart histories. Preserve all prior evidence and the unchanged fixed-donor gate.
+- Add paired Bug2Eval snapshots for four v0.10 defects and a separate one-word preview issue found during review. Correct the displayed token limit in command help.
+- Keep the v0.10 native reader, bank, stopping rule and Qwen weights. Engineering PASS, scientific HOLD, v1.0 NO-GO.
+
 ## 0.10.0 · 2026-12-04 · Research prototype
 
 - Added a checked session over the frozen v0.9 engine. Validate every ordinal, withhold inconsistent responses and expose lifecycle decisions. Added preference and meeting requests and three reproduced intent regressions.

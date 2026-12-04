@@ -1,0 +1,50 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "verify.py"
+  ],
+  "bug2eval_commit": "8b794dec92a41a3c974f378517b229cbe6c816d1",
+  "cases": {
+    "single_word_preview": {
+      "after": {
+        "archive_sha256": "89d5010e10ed1204cb3bc51471ad2460d7fc371d15fa1552c91b6820f9a6c872",
+        "module_sha256": "7f25f7e22e63d898f85f1de751a72906ba29c11b99de9265cf6cdd9783382d39"
+      },
+      "before": {
+        "archive_sha256": "e55e951eaf8983b871ee4a4fb0d6fc1be9eeaf46f77709899595f5a79db5c7c1",
+        "module_sha256": "bde22ed7ebf6fdb641d51ef8252bbd4f53a684380fea5b8531ff001ae7e862f4"
+      },
+      "command": "/complete Hello!",
+      "enabled": false,
+      "expected": "bypass",
+      "kind": "post-freeze developer regression",
+      "module": "endogen/preview.py",
+      "observed": "invalid",
+      "request": "Hello!",
+      "validation": {
+        "after_exit": 0,
+        "before_exit": 1,
+        "failure": "single_word_preview regression",
+        "protected": true,
+        "timeouts": false
+      },
+      "verifier_sha256": "f9cc61d01c0a915e2c7688454bd7227a871aba460429e250c5e4b85341ffd94b"
+    }
+  },
+  "license": "MIT",
+  "parent": "216597db42c5f3f44ae68a7fd5d5e00fc99322a0",
+  "reference_sha256": {
+    "endogen/ask.py": "9a7434ac12ff82df1c5cf49790f88acbe44e78cd39b23e8f859e521c49815e4f",
+    "endogen/context09.py": "381efcec2fa78426b1ccf1b26da4c4b93c598ee2808bbf260bd5324f33106b8c",
+    "endogen/dialog.py": "c6456168c842354368615b5b2bc4c1b82659bd35cb3962ecf162b79edc9ec169",
+    "endogen/intent10.py": "e41dcc5fcb61afe674e81f4bb0baf770e82b512953d2d3d44e6b6a9eb8b20900",
+    "endogen/intent11.py": "74a3d3d67c891b4be3d54f5b49e1d8c7fdc94bbccdab12030c5e24108f0cbed4",
+    "endogen/line.py": "7e1b56bc0b0d1e4c385a48d0fd3b56e957609670529b447f91a081377b606257",
+    "endogen/preview.py": "bde22ed7ebf6fdb641d51ef8252bbd4f53a684380fea5b8531ff001ae7e862f4",
+    "endogen/requests07.py": "a46a48c66044317b94cc48345bf9b24720a214832ec28500138297423cbb0920",
+    "endogen/routing11.py": "d7543001d8cba36ace905df758317e3ff5f9c0aed97be5cf81a91da3dc79e313",
+    "endogen/scope08.py": "d6bc821d013c1e3f1ea3a33cc6c0c6212893a9a92da3a78414761559952a10f3"
+  },
+  "version": "0.1.3"
+}

@@ -25,6 +25,7 @@ def preview(line, enabled=False):
         if not command:
             raise ValueError("Empty request")
         if not action.startswith("/"):
+            args = command
             action = "/complete"
             command = action + " " + command
         if action in ("/teach","/replace","/query","/forget"):

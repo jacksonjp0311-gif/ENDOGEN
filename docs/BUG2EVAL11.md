@@ -26,3 +26,7 @@ python -B tools/bug2eval11.py ../bug2eval
 ```
 
 The first command checks provenance, hashes and tamper rejection offline without executing archive contents. The second runs the protected verifiers. To regenerate a separate copy with full Git history, append `--capture ../fresh-uncertainty-cases` to the second command and use a new destination. No model or user state is required.
+
+## Separate developer finding after freeze
+
+The new preview treated scope-off input such as `Hello!` as an incomplete request. It constructed a completion command but failed to retain the one-word prompt as its argument. This did not affect live generation. The [protected pair](../evidence/preview11/receipt.json) checks the exact result before and after the one-line correction, starting at 216597d. The regression is separate from the four v0.10 defects and contributes no new history. Use `python -B tools/bug2eval_preview11.py ../bug2eval` with the same pinned checkout.

@@ -1,5 +1,17 @@
 # Component provenance
 
+## v0.11.0 continuity
+
+The [v0.10 release](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/2da308413fc3279f9e727a2757df69de6e3bcc83) supplies the bank, checked lifecycle, addressing, reader, structural stop, tokenizer, model adapter and reference translator. The only changes to the shared transaction modules concern rollback validation. No reference read invokes rollback. The three latest-value controls run the original intent translator, command dispatcher, checked session and reader with their own generated prefixes. Historical translations of tentative edits are inspected offline only.
+
+[216597d](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/216597db42c5f3f44ae68a7fd5d5e00fc99322a0) froze the [native protocol](PROTOCOL11.md), [parser criteria](PARSER11.md), [authored histories](../tools/histories11.py), [native schedule](../tools/panel11.py) and application before scoring. Separate authorship of parser expectations used the public grammar. A duplicated historical prose prefix was excluded by the pre-freeze text comparison. Token IDs for the answer key came from the local tokenizer header. No target key is passed into live generation. No new weights, official datasets or external inference services were used.
+
+The [Bug2Eval adapter](BUG2EVAL11.md) captures specific historical failures with a fixed verifier. For the older isolation and serialization mutation controls, replay now reconstructs the original persistence source and checks its pinned digest. The initial regression run exposed that the old fixture read the changing working copy. Prior archives and test expectations are unchanged.
+
+### Changes after the v0.11 source freeze
+
+Code review found that the new preview rejected an unmarked one-word completion with scope off. None of the registered turns used this input form. The [separate fixture](../evidence/preview11/receipt.json) preserves the failing freeze and the one-line correction. The console also had a misencoded token-range string in command help. The [history check](../tools/replay11.py) permits exactly those two source differences and version metadata. All scored parser predictions must replay byte for byte. No runtime decision changed for any registered case. No Qwen run was repeated.
+
 ## v0.10.0 continuity
 
 [6b5b276](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/6b5b276b3ce0f69178b6957e540f62fc0633d3aa) supplies the unchanged numerical engine, persistence, reader, chat template, command dispatcher and reference translator. [75713f5](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/75713f51dae07b657be1f45422e6308a80e14885) froze the [protocol](PROTOCOL10.md), [case schedule](../tools/panel10.py), [worker](../tools/smoke10.py), [guarded session](../endogen/lifecycle10.py), [intent rules](../endogen/intent10.py), [paired audit](../tools/paired10.py) and [historical regressions](BUG2EVAL10.md). The [offline replay](../tools/replay10.py) uses independent expected keys from the GGUF header, inherited reset and numerical validators and recorded full logits. The v0.9 native comparator uses its frozen translator, original dispatcher, session and reader. Presentation is scored separately.

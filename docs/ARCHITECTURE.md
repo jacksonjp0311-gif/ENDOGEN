@@ -1,5 +1,13 @@
 # Architecture and trust boundary
 
+## v0.11 · Inspect intent and protect recovery
+
+The [preview](../endogen/preview.py) and [live console](../endogen/console.py) share [line validation, opt-in and change authorization](../endogen/routing11.py). The preview has no tokenizer, state directory, model handle or ability to issue a live command. It prints the proposed action, including any typed value. Avoid recording sensitive input. Its process remembers just the scope switch.
+
+The live path retains the checked session. The [grammar](GRAMMAR11.md) converts a supported turn into one explicit command. A new lexical guard returns clarification for several tentative changes. The live command dispatcher enforces message and token restrictions. The numerical engine checks admission and validates each addressed position before displaying a native answer. Direct recall and contextual use differ in attribution. Chat bypasses lookup. No response or suggestion is ever submitted as another command.
+
+Previously rollback could commit a well-framed but internally invalid undo payload before decoding failed. The session now passes its decoder into the locked compare-and-restore operation. Current state must match the expected bytes, the predecessor must exist and decoding must succeed **before** replacement. The on-disk format, undo depth and ordinary write protocol are unchanged. This check applies to the application session. Lower-level byte-store callers must supply a validator to get schema checks. See [recovery and threat model](STATE11.md).
+
 ## v0.10 · Contain faults before releasing an answer
 
 | Boundary | Decision | Failure behavior |

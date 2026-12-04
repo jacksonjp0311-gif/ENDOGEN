@@ -109,7 +109,7 @@ def main():
     p.add_argument("--state-dir", type=Path, required=True)
     p.add_argument("--stream", required=True)
     p.add_argument("--threads", type=int, default=8)
-    p.add_argument("--tokens", type=int, default=4, help="Prose and chat generation limit (1ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“16)")
+    p.add_argument("--tokens", type=int, default=4, help="Prose and chat generation limit (1-16)")
     p.add_argument("--json", action="store_true", help="Emit one result object per line")
     p.add_argument("--explain", action="store_true", help="Show stage diagnostics in the human console")
     a = p.parse_args()
