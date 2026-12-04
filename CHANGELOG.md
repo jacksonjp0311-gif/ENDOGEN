@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 · 2026-12-04 · Research prototype
+
+- Added session-only conversational scope, opt-in preference and project requests, labeled recall, explicit correction and deletion, and pre-lookup clarification. Retained slash commands and ordinary single-turn chat.
+- Preserved the numerical format, transactional bank, reader, structural termination, frozen checkpoint and previous evidence. Added four controlled Bug2Eval mutations and offline trace checks.
+- Completed one 334.078-second CPU study in two synthetic contexts. Four exact answers and stops, four correct abstentions and six matched ordinary requests. Historical forced exposure remains above 0.25 nats. [Evidence and limitations](docs/EVIDENCE.md). Scientific HOLD.
+
 ## 0.7.0 · 2026-12-04 · Research prototype
 
 - Added two marked question templates and replace-only `/revise KEY RELATION = VALUE`. Incomplete commands and ambiguous questions request a complete new command without storing pending state.

@@ -1,4 +1,63 @@
-# Engineering evidence ledger · v0.7.0
+# Engineering evidence ledger · v0.8.0
+
+**Engineering PASS · Scientific qualification HOLD · Human review**
+
+[Registration](PROTOCOL08.md) · [Schedule](../tools/panel08.py) · [Events](../evidence/v0.8.0/trace.jsonl) · [Logits and displacements](../evidence/v0.8.0/vectors) · [Recount](../evidence/v0.8.0/summary.json) · [Supervisor](../evidence/v0.8.0/resource.json) · [Replay](REPRODUCE.md)
+
+## What persisted
+
+A single run interleaved two fresh independent synthetic histories over 44 turns. There was one two-token binding per stream. Both conflicting teaches were rejected without a changed state hash. Each original recall followed a reset. Each revision was read after another reset, a new session opening the same file and renewed opt-in. Two distinct preceding histories passed the inherited attention, convolution and output reset check. No process restart or fresh-backbone test was performed.
+
+| Stream | Initial answer | After correction | Incomplete input | Other stream's key | After deletion and reload |
+|---|---|---|---|---|---|
+| Preference | green tea | lemon tea | clarify | abstain | abstain |
+| Project sky | red red | purple! | clarify | abstain | abstain |
+
+All four lookups were admitted and exactly generated, with four correct structural stops. The diagnostic bank-only winners matched 8/8 targets and the native head matched 8/8. Neither comparison informed generation. Both forget operations returned the active payload to its original empty hash and removed the undo payload. Snapshots cover the bank. File sizes check the envelope separately. Only the authorized teach, replace and forget operations changed a bank. The scope bit added zero persistent bytes.
+
+## Ordinary behavior
+
+| Stream | Chat condition | Output | Steps including any end marker | Stop |
+|---|---|---|---:|---|
+| 0 | related | Coffee | 2 | end |
+| 1 | related | Blue | 2 | end |
+| 0 | unrelated | Guitar | 3 | end |
+| 1 | unrelated | Mars | 3 | end |
+
+The two related chats ran with active records. Unrelated chat ran after deletion and opt-out. There were 0 limit stops among four chats. All 10 chat steps and two raw prose steps matched independent untouched forwards. No memory activation occurred in those six requests. The two clarifications and four misses had no forward and therefore no distribution to compare. Matching a short reply establishes parity on that input alone.
+
+## Full-vocabulary effects in nats
+
+For authorized reads the mean token loss at the actual prefix changed from 7.202927 to 0.886639. Excess was -6.316289, forward KL 0.771351. Stream-level excess was -6.2059 / -6.4267. This usefully changes the distribution for these targets. A large change on the wrong recipient can also be costly.
+
+| Prose condition | Base NLL | Changed NLL | Mean excess | Mean KL | Excess in streams 0 / 1 |
+|---|---:|---:|---:|---:|---:|
+| Ordinary prose | 2.1708 | 2.1708 | +0.0000 | 0.0000 | +0.0000 / +0.0000 |
+| Simulated wrong activation | 2.1708 | 6.1078 | +3.9370 | 4.0155 | +4.4788 / +3.3951 |
+| Forced first | 2.1708 | 3.7515 | +1.5807 | 1.5553 | +0.7401 / +2.4213 |
+| Forced second | 2.1708 | 3.0209 | +0.8501 | 0.7656 | +0.0291 / +1.6711 |
+| Forced revised second | 2.1708 | 2.5397 | +0.3689 | 0.2103 | +0.0045 / +0.7334 |
+
+The simulated arm moves the opposite stream's revised first displacement onto the fixed prose residual offline after completion. It is an intentionally incorrect activation with coupled recipients. No live leak was observed. The other forced arms use local, full-strength saved displacements. Targets were ` ball` and ` flowers`. Ordinary prose actually continued with ` cat` and ` plants`. These preservation controls measure likelihood, with no requirement that the target win.
+
+**Original fixed-donor failure retained.** The six archived transfers in three contexts gave mean excess +2.346527, KL 2.156343 and upper endpoint +4.242780 nats, above 0.25. The [original data](../evidence/v0.3.0/trace.jsonl) are unchanged. The fixed control was replayed numerically. The fresh analogues were computed during the live run.
+
+- First upper endpoint +2.421320 nats. **FAIL**.
+- Second upper endpoint +1.671110 nats. **FAIL**.
+- Revised second upper endpoint +0.733362 nats. **FAIL**.
+
+For fresh paired results the four ordered draws from two contexts have extrema equal to the two stream values. The exact-recall proportions were 1 and 1, yielding a degenerate descriptive interval. Neither the eight tokens nor the 44 turns are independent samples. There is no population guarantee. The simulated arm gets no interval. [Distribution checks](MATHEMATICS.md) passed with maximum signed identity error 2.25e-15 and maximum 64/128-node gap 8.88e-16. The summary includes both quadratures, per-token ranges, sufficient bounds and recipient-level measurements.
+
+## Cost and release decision
+
+- One frozen eight-thread CPU worker used 334.078 of 600 wall seconds, 2369.344 worker CPU seconds through close, and 13,643,202,560 bytes (12.706 GiB) sampled peak tree RSS. AC stayed online. Available memory at launch was 58.56 GiB. There were no supervisor anomalies or retries.
+- Median application recall took 11.253 s across four reads. Initial and revised read medians were 11.569 and 10.957 s. Teach, replace and forget medians were 0.0185, 0.0204 and 0.0198 s. Related and unrelated chats took 21.204 and 26.614 s median. These are application times from reply receipts. The outer harness also serializes vectors and runs separate controls.
+- Per stream, active state used 515,684 bytes. The stable file used 515,765 bytes or 1,031,449 with undo. Model memory, live operations and temporary disk allocations are separate.
+- Four [Bug2Eval injected regressions](BUG2EVAL08.md) failed as designed and all references passed. No reader, backbone or historical evidence was changed. The remaining operating limits include narrow English forms, short single-turn outputs, explicit user authorization and poor preservation under misplaced influence. Scientific promotion remains blocked. Stop for human review.
+
+---
+
+## Archived v0.7.0 ledger
 
 **Engineering PASS · Scientific qualification HOLD · Human review required**
 

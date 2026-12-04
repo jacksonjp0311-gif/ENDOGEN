@@ -1,4 +1,24 @@
-# ENDOGEN v0.7.0 · Mathematical continuity
+# ENDOGEN v0.8.0 · Mathematical continuity
+
+## v0.8 · What changes at a conversational turn
+
+Scope maps a supported question to the same key and relation as the explicit query. For an admitted ordinal, the unchanged numerical read is
+\(V\,\mathrm{solve}(U^\top U+0.25 I,U^\top q_{addr})\).
+A changed natural phrase can affect the route or parsed fields. It cannot adjust the reader gain. The retained formulas, dimensions and conditioning checks below apply to each stream independently.
+
+Let \(p=\mathrm{softmax}(z)\), \(q=\mathrm{softmax}(z+\delta)\), \(C=\log E_p[e^\delta]\) and \(R=\max\delta-\min\delta\). The log probability ratio at token \(y\) is \(C-\delta_y\), hence
+
+\[
+\Delta\mathrm{NLL}_y=C-\delta_y\le R,\qquad
+\mathrm{KL}(p\Vert q)=C-E_p[\delta]\le R^2/8.
+\]
+
+The [full derivation](BOUNDS07.md) gives the variance integral and sufficient bounds. The [audit](../tools/replay08.py) uses saved float32 vectors, float64 log probabilities, independent partition sums and two quadrature orders. The signed target effect can be negative even with substantial forward KL. A large range alone cannot establish a failure of the empirical preservation test.
+
+- For recall, compare the displaced and original head on the **same** residual after each actual prefix. The comparison at position two is conditional on position one. A no-memory rollout could follow a different path.
+- For chat, compare every generated prefix against an independent untouched forward. No designated target exists. For prose the target is fixed in the protocol. Non-generating decisions have no logits or KL.
+- For simulated incorrect activation, exchange the two revised first-position displacements offline. These counterfactuals share donors and recipients. They supply two observations without independent replication. The genuine fixed-donor gate is computed separately.
+- Average within each independent stream before resampling the two streams. The four ordered draws give only the observed minimum and maximum as percentile endpoints. They carry very little information about generalization. Retain the original forced upper endpoint requirement of 0.25 nats per stratum.
 
 The equations below describe the pinned implementation. [Lineage](LINEAGE.md) links each research stage to the original sources. [Provenance](PROVENANCE.md) maps code files to those sources. Results from IWT and this local smoke have different scopes.
 

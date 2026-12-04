@@ -1,5 +1,11 @@
 # Component provenance
 
+## v0.8.0 continuity
+
+The [parent](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/a341783c9cd7861392b99d2a415a4d1c4279d2c7) provides the complete unchanged bank, admission and state format, reader, reset, head, stopping, chat template, command dispatcher and diagnostic bounds. The new [entry point](../endogen/console.py) and [input grammar](../endogen/scope08.py) wrap those paths. Commit [5719674](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/57196747d8792899746b2f628a3bfd7574063efc) froze the [protocol](PROTOCOL08.md), [synthetic panel](../tools/panel08.py), [worker](../tools/smoke08.py) and [mutation fixtures](BUG2EVAL08.md). All examples are hand-authored and fictitious. None are taken from private conversations.
+
+The worker reuses the v0.6 supervisor and v0.7 independent chat renderer. The [recount](../tools/replay08.py) uses fixed expected token IDs from the GGUF metadata, the v0.7 full-distribution and original forced checks, v0.6 resource and reset checks, and the existing operation and ordinal validators. Its history check compares every earlier manifest with the corresponding Git tree, retained evidence with disk and inherited v0.7 source with the checkout. Only the Python launcher and version identifier differ within previously existing runtime files. Install metadata points to the new wrapper. Run older manifests from their own releases.
+
 ## v0.7.0 continuity
 
 The [v0.6 reference](https://github.com/jacksonjp0311-gif/ENDOGEN/tree/3a40e61c663a7c4a624aa5cd594e4969bda869d5) supplies the unchanged engine, state, generation, access, chat and supervisor paths. The runtime edits are confined to [console dispatch](../endogen/cli.py) and [marked request translation](../endogen/requests07.py). Commit 6a166ea5da6c0dc168863ee58281a7560a0abf2e froze the [protocol](PROTOCOL07.md), cases, [worker](../tools/smoke07.py), [range audit](../tools/bounds07.py) and [three historical bug reproductions](BUG2EVAL07.md). The worker extends the v0.6 harness with observation of live prefixes and independent template rendering. The [recount](../tools/replay07.py) imports prior reset, resource, ordinal and operation checks. All new prompts are hand-written benign synthetic fixtures.

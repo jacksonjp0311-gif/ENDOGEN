@@ -1,5 +1,24 @@
 # Architecture and trust boundary
 
+## v0.8 conversational scope
+
+The [console](../endogen/console.py) validates a whole line before checking the session's opt-in flag. A new session starts off, even on an existing stream. Switching the mode changes no saved records. Slash commands use the [v0.7 dispatcher](../endogen/cli.py) in both modes. The only extra mode control is `/scope [on|off]`. A reset clears model context and reopens the state file while retaining the user's setting for this session.
+
+| In-scope line | Decision before the engine runs |
+|---|---|
+| Remember that my favorite drink is green tea. | Teach the pair `favorite drink` only if absent |
+| Update the color of project sky to purple! | Replace the pair `sky color` only if present |
+| What color did I save for project sky? | Query that pair, mark an answer as an unverified assertion or abstain on a miss |
+| What is its color? | Ask for a full subject. No pending operation, bank access or forward |
+| Forget my favorite drink. | Delete the binding and clear undo |
+| What color is the daytime sky? One word. | Route to the ordinary single-turn template without looking up a key |
+
+The [translator](../endogen/scope08.py) recognizes a small English grammar. It lowercases single-word fields and project names. Personal preferences use the key `favorite`, so that name is reserved for natural project requests. There is one address space per stream. Slash commands can intentionally access the same bindings. This mode is an input convention, never an access control boundary. Use separate private streams for separate work.
+
+A single trailing period ends a directive. Value suffixes include `!`, `;` and `...`. Multi-action text, recognized unresolved references and unsupported memory-like questions can request clarification. The vocabulary of hints is finite, so unrelated requests mentioning e.g. “my” may also require explicit `/chat`, and unrecognized references can reach ordinary Qwen. No chat reply is interpreted as an instruction. A saved assertion has source `remembered_assertion`. A model completion has source `frozen_model`. Neither is independently fact-checked. Clarification never guesses an antecedent or remembers a partial command.
+
+Only the local session flag is new. The process discards it on exit. No transcript, pending referent, extra file field, role model or additional lookup index is stored. The inherited paths below describe the default scope-off behavior. In scope, ordinary lines are framed as chat. `/complete` always selects raw continuation.
+
 ENDOGEN is a local, single-owner Python console for **synthetic records**. There is no general-purpose agent loop, remote inference, retrieval service, tool calling or background training. The frozen Qwen decoder has no retained conversation.
 
 ```text
